@@ -1,0 +1,185 @@
+import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, ChevronDown } from 'lucide-react';
+
+const Header: React.FC = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isResourcesOpen, setIsResourcesOpen] = useState(false);
+  const [closeTimeout, setCloseTimeout] = useState<NodeJS.Timeout | null>(null);
+  const location = useLocation();
+
+  const navigation = [
+    { name: 'Platform', href: '/platform' },
+    { name: 'Trace', href: '/trace' },
+    { name: 'Industries', href: '/solutions' },
+    { name: 'Security', href: '/security' },
+    { name: 'Pricing', href: '/pricing' },
+    { name: 'About', href: '/about' },
+  ];
+
+  const resourcesItems = [
+    { name: 'Resources', href: '/resources' },
+    { name: 'FAQ', href: '/resources' },
+    { name: 'Blog', href: '/blog' },
+    { name: 'Contact', href: '/contact' },
+  ];
+  const isActive = (path: string) => location.pathname === path;
+
+  const handleLinkClick = () => {
+    setIsMenuOpen(false);
+    setIsResourcesOpen(false);
+    if (closeTimeout) {
+      clearTimeout(closeTimeout);
+      setCloseTimeout(null);
+    }
+  };
+
+  const handleResourcesEnter = () => {
+    if (closeTimeout) {
+      clearTimeout(closeTimeout);
+      setCloseTimeout(null);
+    }
+    setIsResourcesOpen(true);
+  };
+
+  const handleResourcesLeave = () => {
+    const timeout = setTimeout(() => {
+      setIsResourcesOpen(false);
+    }, 150); // Small delay to allow mouse movement to dropdown
+    setCloseTimeout(timeout);
+  };
+  return (
+    <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50 animate-slide-up">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <div className="flex items-center">
+            <Link 
+              to="/" 
+              className="flex items-center space-x-2 hover-glow transition-all duration-300"
+              onClick={handleLinkClick}
+            >
+              <img
+                src="/AsterionDBLogo350x75.png"
+                alt="AsterionDB Logo - Revolutionary Zero-Trust Database Platform"
+                className="h-10 w-auto"
+              />
+            </Link>
+          </div>
+
+          <div className="hidden md:flex items-center space-x-8">
+            {navigation.map((item) => (
+              <Link
+                key={item.name}
+                to={item.href}
+                onClick={handleLinkClick}
+                className={`transition-all duration-300 hover-lift ${
+                  isActive(item.href)
+                    ? 'text-blue-700 font-medium'
+                    : 'text-gray-700 hover:text-blue-700'
+                }`}
+              >
+                {item.name}
+              </Link>
+            ))}
+            
+            <div className="relative">
+              <button
+                onClick={() => setIsResourcesOpen(!isResourcesOpen)}
+                onMouseEnter={handleResourcesEnter}
+                onMouseLeave={handleResourcesLeave}
+                className={`flex items-center transition-all duration-300 hover-lift ${
+                  isActive('/resources') || isActive('/blog') || isActive('/contact')
+                    ? 'text-blue-700 font-medium'
+                    : 'text-gray-700 hover:text-blue-700'
+                }`}
+                aria-label="Resources menu"
+                aria-expanded={isResourcesOpen}
+              >
+                Resources
+                <ChevronDown className="w-4 h-4 ml-1" />
+              </button>
+              
+              {isResourcesOpen && (
+                <div
+                  onMouseEnter={handleResourcesEnter}
+                  onMouseLeave={handleResourcesLeave}
+                  className="absolute top-full left-0 mt-1 w-48 bg-white rounded-md shadow-xl border border-gray-200 py-2 z-50 animate-fade-in"
+                >
+                  {resourcesItems.map((item) => (
+                    <Link
+                      key={item.name}
+                      to={item.href}
+                      onClick={handleLinkClick}
+                      className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors duration-200"
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+            
+            <a 
+              href="mailto:sales@asteriondb.com" 
+              className="bg-blue-700 text-white px-4 py-2 rounded-md hover:bg-blue-800 transition-all duration-300 font-medium hover-lift hover-glow"
+              onClick={handleLinkClick}
+            >
+              Contact Sales
+            </a>
+          </div>
+
+          <div className="md:hidden">
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="text-gray-700 hover:text-gray-900"
+              aria-label="Toggle navigation menu"
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {isMenuOpen && (
+          <div className="md:hidden">
+            <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-t border-gray-200">
+              {navigation.map((item) => (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-700 hover:bg-gray-50"
+                  onClick={handleLinkClick}
+                >
+                  {item.name}
+                </Link>
+              ))}
+              {resourcesItems.map((item) => (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-700 hover:bg-gray-50"
+                  onClick={handleLinkClick}
+                >
+                  {item.name}
+                </Link>
+              ))}
+              <a 
+                href="mailto:sales@asteriondb.com" 
+                className="block w-full text-left bg-blue-700 text-white px-3 py-2 rounded-md hover:bg-blue-800 transition-colors duration-200 font-medium mt-2"
+                onClick={handleLinkClick}
+              >
+                Contact Sales
+              </a>
+            </div>
+          </div>
+        )}
+      </nav>
+    </header>
+  );
+};
+
+export default Header;

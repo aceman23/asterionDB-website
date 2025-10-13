@@ -1,0 +1,677 @@
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { Shield, Database, Zap, FileText, Building2, Heart, Scale, Users, ChevronRight, Check, GitBranch, Brain, ArrowRight } from 'lucide-react';
+
+const HomePage: React.FC = () => {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const totalSlides = 2;
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % totalSlides);
+    }, 12000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const goToSlide = (index: number) => {
+    setActiveSlide(index);
+  };
+
+  return (
+    <div>
+      {/* Hero Carousel Section */}
+      <section className="relative overflow-hidden">
+        <div className="relative min-h-[600px]">
+          {/* Slide 1 - AI Data Trace by AsterionDB */}
+          <div
+            className={`transition-all duration-1000 ${
+              activeSlide === 0 ? 'opacity-100' : 'opacity-0 absolute inset-0 pointer-events-none'
+            }`}
+          >
+            <div className="bg-gradient-to-br from-emerald-900 via-teal-900 to-emerald-800 text-white relative overflow-hidden">
+              {/* Animated Background Elements */}
+              <div className="absolute inset-0">
+                <div className="absolute top-20 left-10 w-32 h-32 bg-emerald-600 rounded-full opacity-10 animate-float"></div>
+                <div className="absolute top-40 right-20 w-24 h-24 bg-teal-500 rounded-full opacity-20 animate-float" style={{animationDelay: '2s'}}></div>
+                <div className="absolute bottom-20 left-1/4 w-16 h-16 bg-emerald-400 rounded-full opacity-15 animate-float" style={{animationDelay: '4s'}}></div>
+                <div className="absolute bottom-40 right-1/3 w-20 h-20 bg-teal-300 rounded-full opacity-10 animate-float" style={{animationDelay: '1s'}}></div>
+              </div>
+
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                  <div className="scroll-animate">
+                    <div className="inline-flex items-center bg-emerald-800/50 border border-emerald-600 rounded-full px-4 py-2 mb-4">
+                      <span className="text-emerald-200 font-semibold text-sm">NEW PRODUCT</span>
+                    </div>
+                    <h1 className="text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                      AI Data Trace by AsterionDB:
+                      <span className="block text-emerald-200">LLM Data Provenance</span>
+                    </h1>
+                    <p className="text-xl text-emerald-100 mb-8 leading-relaxed">
+                      The enterprise standard for tracking and auditing unstructured data sources in your LLM training pipelines.
+                      Built for Fortune 1000 companies who demand complete transparency and traceability in their AI systems.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                      <Link
+                        to="/trace"
+                        className="bg-white text-emerald-900 px-8 py-4 rounded-lg font-semibold hover:bg-emerald-50 transition-all duration-300 shadow-lg hover-lift hover-glow inline-flex items-center justify-center"
+                      >
+                        Explore Trace
+                        <ArrowRight className="w-5 h-5 ml-2" />
+                      </Link>
+                      <button className="border-2 border-emerald-200 text-white px-8 py-4 rounded-lg font-semibold hover:bg-emerald-800 transition-all duration-300 hover-lift">
+                        Book Demo
+                      </button>
+                    </div>
+                    <div className="flex items-center space-x-8 text-sm text-emerald-200">
+                      <span className="font-semibold">Trusted by:</span>
+                      <span className="bg-emerald-800 px-3 py-1 rounded hover-glow transition-all duration-300">AI Architects</span>
+                      <span className="bg-emerald-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.2s'}}>Data Scientists</span>
+                      <span className="bg-emerald-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.4s'}}>Fortune 1000</span>
+                    </div>
+                  </div>
+                  <div className="hidden lg:flex items-center justify-center scroll-animate" style={{animationDelay: '0.3s'}}>
+                    <div className="relative">
+                      {/* Animated Background Circles */}
+                      <div className="w-96 h-96 bg-gradient-to-br from-emerald-600 to-teal-500 rounded-full opacity-20 absolute -top-12 -left-12 animate-pulse-glow"></div>
+                      <div className="w-72 h-72 bg-gradient-to-br from-teal-500 to-emerald-400 rounded-full opacity-30 absolute -top-6 -left-6 animate-rotate-slow"></div>
+
+                      {/* Main Icon Container */}
+                      <div className="w-80 h-80 bg-white rounded-lg shadow-2xl flex items-center justify-center relative animate-pulse-glow hover-lift">
+                        <GitBranch className="w-32 h-32 text-emerald-700" />
+
+                        {/* Floating Data Points */}
+                        <div className="absolute -top-4 -right-4 w-8 h-8 bg-teal-500 rounded-full opacity-80"></div>
+                        <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-emerald-500 rounded-full opacity-80"></div>
+                        <div className="absolute top-1/4 -left-8 w-4 h-4 bg-teal-400 rounded-full opacity-80"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Slide 2 - AsterionDB Platform */}
+          <div
+            className={`transition-all duration-1000 ${
+              activeSlide === 1 ? 'opacity-100' : 'opacity-0 absolute inset-0 pointer-events-none'
+            }`}
+          >
+            <div className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white relative overflow-hidden">
+              {/* Animated Background Elements */}
+              <div className="absolute inset-0">
+                <div className="absolute top-20 left-10 w-32 h-32 bg-blue-600 rounded-full opacity-10 animate-float"></div>
+                <div className="absolute top-40 right-20 w-24 h-24 bg-blue-500 rounded-full opacity-20 animate-float" style={{animationDelay: '2s'}}></div>
+                <div className="absolute bottom-20 left-1/4 w-16 h-16 bg-blue-400 rounded-full opacity-15 animate-float" style={{animationDelay: '4s'}}></div>
+                <div className="absolute bottom-40 right-1/3 w-20 h-20 bg-blue-300 rounded-full opacity-10 animate-float" style={{animationDelay: '1s'}}></div>
+              </div>
+
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                  <div className="scroll-animate">
+                    <h1 className="text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                      AsterionDB: The Future of Data is
+                      <span className="block text-blue-200">Converged. Secure. Simple.</span>
+                    </h1>
+                    <p className="text-xl text-blue-100 mb-8 leading-relaxed">
+                      We migrate your at-risk unstructured data and business logic from the insecure file system
+                      into the Oracle data-layer, fundamentally transforming how you build secure applications.
+                      Stop ransomware and hackers by eliminating the file systems they rely on to find your assets.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                      <button className="bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 shadow-lg hover-lift hover-glow">
+                        Contact Sales For a Free Trial
+                      </button>
+                      <button className="border-2 border-blue-200 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 hover-lift">
+                        Read the EMA White Paper
+                      </button>
+                    </div>
+                    <div className="flex items-center space-x-8 text-sm text-blue-200">
+                      <span className="font-semibold">Trusted by:</span>
+                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300">U.S. DoN</span>
+                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.2s'}}>DISA</span>
+                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.4s'}}>DoD CyberSecurity</span>
+                    </div>
+                  </div>
+                  <div className="hidden lg:flex items-center justify-center scroll-animate" style={{animationDelay: '0.3s'}}>
+                    <div className="relative">
+                      {/* Animated Background Circles */}
+                      <div className="w-96 h-96 bg-gradient-to-br from-blue-600 to-blue-500 rounded-full opacity-20 absolute -top-12 -left-12 animate-pulse-glow"></div>
+                      <div className="w-72 h-72 bg-gradient-to-br from-blue-500 to-blue-400 rounded-full opacity-30 absolute -top-6 -left-6 animate-rotate-slow"></div>
+
+                      {/* Main Database Icon Container */}
+                      <div className="w-80 h-80 bg-white rounded-lg shadow-2xl flex items-center justify-center relative animate-pulse-glow hover-lift">
+                        <Database className="w-32 h-32 text-blue-700" />
+
+                        {/* Floating Data Points */}
+                        <div className="absolute -top-4 -right-4 w-8 h-8 bg-green-500 rounded-full opacity-80"></div>
+                        <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-purple-500 rounded-full opacity-80"></div>
+                        <div className="absolute top-1/4 -left-8 w-4 h-4 bg-orange-500 rounded-full opacity-80"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Carousel Indicators */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-3 z-10">
+          {[...Array(totalSlides)].map((_, index) => (
+            <button
+              key={index}
+              onClick={() => goToSlide(index)}
+              className={`transition-all duration-300 ${
+                activeSlide === index
+                  ? 'w-12 h-3 bg-white'
+                  : 'w-3 h-3 bg-white/50 hover:bg-white/75'
+              } rounded-full`}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* Problem/Solution Section */}
+      <section className="py-20 bg-gray-50 scroll-animate">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div className="scroll-animate">
+              <h2 className="text-4xl font-bold text-gray-900 mb-6">The Problem</h2>
+              <p className="text-lg text-gray-600 mb-6">
+                The legacy file-system paradigm is fundamentally broken, leading to a cybersecurity crisis 
+                and unending software complexity.
+              </p>
+              <ul className="space-y-4">
+                <li className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-red-500 rounded-full mt-2 animate-pulse"></div>
+                  <span className="text-gray-700">Ransomware attacks targeting exposed file systems</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-red-500 rounded-full mt-2 animate-pulse" style={{animationDelay: '0.2s'}}></div>
+                  <span className="text-gray-700">Data breaches through fragmented security</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-red-500 rounded-full mt-2 animate-pulse" style={{animationDelay: '0.4s'}}></div>
+                  <span className="text-gray-700">High maintenance costs from complex architectures</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-red-500 rounded-full mt-2 animate-pulse" style={{animationDelay: '0.6s'}}></div>
+                  <span className="text-gray-700">Compliance challenges with scattered data</span>
+                </li>
+              </ul>
+            </div>
+            <div className="scroll-animate" style={{animationDelay: '0.2s'}}>
+              <h2 className="text-4xl font-bold text-gray-900 mb-6">The Solution</h2>
+              <p className="text-lg text-gray-600 mb-6">
+                AsterionDB introduces a data-layer focused approach that moves critical resources to the database, 
+                enhancing security and simplifying architecture.
+              </p>
+              <ul className="space-y-4">
+                <li className="flex items-start space-x-3">
+                  <Check className="w-5 h-5 text-green-600 mt-1 animate-pulse" />
+                  <span className="text-gray-700">Unified data and logic in Oracle Database</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <Check className="w-5 h-5 text-green-600 mt-1 animate-pulse" style={{animationDelay: '0.2s'}} />
+                  <span className="text-gray-700">Zero-Trust security architecture</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <Check className="w-5 h-5 text-green-600 mt-1 animate-pulse" style={{animationDelay: '0.4s'}} />
+                  <span className="text-gray-700">Simplified compliance and governance</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <Check className="w-5 h-5 text-green-600 mt-1 animate-pulse" style={{animationDelay: '0.6s'}} />
+                  <span className="text-gray-700">Reduced operational complexity and costs</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works Section */}
+      <section className="py-20 bg-white scroll-animate">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16 scroll-animate">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">How It Works</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Transform your data architecture with our simple 3-step approach
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="text-center scroll-animate hover-lift" style={{animationDelay: '0.1s'}}>
+              <div className="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6 hover-glow transition-all duration-300 animate-pulse-glow">
+                <Database className="w-8 h-8 text-blue-700 animate-float" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">1. Consolidate</h3>
+              <p className="text-gray-600">
+                Merge all data types (structured & unstructured) and business logic into the Oracle Database.
+              </p>
+            </div>
+            <div className="text-center scroll-animate hover-lift" style={{animationDelay: '0.3s'}}>
+              <div className="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6 hover-glow transition-all duration-300 animate-pulse-glow" style={{animationDelay: '1s'}}>
+                <Shield className="w-8 h-8 text-green-700 animate-float" style={{animationDelay: '2s'}} />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">2. Secure</h3>
+              <p className="text-gray-600">
+                Leverage Oracle's inherent security features and AsterionDB's Zero-Trust architecture 
+                to protect all assets under granular application control.
+              </p>
+            </div>
+            <div className="text-center scroll-animate hover-lift" style={{animationDelay: '0.5s'}}>
+              <div className="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6 hover-glow transition-all duration-300 animate-pulse-glow" style={{animationDelay: '2s'}}>
+                <Zap className="w-8 h-8 text-purple-700 animate-float" style={{animationDelay: '4s'}} />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">3. Integrate</h3>
+              <p className="text-gray-600">
+                Easily connect to any application with a comprehensive REST API, or build new applications on the platform.
+              </p>
+            </div>
+          </div>
+          <div className="text-center mt-12">
+            <Link 
+              to="/platform"
+              className="inline-flex items-center bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 hover-lift hover-glow scroll-animate" style={{animationDelay: '0.7s'}}
+            >
+              Explore the Platform
+              <ChevronRight className="w-5 h-5 ml-2 transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* AsterionDB Trace Product Introduction */}
+      <section className="py-20 bg-gradient-to-br from-emerald-50 via-teal-50 to-emerald-50 relative overflow-hidden scroll-animate">
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute top-20 right-20 w-32 h-32 bg-emerald-200 rounded-full animate-float"></div>
+          <div className="absolute bottom-20 left-20 w-24 h-24 bg-teal-200 rounded-full animate-float" style={{animationDelay: '2s'}}></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="text-center mb-12 scroll-animate">
+            <div className="inline-flex items-center bg-emerald-100 border border-emerald-300 rounded-full px-4 py-2 mb-4">
+              <span className="text-emerald-700 font-semibold text-sm">NEW PRODUCT</span>
+            </div>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Introducing AI Data Trace by AsterionDB</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              The enterprise standard for LLM data provenance and traceability
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="scroll-animate">
+              <div className="bg-white rounded-xl shadow-2xl p-8 hover-lift">
+                <div className="flex items-center space-x-4 mb-6">
+                  <div className="w-14 h-14 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-lg flex items-center justify-center">
+                    <GitBranch className="w-7 h-7 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-900">AI Data Trace by AsterionDB</h3>
+                    <p className="text-emerald-600 font-medium">AI Data Provenance Platform</p>
+                  </div>
+                </div>
+
+                <p className="text-gray-700 text-lg mb-6 leading-relaxed">
+                  Know the origin of every unstructured data source when training your internal LLMs.
+                  Built for Fortune 1000 companies and enterprise AI teams who need auditable,
+                  trustworthy generative AI systems.
+                </p>
+
+                <div className="space-y-4 mb-8">
+                  <div className="flex items-start space-x-3">
+                    <Check className="w-6 h-6 text-emerald-600 flex-shrink-0 mt-1" />
+                    <div>
+                      <span className="font-semibold text-gray-900">API-Driven Traceability:</span>
+                      <span className="text-gray-700"> Complete audit trail for all data sources</span>
+                    </div>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <Check className="w-6 h-6 text-emerald-600 flex-shrink-0 mt-1" />
+                    <div>
+                      <span className="font-semibold text-gray-900">Enterprise AI Architecting:</span>
+                      <span className="text-gray-700"> Expert guidance for scalable AI solutions</span>
+                    </div>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <Check className="w-6 h-6 text-emerald-600 flex-shrink-0 mt-1" />
+                    <div>
+                      <span className="font-semibold text-gray-900">Streamlined Workflow:</span>
+                      <span className="text-gray-700"> Automated data collection and processing</span>
+                    </div>
+                  </div>
+                </div>
+
+                <Link
+                  to="/trace"
+                  className="inline-flex items-center bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-emerald-700 hover:to-teal-700 transition-all duration-300 hover-lift hover-glow"
+                >
+                  Explore AI Data Trace by AsterionDB
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="scroll-animate" style={{animationDelay: '0.2s'}}>
+              <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl p-8 text-white shadow-2xl hover-lift">
+                <div className="flex items-center space-x-3 mb-6">
+                  <Brain className="w-8 h-8 text-emerald-400" />
+                  <h3 className="text-2xl font-bold">Built for AI Leaders</h3>
+                </div>
+
+                <div className="space-y-6">
+                  <div className="border-l-4 border-emerald-500 pl-4">
+                    <h4 className="font-bold text-lg mb-2">The Challenge</h4>
+                    <p className="text-slate-300">
+                      Training proprietary LLMs without precise origin tracking creates vulnerabilities
+                      to inaccuracy, bias, and compliance risks.
+                    </p>
+                  </div>
+
+                  <div className="border-l-4 border-teal-500 pl-4">
+                    <h4 className="font-bold text-lg mb-2">The Solution</h4>
+                    <p className="text-slate-300">
+                      AI Data Trace by AsterionDB provides the necessary APIs to help Generative Data Scientists
+                      track lineage across vast, disparate sources.
+                    </p>
+                  </div>
+
+                  <div className="bg-slate-700/50 rounded-lg p-4 mt-6">
+                    <p className="text-sm text-slate-300 mb-3">
+                      <strong className="text-white">Trusted by:</strong>
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      <span className="bg-emerald-900/50 text-emerald-200 px-3 py-1 rounded-full text-sm">AI Architects</span>
+                      <span className="bg-teal-900/50 text-teal-200 px-3 py-1 rounded-full text-sm">Data Scientists</span>
+                      <span className="bg-slate-600 text-slate-200 px-3 py-1 rounded-full text-sm">Fortune 1000</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Product Demo Video Section */}
+      <section className="py-20 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white relative overflow-hidden animate-gradient">
+        {/* Animated Background Elements */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-10 right-10 w-24 h-24 bg-blue-400 rounded-full animate-float"></div>
+          <div className="absolute bottom-20 left-20 w-32 h-32 bg-blue-300 rounded-full animate-float" style={{animationDelay: '2s'}}></div>
+          <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-blue-500 rounded-full animate-float" style={{animationDelay: '4s'}}></div>
+        </div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16 scroll-animate">
+            <h2 className="text-4xl font-bold mb-6">See AsterionDB in Action</h2>
+            <p className="text-xl text-blue-100 max-w-3xl mx-auto">
+              Watch our comprehensive product demonstration to understand how AsterionDB transforms 
+              your data architecture and eliminates traditional security vulnerabilities.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="scroll-animate">
+              <div className="bg-gray-900 rounded-lg overflow-hidden shadow-2xl aspect-video hover-lift hover-glow transition-all duration-300">
+                <div className="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                  <div className="text-center">
+                    <div className="bg-blue-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4 cursor-pointer hover:bg-blue-500 transition-all duration-300 animate-pulse-glow hover:scale-110">
+                      <svg className="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                      </svg>
+                    </div>
+                    <p className="text-blue-200 font-medium">AsterionDB Platform Overview</p>
+                    <p className="text-blue-300 text-sm">15 minutes</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="scroll-animate" style={{animationDelay: '0.2s'}}>
+              <h3 className="text-3xl font-bold mb-6">Complete Platform Walkthrough</h3>
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-blue-300 rounded-full mt-2"></div>
+                  <span className="text-blue-100">Live demonstration of data consolidation process</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-blue-300 rounded-full mt-2"></div>
+                  <span className="text-blue-100">Zero-Trust security architecture in practice</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-blue-300 rounded-full mt-2"></div>
+                  <span className="text-blue-100">REST API integration examples</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <div className="w-2 h-2 bg-blue-300 rounded-full mt-2"></div>
+                  <span className="text-blue-100">Real-world use case implementations</span>
+                </li>
+              </ul>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link 
+                  to="/videos"
+                  className="inline-flex items-center bg-white text-blue-900 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 hover-lift hover-glow"
+                >
+                  Watch All Videos
+                  <ChevronRight className="w-5 h-5 ml-2" />
+                </Link>
+                <button className="border-2 border-blue-200 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 hover-lift">
+                  Schedule Live Demo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Industry Verticals Section */}
+      <section className="py-20 bg-gray-50 scroll-animate">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16 scroll-animate">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Key Industry Verticals</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              AsterionDB serves critical industries with specialized security and compliance requirements
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-all duration-300 hover-lift scroll-animate" style={{animationDelay: '0.1s'}}>
+              <Shield className="w-12 h-12 text-blue-700 mb-4" />
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Government & Defense</h3>
+              <p className="text-gray-600 mb-6">
+                Secure sensitive and classified information with a zero-trust approach that aligns 
+                with federal cybersecurity requirements.
+              </p>
+              <div className="flex items-center text-blue-700 font-semibold hover:text-blue-800 transition-colors duration-200 cursor-pointer">
+                Learn More <ChevronRight className="w-4 h-4 ml-1 transition-transform duration-200 hover:translate-x-1" />
+              </div>
+            </div>
+            <div className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-all duration-300 hover-lift scroll-animate" style={{animationDelay: '0.2s'}}>
+              <Building2 className="w-12 h-12 text-green-700 mb-4" />
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Banking & Finance</h3>
+              <p className="text-gray-600 mb-6">
+                Protect financial data, secure transactions, and meet regulatory compliance 
+                while reducing IT complexity.
+              </p>
+              <div className="flex items-center text-green-700 font-semibold hover:text-green-800 transition-colors duration-200 cursor-pointer">
+                Learn More <ChevronRight className="w-4 h-4 ml-1 transition-transform duration-200 hover:translate-x-1" />
+              </div>
+            </div>
+            <div className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-all duration-300 hover-lift scroll-animate" style={{animationDelay: '0.3s'}}>
+              <Heart className="w-12 h-12 text-red-700 mb-4" />
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Healthcare</h3>
+              <p className="text-gray-600 mb-6">
+                Safeguard patient information and streamline access to critical medical data 
+                while ensuring HIPAA compliance.
+              </p>
+              <div className="flex items-center text-red-700 font-semibold hover:text-red-800 transition-colors duration-200 cursor-pointer">
+                Learn More <ChevronRight className="w-4 h-4 ml-1 transition-transform duration-200 hover:translate-x-1" />
+              </div>
+            </div>
+            <div className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-all duration-300 hover-lift scroll-animate" style={{animationDelay: '0.4s'}}>
+              <Scale className="w-12 h-12 text-purple-700 mb-4" />
+              <h3 className="text-2xl font-bold text-gray-900 mb-4">Courts & Law</h3>
+              <p className="text-gray-600 mb-6">
+                Meet rich tagging, search, and indexing requirements that the legacy 
+                file system cannot answer.
+              </p>
+              <div className="flex items-center text-purple-700 font-semibold hover:text-purple-800 transition-colors duration-200 cursor-pointer">
+                Learn More <ChevronRight className="w-4 h-4 ml-1 transition-transform duration-200 hover:translate-x-1" />
+              </div>
+            </div>
+          </div>
+          <div className="text-center mt-12 scroll-animate" style={{animationDelay: '0.5s'}}>
+            <Link 
+              to="/solutions"
+              className="inline-flex items-center bg-gray-900 text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-all duration-300 hover-lift hover-glow"
+            >
+              See Industry Use Cases
+              <ChevronRight className="w-5 h-5 ml-2 transition-transform duration-200 hover:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Blog Section */}
+      <section className="py-20 bg-white scroll-animate">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16 scroll-animate">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Latest from AsterionDB</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Stay updated with the latest insights, industry trends, and product updates from our team
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <article className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate">
+              <div className="h-48 bg-gradient-to-br from-blue-500 to-blue-700 rounded-t-lg"></div>
+              <div className="p-6">
+                <div className="flex items-center text-sm text-gray-500 mb-2">
+                  <span>December 15, 2024</span>
+                  <span className="mx-2">•</span>
+                  <span>Security</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2 hover:text-blue-700 transition-colors cursor-pointer">
+                  The Evolution of Zero-Trust Architecture
+                </h3>
+                <p className="text-gray-600 mb-4 line-clamp-3">
+                  How AsterionDB is pioneering the next generation of zero-trust security by eliminating traditional attack vectors entirely.
+                </p>
+                <Link to="/blog/evolution-zero-trust" className="text-blue-700 font-medium hover:text-blue-800 transition-colors flex items-center">
+                  Read More <ChevronRight className="w-4 h-4 ml-1" />
+                </Link>
+              </div>
+            </article>
+
+            <article className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate" style={{animationDelay: '0.1s'}}>
+              <div className="h-48 bg-gradient-to-br from-green-500 to-green-700 rounded-t-lg"></div>
+              <div className="p-6">
+                <div className="flex items-center text-sm text-gray-500 mb-2">
+                  <span>December 10, 2024</span>
+                  <span className="mx-2">•</span>
+                  <span>Healthcare</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2 hover:text-blue-700 transition-colors cursor-pointer">
+                  HIPAA Compliance Made Simple
+                </h3>
+                <p className="text-gray-600 mb-4 line-clamp-3">
+                  Discover how consolidating medical records and DICOM images in the database streamlines HIPAA compliance.
+                </p>
+                <Link to="/blog/hipaa-compliance-simple" className="text-blue-700 font-medium hover:text-blue-800 transition-colors flex items-center">
+                  Read More <ChevronRight className="w-4 h-4 ml-1" />
+                </Link>
+              </div>
+            </article>
+
+            <article className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate" style={{animationDelay: '0.2s'}}>
+              <div className="h-48 bg-gradient-to-br from-purple-500 to-purple-700 rounded-t-lg"></div>
+              <div className="p-6">
+                <div className="flex items-center text-sm text-gray-500 mb-2">
+                  <span>December 5, 2024</span>
+                  <span className="mx-2">•</span>
+                  <span>Technology</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2 hover:text-blue-700 transition-colors cursor-pointer">
+                  Converged Computing: The Future is Now
+                </h3>
+                <p className="text-gray-600 mb-4 line-clamp-3">
+                  Understanding how data convergence eliminates complexity while enhancing security and performance.
+                </p>
+                <Link to="/blog/converged-computing-future" className="text-blue-700 font-medium hover:text-blue-800 transition-colors flex items-center">
+                  Read More <ChevronRight className="w-4 h-4 ml-1" />
+                </Link>
+              </div>
+            </article>
+          </div>
+          
+          <div className="text-center scroll-animate" style={{animationDelay: '0.3s'}}>
+            <Link 
+              to="/blog"
+              className="inline-flex items-center bg-gray-900 text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-all duration-300 hover-lift hover-glow"
+            >
+              View All Articles
+              <ChevronRight className="w-5 h-5 ml-2 transition-transform duration-200 hover:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 bg-gray-50 scroll-animate">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16 scroll-animate">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+            <p className="text-xl text-gray-600">
+              Get quick answers to common questions about AsterionDB
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate">
+              <h3 className="text-lg font-bold text-gray-900 mb-3">Is storing files in a database really secure?</h3>
+              <p className="text-gray-600">
+                Yes! The database is actually more secure than file systems. AsterionDB eliminates the file system vulnerabilities that hackers exploit, providing granular security and eliminating traditional attack vectors.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate" style={{animationDelay: '0.1s'}}>
+              <h3 className="text-lg font-bold text-gray-900 mb-3">How does AsterionDB handle large files?</h3>
+              <p className="text-gray-600">
+                We use Oracle SecureFiles technology for optimal BLOB performance. Modern database storage is specifically designed for large objects and often outperforms traditional file systems.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate" style={{animationDelay: '0.2s'}}>
+              <h3 className="text-lg font-bold text-gray-900 mb-3">Can I integrate with existing applications?</h3>
+              <p className="text-gray-600">
+                Absolutely! AsterionDB provides a comprehensive REST API that allows seamless integration with applications built on any platform while gaining our security benefits.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate" style={{animationDelay: '0.3s'}}>
+              <h3 className="text-lg font-bold text-gray-900 mb-3">What about compliance requirements?</h3>
+              <p className="text-gray-600">
+                AsterionDB simplifies compliance by centralizing all data and logic. This makes it easier to implement and demonstrate compliance with HIPAA, PCI DSS, SOX, and other regulations.
+              </p>
+            </div>
+          </div>
+
+          <div className="text-center mt-12 scroll-animate" style={{animationDelay: '0.4s'}}>
+            <Link 
+              to="/resources"
+              className="inline-flex items-center text-blue-700 font-semibold hover:text-blue-800 transition-colors duration-200"
+            >
+              View All FAQs
+              <ChevronRight className="w-5 h-5 ml-2 transition-transform duration-200 hover:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default HomePage;
