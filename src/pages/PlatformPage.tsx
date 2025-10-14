@@ -219,7 +219,7 @@ const PlatformPage: React.FC = () => {
                   <td className="px-6 py-4 text-center text-green-600">✓ Zero-Trust</td>
                   <td className="px-6 py-4 text-center text-yellow-600">~ Application</td>
                   <td className="px-6 py-4 text-center text-yellow-600">~ IAM</td>
-                  <td className="px-6 py-4 text-center text-yellow-600">~ Database</td>
+                  <td className="px-6 py-4 text-center text-yellow-600">~ Limited</td>
                 </tr>
                 <tr className="border-t bg-gray-50">
                   <td className="px-6 py-4 font-medium text-gray-900">Business Logic Integration</td>
