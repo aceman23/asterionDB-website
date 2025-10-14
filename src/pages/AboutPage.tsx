@@ -203,7 +203,7 @@ const AboutPage: React.FC = () => {
               <div className="md:flex">
                 <div className="md:flex-shrink-0 bg-white flex items-center justify-center p-8">
                   <img
-                    src="/RickKhan.png"
+                    src="/Rick Kahn.png"
                     alt="Rick Kahn"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
                   />
