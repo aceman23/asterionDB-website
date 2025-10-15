@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Database, Shield, Zap, Network, Server, Cloud, ArrowRight } from 'lucide-react';
+import ReactPlayer from 'react-player'
 
 const PlatformPage: React.FC = () => {
+
+  const [ videoPlaying, setVideoPlaying ] = useState(false);
+
   return (
     <div>
       {/* Hero Section */}
@@ -234,7 +238,86 @@ const PlatformPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Technical Architecture Video */}
+      {/* Introduction Video */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-6">Introduction to AsterionDB Video</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Get an high-level introduction to AsterionDB from our engineering team
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2">
+              <div className="bg-gray-900 rounded-lg overflow-hidden shadow-2xl aspect-video">
+                <div className="w-full h-full flex items-center justify-center">
+                  <ReactPlayer className='react-player' width='100%' height='100%' src={'https://cloud-eval.asteriondb.com/streaming/streamObject?68PVB1VI8KBVN6A6819RAMS4MEPKU947'} controls={true} />                  
+                </div>
+              </div>
+            </div>
+            
+            <div className="bg-gray-50 rounded-lg p-8">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">What You'll Learn</h3>
+              <ul className="space-y-4">
+                <li className="flex items-start space-x-3">
+                  <ArrowRight className="w-5 h-5 text-blue-600 mt-1" />
+                  <span className="text-gray-700">How assets in the middle-tier are at risk</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <ArrowRight className="w-5 h-5 text-blue-600 mt-1" />
+                  <span className="text-gray-700">How AsterionDB moves assets out of the middle-tier</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <ArrowRight className="w-5 h-5 text-blue-600 mt-1" />
+                  <span className="text-gray-700">Upload objects through an integrated gateway</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <ArrowRight className="w-5 h-5 text-blue-600 mt-1" />
+                  <span className="text-gray-700">Creating keywords and tags</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <ArrowRight className="w-5 h-5 text-blue-600 mt-1" />
+                  <span className="text-gray-700">Applying keywords and tags</span>
+                </li>
+                <li className="flex items-start space-x-3">
+                  <ArrowRight className="w-5 h-5 text-blue-600 mt-1" />
+                  <span className="text-gray-700">Searching for content</span>
+                </li>
+              </ul>
+              <button className="w-full bg-blue-700 text-white py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200 mt-6">
+                Download Technical Guide
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-blue-900 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl font-bold mb-6">Ready to Transform Your Architecture?</h2>
+          <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
+            Experience the power of converged computing with AsterionDB. Contact our team for a personalized demo 
+            and see how we can simplify your data architecture while enhancing security.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button className="bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-colors duration-200">
+              Schedule a Demo
+            </button>
+            <button className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200">
+              Contact Sales
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default PlatformPage;
+
+      {/* Technical Architecture Video  Waiting for a new video to be produced...
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
@@ -296,27 +379,4 @@ const PlatformPage: React.FC = () => {
           </div>
         </div>
       </section>
-
-      {/* CTA Section */}
-      <section className="py-20 bg-blue-900 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold mb-6">Ready to Transform Your Architecture?</h2>
-          <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
-            Experience the power of converged computing with AsterionDB. Contact our team for a personalized demo 
-            and see how we can simplify your data architecture while enhancing security.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-colors duration-200">
-              Schedule a Demo
-            </button>
-            <button className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200">
-              Contact Sales
-            </button>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-};
-
-export default PlatformPage;
+*/}
