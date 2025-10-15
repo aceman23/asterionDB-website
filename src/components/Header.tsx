@@ -9,8 +9,8 @@ const Header: React.FC = () => {
   const location = useLocation();
 
   const navigation = [
-    { name: 'Platform', href: '/platform' },
     { name: 'Trace', href: '/trace' },
+    { name: 'Platform', href: '/platform' },
     { name: 'Industries', href: '/solutions' },
     { name: 'Security', href: '/security' },
     { name: 'Pricing', href: '/pricing' },
