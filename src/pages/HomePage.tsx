@@ -121,12 +121,18 @@ const HomePage: React.FC = () => {
                       Stop ransomware and hackers by eliminating the file systems they rely on to find your assets.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                      <button className="bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 shadow-lg hover-lift hover-glow">
+                      <a
+                        href="mailto:sales@asteriondb.com?subject=Inquiry&body=Name:%0D%0A%0D%0AOrganization:%0D%0A%0D%0AEmail:%0D%0A%0D%0ATelephone Number:%0D%0A"
+                        className="bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 shadow-lg hover-lift hover-glow text-center"
+                      >
                         Contact Sales For a Free Trial
-                      </button>
-                      <button className="border-2 border-blue-200 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 hover-lift">
+                      </a>
+                      <Link
+                        to="/resources"
+                        className="border-2 border-blue-200 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 hover-lift text-center"
+                      >
                         Read the EMA White Paper
-                      </button>
+                      </Link>
                     </div>
                     <div className="flex items-center space-x-8 text-sm text-blue-200">
                       <span className="font-semibold">Trusted by:</span>
