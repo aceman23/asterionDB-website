@@ -25,7 +25,8 @@ const ResourcesPage: React.FC = () => {
       description: 'Technical deep dive into AsterionDB\'s alignment with DoD cybersecurity frameworks',
       type: 'Video Presentation',
       icon: Play,
-      action: 'Watch Video'
+      action: 'Watch Video',
+      link: 'https://support.asteriondb.com/asteriondb-presentation-to-disa/'
     },
     {
       title: 'Installation Guide',
