@@ -425,7 +425,12 @@ const HomePage: React.FC = () => {
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="scroll-animate">
-              <div className="bg-gray-900 rounded-lg overflow-hidden shadow-2xl aspect-video hover-lift hover-glow transition-all duration-300">
+              <a
+                href="https://cloud-eval.asteriondb.com/streaming/streamObject?4A9U1JJB1B7AYNAOU9ZGHGA409G68NFH"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block bg-gray-900 rounded-lg overflow-hidden shadow-2xl aspect-video hover-lift hover-glow transition-all duration-300"
+              >
                 <div className="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
                   <div className="text-center">
                     <div className="bg-blue-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-4 cursor-pointer hover:bg-blue-500 transition-all duration-300 animate-pulse-glow hover:scale-110">
@@ -433,31 +438,31 @@ const HomePage: React.FC = () => {
                         <path d="M8 5v14l11-7z"/>
                       </svg>
                     </div>
-                    <p className="text-blue-200 font-medium">AsterionDB Platform Overview</p>
+                    <p className="text-blue-200 font-medium">Using AsterionDB to manage AI/ML Workflows</p>
                     <p className="text-blue-300 text-sm">15 minutes</p>
                   </div>
                 </div>
-              </div>
+              </a>
             </div>
             
             <div className="scroll-animate" style={{animationDelay: '0.2s'}}>
-              <h3 className="text-3xl font-bold mb-6">Complete Platform Walkthrough</h3>
+              <h3 className="text-3xl font-bold mb-6">AI/ML Workflows with AsterionDB</h3>
               <ul className="space-y-4 mb-8">
                 <li className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-blue-300 rounded-full mt-2"></div>
-                  <span className="text-blue-100">Live demonstration of data consolidation process</span>
+                  <span className="text-blue-100">Managing unstructured data for AI/ML pipelines</span>
                 </li>
                 <li className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-blue-300 rounded-full mt-2"></div>
-                  <span className="text-blue-100">Zero-Trust security architecture in practice</span>
+                  <span className="text-blue-100">Secure data preparation and model training workflows</span>
                 </li>
                 <li className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-blue-300 rounded-full mt-2"></div>
-                  <span className="text-blue-100">REST API integration examples</span>
+                  <span className="text-blue-100">Data provenance and lineage tracking for AI systems</span>
                 </li>
                 <li className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-blue-300 rounded-full mt-2"></div>
-                  <span className="text-blue-100">Real-world use case implementations</span>
+                  <span className="text-blue-100">Enterprise-scale AI data management solutions</span>
                 </li>
               </ul>
               <div className="flex flex-col sm:flex-row gap-4">
