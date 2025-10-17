@@ -18,7 +18,8 @@ const ResourcesPage: React.FC = () => {
       description: 'Executive briefing on AsterionDB\'s security architecture for government applications',
       type: 'Video Presentation',
       icon: Play,
-      action: 'Watch Video'
+      action: 'Watch Video',
+      link: 'https://support.asteriondb.com/don-presentation/'
     },
     {
       title: 'DISA Technical Briefing',
