@@ -199,9 +199,14 @@ const ResourcesPage: React.FC = () => {
               <p className="text-gray-600 mb-6">
                 Comprehensive technical guides, API documentation, and implementation best practices.
               </p>
-              <button className="bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200">
+              <a
+                href="https://support.asteriondb.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200"
+              >
                 Access Documentation
-              </button>
+              </a>
             </div>
 
             <div className="text-center p-8 bg-green-50 rounded-lg">
