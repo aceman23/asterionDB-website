@@ -258,6 +258,32 @@ const AboutPage: React.FC = () => {
                 </div>
               </div>
             </div>
+
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+              <div className="md:flex">
+                <div className="md:flex-shrink-0 bg-gradient-to-br from-blue-100 to-gray-100 flex items-center justify-center p-8">
+                  <img
+                    src="/Anton_Color_HighRes.jpg"
+                    alt="Anton Shein"
+                    className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
+                  />
+                </div>
+                <div className="p-8">
+                  <div className="mb-4">
+                    <h3 className="text-2xl font-bold text-gray-900">Anton Shein</h3>
+                    <p className="text-blue-700 font-semibold text-lg">Director of Growth Marketing</p>
+                  </div>
+                  <div className="text-gray-700 space-y-3">
+                    <p>
+                      With over 20 years of experience in IT, Anton excels at driving enterprise-level growth for SaaS & Mobile apps through strategic AI implementation.
+                    </p>
+                    <p>
+                      His expertise includes managing web & mobile app development, digital growth marketing, user acquisition, and the optimization of ad performance. Anton brings a wealth of knowledge in scaling technology businesses and implementing data-driven growth strategies that deliver measurable results.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
