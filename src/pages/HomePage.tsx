@@ -125,7 +125,7 @@ const HomePage: React.FC = () => {
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 mb-8">
                       <a
-                        href="mailto:sales@asteriondb.com?subject=Inquiry&body=Name:%0D%0A%0D%0AOrganization:%0D%0A%0D%0AEmail:%0D%0A%0D%0ATelephone Number:%0D%0A"
+                        href="mailto:sales@asteriondb.com?subject=Free Trial Request - AsterionDB&body=I am interested in a free trial of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: %0D%0A%0D%0APlease provide details about your use case:"
                         className="bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 shadow-lg hover-lift hover-glow text-center"
                       >
                         Contact Sales For a Free Trial
