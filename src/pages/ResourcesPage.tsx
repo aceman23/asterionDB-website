@@ -10,7 +10,8 @@ const ResourcesPage: React.FC = () => {
       description: 'Independent analysis of AsterionDB\'s converged computing approach and security benefits',
       type: 'PDF Document',
       icon: FileText,
-      action: 'Download PDF'
+      action: 'Download PDF',
+      link: 'https://cloud-eval.asteriondb.com/streaming/streamObject?D1CCZFMQINV3ST679CWD2PNCUU6P300I'
     },
     {
       title: 'U.S. Department of Navy Presentation',
@@ -24,7 +25,8 @@ const ResourcesPage: React.FC = () => {
       description: 'Technical deep dive into AsterionDB\'s alignment with DoD cybersecurity frameworks',
       type: 'Video Presentation',
       icon: Play,
-      action: 'Watch Video'
+      action: 'Watch Video',
+      link: 'https://support.asteriondb.com/asteriondb-presentation-to-disa/'
     },
     {
       title: 'Installation Guide',
@@ -110,10 +112,22 @@ const ResourcesPage: React.FC = () => {
                         <span className="text-sm font-medium text-gray-500 bg-gray-200 px-3 py-1 rounded-full">
                           {resource.type}
                         </span>
-                        <button className="bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200 flex items-center">
-                          {resource.action}
-                          <ExternalLink className="w-4 h-4 ml-2" />
-                        </button>
+                        {resource.link ? (
+                          <a
+                            href={resource.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200 flex items-center"
+                          >
+                            {resource.action}
+                            <ExternalLink className="w-4 h-4 ml-2" />
+                          </a>
+                        ) : (
+                          <button className="bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200 flex items-center">
+                            {resource.action}
+                            <ExternalLink className="w-4 h-4 ml-2" />
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
