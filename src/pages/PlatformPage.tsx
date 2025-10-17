@@ -29,13 +29,19 @@ const PlatformPage: React.FC = () => {
               AsterionDB delivers a <strong>unified platform</strong> that eliminates fragmentation by bringing structured data, unstructured content, and business logic together in a single, secure environment.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <button className="bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-500 transition-all duration-300 shadow-lg hover-lift hover-glow inline-flex items-center justify-center">
+              <a
+                href="mailto:sales@asteriondb.com?subject=AsterionDB Architecture Exploration&body=I am interested in exploring the AsterionDB architecture.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+                className="bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-500 transition-all duration-300 shadow-lg hover-lift hover-glow inline-flex items-center justify-center"
+              >
                 Explore the Architecture
                 <ArrowRight className="w-5 h-5 ml-2" />
-              </button>
-              <button className="border-2 border-slate-300 text-white px-8 py-4 rounded-lg font-semibold hover:bg-slate-800 transition-all duration-300 hover-lift">
+              </a>
+              <a
+                href="mailto:sales@asteriondb.com?subject=AsterionDB Technical Demo Request&body=I am interested in requesting a technical demo of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+                className="border-2 border-slate-300 text-white px-8 py-4 rounded-lg font-semibold hover:bg-slate-800 transition-all duration-300 hover-lift text-center"
+              >
                 Request a Technical Demo
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -285,9 +291,12 @@ const PlatformPage: React.FC = () => {
                   <span className="text-gray-700">Searching for content</span>
                 </li>
               </ul>
-              <button className="w-full bg-blue-700 text-white py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200 mt-6">
+              <a
+                href="mailto:sales@asteriondb.com?subject=AsterionDB Technical Guide Download Request&body=I am interested in downloading the AsterionDB technical guide.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+                className="block w-full bg-blue-700 text-white py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200 mt-6 text-center"
+              >
                 Download Technical Guide
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -302,12 +311,18 @@ const PlatformPage: React.FC = () => {
             and see how we can simplify your data architecture while enhancing security.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-colors duration-200">
+            <a
+              href="mailto:sales@asteriondb.com?subject=AsterionDB Demo Request&body=I am interested in scheduling a demo of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+              className="bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-colors duration-200 text-center"
+            >
               Schedule a Demo
-            </button>
-            <button className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200">
+            </a>
+            <a
+              href="mailto:sales@asteriondb.com?subject=AsterionDB Sales Inquiry&body=I am interested in contacting sales about AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+              className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200 text-center"
+            >
               Contact Sales
-            </button>
+            </a>
           </div>
         </div>
       </section>
