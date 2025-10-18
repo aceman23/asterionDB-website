@@ -2,6 +2,12 @@ import React from 'react';
 import { Check, X, Star, Users, Building, Zap } from 'lucide-react';
 
 const PricingPage: React.FC = () => {
+  const createEmailLink = (tierName: string, price: string, period: string) => {
+    const subject = `AsterionDB ${tierName} Inquiry - ${price}${period ? '/' + period : ''}`;
+    const body = `I am interested in the AsterionDB ${tierName} plan.\n\nPlease provide me with more information.\n\nName: \nOrganization: \nEmail: \nTel Number: `;
+    return `mailto:sales@asteriondb.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   const pricingTiers = [
     {
       name: 'Development & Evaluation',
@@ -215,9 +221,12 @@ const PricingPage: React.FC = () => {
                       </div>
                     )}
 
-                    <button className={`w-full ${colorClasses.button} text-white py-4 rounded-lg font-semibold transition-colors duration-200`}>
+                    <a
+                      href={createEmailLink(tier.name, tier.price, tier.period)}
+                      className={`block w-full ${colorClasses.button} text-white py-4 rounded-lg font-semibold transition-colors duration-200 text-center`}
+                    >
                       {tier.cta}
-                    </button>
+                    </a>
                   </div>
                 </div>
               );
@@ -302,12 +311,18 @@ const PricingPage: React.FC = () => {
             We'll help you choose the right licensing model and provide a detailed implementation plan.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200">
+            <a
+              href={createEmailLink('Custom Enterprise Plan', 'Custom Pricing', '')}
+              className="bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200"
+            >
               Contact Us for a Specific Price Quote
-            </button>
-            <button className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors duration-200">
+            </a>
+            <a
+              href={createEmailLink('Consultation Request', 'N/A', '')}
+              className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors duration-200"
+            >
               Schedule Consultation
-            </button>
+            </a>
           </div>
         </div>
       </section>

@@ -93,13 +93,19 @@ const TracePage: React.FC = () => {
               AsterionDB Trace delivers the API-driven provenance solutions necessary for <strong>enterprise-level growth</strong> and auditable LLM training across your organization.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <button className="bg-emerald-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-emerald-500 transition-all duration-300 shadow-lg hover-lift hover-glow inline-flex items-center justify-center">
+              <a
+                href="mailto:sales@asteriondb.com?subject=AI Data Trace - Secure LLM Data Foundation&body=I am interested in securing my LLM data foundation with AI Data Trace by AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+                className="bg-emerald-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-emerald-500 transition-all duration-300 shadow-lg hover-lift hover-glow inline-flex items-center justify-center"
+              >
                 Secure Your LLM Data Foundation
                 <ArrowRight className="w-5 h-5 ml-2" />
-              </button>
-              <button className="border-2 border-slate-300 text-white px-8 py-4 rounded-lg font-semibold hover:bg-slate-800 transition-all duration-300 hover-lift">
+              </a>
+              <a
+                href="mailto:sales@asteriondb.com?subject=AI Data Trace - Architectural Review Request&body=I am interested in scheduling an architectural review for AI Data Trace by AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+                className="border-2 border-slate-300 text-white px-8 py-4 rounded-lg font-semibold hover:bg-slate-800 transition-all duration-300 hover-lift text-center"
+              >
                 Schedule an Architectural Review
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -493,10 +499,13 @@ const TracePage: React.FC = () => {
             AI solution architecting to drive client success.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center scroll-animate">
-            <button className="bg-white text-emerald-700 px-8 py-4 rounded-lg font-semibold hover:bg-emerald-50 transition-all duration-300 shadow-lg hover-lift hover-glow inline-flex items-center justify-center">
+            <a
+              href="mailto:sales@asteriondb.com?subject=AI Data Trace - Architectural Review and Demo Request&body=I am interested in scheduling an architectural review and demo for AI Data Trace by AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+              className="bg-white text-emerald-700 px-8 py-4 rounded-lg font-semibold hover:bg-emerald-50 transition-all duration-300 shadow-lg hover-lift hover-glow inline-flex items-center justify-center"
+            >
               Schedule an Architectural Review and Demo
               <ArrowRight className="w-5 h-5 ml-2" />
-            </button>
+            </a>
             <Link
               to="/platform"
               className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-emerald-700 transition-all duration-300 hover-lift inline-flex items-center justify-center"

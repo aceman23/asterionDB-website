@@ -10,21 +10,24 @@ const ResourcesPage: React.FC = () => {
       description: 'Independent analysis of AsterionDB\'s converged computing approach and security benefits',
       type: 'PDF Document',
       icon: FileText,
-      action: 'Download PDF'
+      action: 'Download PDF',
+      link: 'https://cloud-eval.asteriondb.com/streaming/streamObject?D1CCZFMQINV3ST679CWD2PNCUU6P300I'
     },
     {
       title: 'U.S. Department of Navy Presentation',
       description: 'Executive briefing on AsterionDB\'s security architecture for government applications',
       type: 'Video Presentation',
       icon: Play,
-      action: 'Watch Video'
+      action: 'Watch Video',
+      link: 'https://support.asteriondb.com/don-presentation/'
     },
     {
       title: 'DISA Technical Briefing',
       description: 'Technical deep dive into AsterionDB\'s alignment with DoD cybersecurity frameworks',
       type: 'Video Presentation',
       icon: Play,
-      action: 'Watch Video'
+      action: 'Watch Video',
+      link: 'https://support.asteriondb.com/asteriondb-presentation-to-disa/'
     },
     {
       title: 'Installation Guide',
@@ -110,10 +113,22 @@ const ResourcesPage: React.FC = () => {
                         <span className="text-sm font-medium text-gray-500 bg-gray-200 px-3 py-1 rounded-full">
                           {resource.type}
                         </span>
-                        <button className="bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200 flex items-center">
-                          {resource.action}
-                          <ExternalLink className="w-4 h-4 ml-2" />
-                        </button>
+                        {resource.link ? (
+                          <a
+                            href={resource.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200 flex items-center"
+                          >
+                            {resource.action}
+                            <ExternalLink className="w-4 h-4 ml-2" />
+                          </a>
+                        ) : (
+                          <button className="bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200 flex items-center">
+                            {resource.action}
+                            <ExternalLink className="w-4 h-4 ml-2" />
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -184,9 +199,14 @@ const ResourcesPage: React.FC = () => {
               <p className="text-gray-600 mb-6">
                 Comprehensive technical guides, API documentation, and implementation best practices.
               </p>
-              <button className="bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200">
+              <a
+                href="https://support.asteriondb.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200"
+              >
                 Access Documentation
-              </button>
+              </a>
             </div>
 
             <div className="text-center p-8 bg-green-50 rounded-lg">
@@ -227,12 +247,18 @@ const ResourcesPage: React.FC = () => {
             Contact us directly for immediate assistance with your specific use case.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200">
+            <a
+              href="mailto:sales@asteriondb.com?subject=Technical Support Request&body=I need technical assistance with AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: %0D%0A%0D%0APlease describe your issue:"
+              className="bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200 text-center"
+            >
               Contact Technical Support
-            </button>
-            <button className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors duration-200">
+            </a>
+            <a
+              href="mailto:sales@asteriondb.com?subject=AsterionDB Live Demo Request&body=I am interested in scheduling a live demo of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+              className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors duration-200 text-center"
+            >
               Schedule Demo
-            </button>
+            </a>
           </div>
         </div>
       </section>

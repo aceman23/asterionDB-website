@@ -211,10 +211,13 @@ const ProductVideoPage: React.FC = () => {
                   </div>
                 </div>
                 
-                <button className="w-full bg-purple-700 text-white py-3 rounded-lg font-semibold hover:bg-purple-800 transition-colors duration-200 flex items-center justify-center">
+                <a
+                  href="mailto:sales@asteriondb.com?subject=AsterionDB Slides Download Request&body=I am interested in downloading the AsterionDB presentation slides.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+                  className="block w-full bg-purple-700 text-white py-3 rounded-lg font-semibold hover:bg-purple-800 transition-colors duration-200 flex items-center justify-center"
+                >
                   <Download className="w-5 h-5 mr-2" />
                   Download Slides
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -323,13 +326,19 @@ const ProductVideoPage: React.FC = () => {
             Our experts will walk through AsterionDB's capabilities with your data and scenarios.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200 flex items-center justify-center">
+            <a
+              href="mailto:sales@asteriondb.com?subject=AsterionDB Live Demo Request&body=I am interested in scheduling a live demo of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+              className="bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200 flex items-center justify-center"
+            >
               Schedule Live Demo
               <ChevronRight className="w-5 h-5 ml-2" />
-            </button>
-            <button className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors duration-200">
+            </a>
+            <a
+              href="mailto:sales@asteriondb.com?subject=AsterionDB Sales Inquiry&body=I am interested in contacting the sales team about AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+              className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors duration-200 text-center"
+            >
               Contact Sales Team
-            </button>
+            </a>
           </div>
         </div>
       </section>
