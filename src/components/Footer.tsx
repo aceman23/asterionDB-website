@@ -23,12 +23,12 @@ const Footer: React.FC = () => {
               <a href="mailto:sales@asteriondb.com" className="hover:text-white transition-colors">
                 sales@asteriondb.com
               </a>
-            </div>
-            <div className="flex items-center space-x-2 text-gray-400 mb-2">
+           </div>
+{/*            <div className="flex items-center space-x-2 text-gray-400 mb-2">
               <Phone className="h-4 w-4" />
               <span>1-800-ASTERION</span>
-            </div>
-          </div>
+            </div> */}
+          </div> 
 
           <div>
             <h3 className="text-lg font-semibold mb-4">Products</h3>
@@ -117,7 +117,7 @@ const Footer: React.FC = () => {
         <div className="border-t border-gray-800 mt-8 pt-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-center md:text-left text-gray-400">
-              <p>&copy; 2025 AsterionDB. All rights reserved. | Privacy Policy | Terms of Service</p>
+              <p>&copy; 2025 Asterion Database Technology Group, LLC. All rights reserved. | <a href="https://cloud-eval.asteriondb.com/streaming/streamObject?YMG8YTBDD8LR8SEC80DL3ZHEZT8KOYJH" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</a> | Terms of Service</p>
             </div>
             <div className="flex items-center gap-4">
               <span className="text-gray-400 text-sm font-semibold">Official Oracle Partner</span>
