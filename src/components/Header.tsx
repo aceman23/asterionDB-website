@@ -119,8 +119,8 @@ const Header: React.FC = () => {
               )}
             </div>
             
-            <a 
-              href="mailto:sales@asteriondb.com" 
+            <a
+              href="mailto:sales@asteriondb.com?subject=Sales Inquiry - AsterionDB&body=I am interested in learning more about AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: %0D%0A%0D%0AArea of Interest:%0D%0A%0D%0APlease provide details about your requirements:"
               className="bg-blue-700 text-white px-4 py-2 rounded-md hover:bg-blue-800 transition-all duration-300 font-medium hover-lift hover-glow"
               onClick={handleLinkClick}
             >
@@ -167,8 +167,8 @@ const Header: React.FC = () => {
                   {item.name}
                 </Link>
               ))}
-              <a 
-                href="mailto:sales@asteriondb.com" 
+              <a
+                href="mailto:sales@asteriondb.com?subject=Sales Inquiry - AsterionDB&body=I am interested in learning more about AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: %0D%0A%0D%0AArea of Interest:%0D%0A%0D%0APlease provide details about your requirements:"
                 className="block w-full text-left bg-blue-700 text-white px-3 py-2 rounded-md hover:bg-blue-800 transition-colors duration-200 font-medium mt-2"
                 onClick={handleLinkClick}
               >

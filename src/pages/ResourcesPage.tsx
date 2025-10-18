@@ -18,7 +18,8 @@ const ResourcesPage: React.FC = () => {
       description: 'Executive briefing on AsterionDB\'s security architecture for government applications',
       type: 'Video Presentation',
       icon: Play,
-      action: 'Watch Video'
+      action: 'Watch Video',
+      link: 'https://support.asteriondb.com/don-presentation/'
     },
     {
       title: 'DISA Technical Briefing',
@@ -198,9 +199,14 @@ const ResourcesPage: React.FC = () => {
               <p className="text-gray-600 mb-6">
                 Comprehensive technical guides, API documentation, and implementation best practices.
               </p>
-              <button className="bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200">
+              <a
+                href="https://support.asteriondb.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200"
+              >
                 Access Documentation
-              </button>
+              </a>
             </div>
 
             <div className="text-center p-8 bg-green-50 rounded-lg">
@@ -241,12 +247,18 @@ const ResourcesPage: React.FC = () => {
             Contact us directly for immediate assistance with your specific use case.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200">
+            <a
+              href="mailto:sales@asteriondb.com?subject=Technical Support Request&body=I need technical assistance with AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: %0D%0A%0D%0APlease describe your issue:"
+              className="bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200 text-center"
+            >
               Contact Technical Support
-            </button>
-            <button className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors duration-200">
+            </a>
+            <a
+              href="mailto:sales@asteriondb.com?subject=AsterionDB Live Demo Request&body=I am interested in scheduling a live demo of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+              className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors duration-200 text-center"
+            >
               Schedule Demo
-            </button>
+            </a>
           </div>
         </div>
       </section>
