@@ -47,8 +47,6 @@ const ContactPage: React.FC = () => {
         throw new Error(errorData.error || 'Failed to send message');
       } */
 
-      console.log(formData);
-      
       const { data, error } = await supabase.functions.invoke('send-contact-email', {
         body: { ...formData },
       });
@@ -222,7 +220,7 @@ const ContactPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start space-x-4">
+{/*                <div className="flex items-start space-x-4">
                   <div className="bg-blue-100 rounded-lg p-3">
                     <Phone className="w-6 h-6 text-blue-700" />
                   </div>
@@ -244,7 +242,7 @@ const ContactPage: React.FC = () => {
                       United States
                     </p>
                   </div>
-                </div>
+              </div> */}
 
                 <div className="flex items-start space-x-4">
                   <div className="bg-blue-100 rounded-lg p-3">
@@ -254,14 +252,15 @@ const ContactPage: React.FC = () => {
                     <h4 className="font-semibold text-gray-900 mb-1">Business Hours</h4>
                     <p className="text-gray-600">
                       Monday - Friday<br />
-                      9:00 AM - 6:00 PM EST
+                      9:00 AM - 6:00 PM PST/PDT
                     </p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-blue-700 to-blue-900 rounded-lg shadow-lg p-8 text-white">
+
+{/*         <div className="bg-gradient-to-br from-blue-700 to-blue-900 rounded-lg shadow-lg p-8 text-white">
               <h3 className="text-xl font-bold mb-4">Need Immediate Assistance?</h3>
               <p className="text-blue-100 mb-6">
                 For urgent inquiries or technical support, our team is available 24/7.
@@ -269,12 +268,12 @@ const ContactPage: React.FC = () => {
               <button className="w-full bg-white text-blue-900 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200">
                 Emergency Support
               </button>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
 
-      <div className="bg-gray-900 text-white py-16">
+{/*   <div className="bg-gray-900 text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h2 className="text-3xl font-bold mb-6">Trusted by Leading Organizations</h2>
@@ -289,7 +288,7 @@ const ContactPage: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
+          </div> */}
     </div>
   );
 };
