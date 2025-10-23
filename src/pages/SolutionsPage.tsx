@@ -510,12 +510,11 @@ const SolutionsPage: React.FC = () => {
             Contact our specialists to explore solutions designed for your specific requirements.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              to="/contact"
+            <a href="https://calendly.com/s-guilford/have-a-chat-w-steve" target="_blank"
               className="bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200 inline-block"
             >
               Schedule Industry Demo
-            </Link>
+            </a>
             <Link
               to="/contact"
               className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors duration-200 inline-block"

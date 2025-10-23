@@ -327,7 +327,7 @@ const ProductVideoPage: React.FC = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="mailto:sales@asteriondb.com?subject=AsterionDB Live Demo Request&body=I am interested in scheduling a live demo of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+              href="https://calendly.com/s-guilford/have-a-chat-w-steve" target="_blank"
               className="bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200 flex items-center justify-center"
             >
               Schedule Live Demo
