@@ -285,9 +285,10 @@ const SecurityPage: React.FC = () => {
             AsterionDB can transform your organization's security posture and eliminate traditional attack vectors.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200">
+            <a href="https://calendly.com/s-guilford/have-a-chat-w-steve" target="_blank"
+               className="bg-white text-gray-900 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200">
               Schedule Security Assessment
-            </button>
+            </a>
             <button className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors duration-200">
               Contact Security Team
             </button>

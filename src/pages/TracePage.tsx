@@ -101,7 +101,7 @@ const TracePage: React.FC = () => {
                 <ArrowRight className="w-5 h-5 ml-2" />
               </a>
               <a
-                href="mailto:sales@asteriondb.com?subject=AI Data Trace - Architectural Review Request&body=I am interested in scheduling an architectural review for AI Data Trace by AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+                href="https://calendly.com/s-guilford/have-a-chat-w-steve" target="_blank"
                 className="border-2 border-slate-300 text-white px-8 py-4 rounded-lg font-semibold hover:bg-slate-800 transition-all duration-300 hover-lift text-center"
               >
                 Schedule an Architectural Review
@@ -500,7 +500,7 @@ const TracePage: React.FC = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center scroll-animate">
             <a
-              href="mailto:sales@asteriondb.com?subject=AI Data Trace - Architectural Review and Demo Request&body=I am interested in scheduling an architectural review and demo for AI Data Trace by AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+              href="https://calendly.com/s-guilford/have-a-chat-w-steve" target="_blank"
               className="bg-white text-emerald-700 px-8 py-4 rounded-lg font-semibold hover:bg-emerald-50 transition-all duration-300 shadow-lg hover-lift hover-glow inline-flex items-center justify-center"
             >
               Schedule an Architectural Review and Demo

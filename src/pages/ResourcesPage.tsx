@@ -230,9 +230,10 @@ const ResourcesPage: React.FC = () => {
               <p className="text-gray-600 mb-6">
                 Schedule a one-on-one session with our technical experts for personalized guidance.
               </p>
-              <button className="bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-800 transition-colors duration-200">
+              <a href="https://calendly.com/s-guilford/have-a-chat-w-steve" target="_blank"
+                 className="bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-800 transition-colors duration-200">
                 Schedule Consultation
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -254,7 +255,7 @@ const ResourcesPage: React.FC = () => {
               Contact Technical Support
             </a>
             <a
-              href="mailto:sales@asteriondb.com?subject=AsterionDB Live Demo Request&body=I am interested in scheduling a live demo of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+              href="https://calendly.com/s-guilford/have-a-chat-w-steve" target="_blank"
               className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors duration-200 text-center"
             >
               Schedule Demo

@@ -473,8 +473,7 @@ const HomePage: React.FC = () => {
                   Watch All Videos
                   <ChevronRight className="w-5 h-5 ml-2" />
                 </Link>
-                <a
-                  href="mailto:sales@asteriondb.com?subject=AsterionDB Live Demo Request&body=I am interested in scheduling a live demo of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+                <a href="https://calendly.com/s-guilford/have-a-chat-w-steve" target="_blank"
                   className="border-2 border-blue-200 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 hover-lift text-center"
                 >
                   Schedule Live Demo

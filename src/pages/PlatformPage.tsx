@@ -37,7 +37,7 @@ const PlatformPage: React.FC = () => {
                 <ArrowRight className="w-5 h-5 ml-2" />
               </a>
               <a
-                href="mailto:sales@asteriondb.com?subject=AsterionDB Technical Demo Request&body=I am interested in requesting a technical demo of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+                href="https://calendly.com/s-guilford/have-a-chat-w-steve" target="_blank"
                 className="border-2 border-slate-300 text-white px-8 py-4 rounded-lg font-semibold hover:bg-slate-800 transition-all duration-300 hover-lift text-center"
               >
                 Request a Technical Demo
@@ -312,7 +312,7 @@ const PlatformPage: React.FC = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="mailto:sales@asteriondb.com?subject=AsterionDB Demo Request&body=I am interested in scheduling a demo of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+              href="https://calendly.com/s-guilford/have-a-chat-w-steve" target="_blank"
               className="bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-colors duration-200 text-center"
             >
               Schedule a Demo
