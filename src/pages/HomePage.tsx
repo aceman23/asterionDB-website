@@ -258,7 +258,10 @@ const HomePage: React.FC = () => {
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">1. Consolidate</h3>
               <p className="text-gray-600">
-                Merge all data types (structured & unstructured) and business logic into the Oracle Database.
+                Integrate existing applications by migrating unstructured data into the Oracle Database.
+              </p>
+              <p className="text-gray-600">
+                Build new applications using AsterionDB.
               </p>
             </div>
             <div className="text-center scroll-animate hover-lift" style={{animationDelay: '0.3s'}}>
