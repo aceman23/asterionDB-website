@@ -260,9 +260,6 @@ const HomePage: React.FC = () => {
               <p className="text-gray-600">
                 Integrate existing applications by migrating unstructured data into the Oracle Database.
               </p>
-              <p className="text-gray-600">
-                Build new applications using AsterionDB.
-              </p>
             </div>
             <div className="text-center scroll-animate hover-lift" style={{animationDelay: '0.3s'}}>
               <div className="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6 hover-glow transition-all duration-300 animate-pulse-glow" style={{animationDelay: '1s'}}>
