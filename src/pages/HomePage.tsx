@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Database, Zap, FileText, Building2, Heart, Scale, Users, ChevronRight, Check, GitBranch, Brain, ArrowRight } from 'lucide-react';
+import { Shield, Database, Zap, FileText, Building2, Heart, Scale, Users, ChevronRight, Check, GitBranch, Brain, ArrowRight, Target, CheckCircle2 } from 'lucide-react';
 
 const HomePage: React.FC = () => {
   const [activeSlide, setActiveSlide] = useState(0);
