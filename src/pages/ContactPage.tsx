@@ -2,7 +2,12 @@ import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js'
 
-const supabase = createClient(`${import.meta.env.VITE_SUPABASE_URL}`, `${import.meta.env.VITE_SUPABASE_ANON_KEY}`)
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
+const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+
+const supabase = supabaseUrl && supabaseKey
+  ? createClient(supabaseUrl, supabaseKey)
+  : null;
 
 const ContactPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -47,11 +52,15 @@ const ContactPage: React.FC = () => {
         throw new Error(errorData.error || 'Failed to send message');
       } */
 
-      const { data, error } = await supabase.functions.invoke('send-contact-email', {
-        body: { ...formData },
-      });
+      if (supabase) {
+        const { data, error } = await supabase.functions.invoke('send-contact-email', {
+          body: { ...formData },
+        });
 
-      if (error !== null) throw new Error(error);
+        if (error !== null) throw new Error(error);
+      } else {
+        console.log('Contact form submission:', formData);
+      }
 
       setSubmitStatus('success');
       setFormData({
