@@ -139,9 +139,9 @@ const HomePage: React.FC = () => {
                     </div>
                     <div className="flex items-center space-x-8 text-sm text-blue-200">
                       <span className="font-semibold">Trusted by:</span>
-                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300">U.S. DoN</span>
-                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.2s'}}>DISA</span>
-                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.4s'}}>DoD CyberSecurity</span>
+                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300">AI Architects</span>
+                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.2s'}}>Data Scientists</span>
+                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.4s'}}>Fortune 1000</span>
                     </div>
                   </div>
                   <div className="hidden lg:flex items-center justify-center scroll-animate" style={{animationDelay: '0.3s'}}>
@@ -258,7 +258,7 @@ const HomePage: React.FC = () => {
               </div>
               <h3 className="text-2xl font-bold text-gray-900 mb-4">1. Consolidate</h3>
               <p className="text-gray-600">
-                Integrate existing applications by migrating unstructured data into the Oracle Database.
+                Modify existing applications by migrating unstructured data into the Oracle Database.
               </p>
             </div>
             <div className="text-center scroll-animate hover-lift" style={{animationDelay: '0.3s'}}>
