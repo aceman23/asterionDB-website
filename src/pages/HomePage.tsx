@@ -406,70 +406,70 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* RAG Security Section - SEO Optimized */}
-      <section className="py-20 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 text-white relative overflow-hidden scroll-animate">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-10 right-10 w-24 h-24 bg-emerald-400 rounded-full animate-float"></div>
-          <div className="absolute bottom-20 left-20 w-32 h-32 bg-blue-400 rounded-full animate-float" style={{animationDelay: '2s'}}></div>
+      <section className="py-20 bg-gradient-to-br from-blue-600 via-teal-600 to-emerald-600 text-white relative overflow-hidden scroll-animate">
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute top-10 right-10 w-24 h-24 bg-white rounded-full animate-float"></div>
+          <div className="absolute bottom-20 left-20 w-32 h-32 bg-white rounded-full animate-float" style={{animationDelay: '2s'}}></div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="text-center mb-12 scroll-animate">
             <h2 className="text-4xl font-bold mb-4">Secure Your RAG Pipeline with AI Data Provenance</h2>
-            <p className="text-xl text-slate-200 max-w-3xl mx-auto">
+            <p className="text-xl text-blue-50 max-w-3xl mx-auto">
               Retrieval-Augmented Generation (RAG) systems need trustworthy data. AI Data Trace by AsterionDB ensures
               every data source in your LLM training pipeline is tracked, auditable, and secure.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-red-500/30 scroll-animate hover-lift">
+            <div className="bg-white/10 backdrop-blur rounded-lg p-6 border border-red-300/40 scroll-animate hover-lift">
               <div className="flex items-center space-x-3 mb-4">
-                <div className="w-10 h-10 bg-red-900/50 rounded-lg flex items-center justify-center">
-                  <Target className="w-5 h-5 text-red-400" />
+                <div className="w-10 h-10 bg-red-100/20 rounded-lg flex items-center justify-center">
+                  <Target className="w-5 h-5 text-red-100" />
                 </div>
-                <h3 className="text-xl font-bold text-red-300">The RAG Challenge</h3>
+                <h3 className="text-xl font-bold text-white">The RAG Challenge</h3>
               </div>
-              <p className="text-slate-200">
+              <p className="text-blue-50">
                 Without data provenance tracking, your RAG systems are vulnerable to inaccuracy, bias,
                 and compliance risks. Unknown data origins undermine AI trustworthiness.
               </p>
             </div>
 
-            <div className="bg-slate-800/50 backdrop-blur rounded-lg p-6 border border-emerald-500/30 scroll-animate hover-lift" style={{animationDelay: '0.1s'}}>
+            <div className="bg-white/10 backdrop-blur rounded-lg p-6 border border-white/40 scroll-animate hover-lift" style={{animationDelay: '0.1s'}}>
               <div className="flex items-center space-x-3 mb-4">
-                <div className="w-10 h-10 bg-emerald-900/50 rounded-lg flex items-center justify-center">
-                  <Shield className="w-5 h-5 text-emerald-400" />
+                <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+                  <Shield className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="text-xl font-bold text-emerald-300">AI Data Trace Solution</h3>
+                <h3 className="text-xl font-bold text-white">AI Data Trace Solution</h3>
               </div>
-              <p className="text-slate-200">
+              <p className="text-blue-50">
                 Complete API-driven data lineage for LLM training. Track every unstructured data source,
                 ensure compliance, and build trustworthy generative AI systems.
               </p>
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-emerald-900/30 to-teal-900/30 backdrop-blur rounded-lg p-8 border border-emerald-500/30 scroll-animate mb-8">
+          <div className="bg-white/10 backdrop-blur rounded-lg p-8 border border-white/30 scroll-animate mb-8">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="flex items-start space-x-3">
-                <CheckCircle2 className="w-6 h-6 text-emerald-400 flex-shrink-0 mt-1" />
+                <CheckCircle2 className="w-6 h-6 text-white flex-shrink-0 mt-1" />
                 <div>
-                  <h4 className="font-bold text-emerald-300 mb-1">Data Origin Tracking</h4>
-                  <p className="text-slate-200 text-sm">Know exactly where each training data source originated</p>
+                  <h4 className="font-bold text-white mb-1">Data Origin Tracking</h4>
+                  <p className="text-blue-50 text-sm">Know exactly where each training data source originated</p>
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <CheckCircle2 className="w-6 h-6 text-teal-400 flex-shrink-0 mt-1" />
+                <CheckCircle2 className="w-6 h-6 text-white flex-shrink-0 mt-1" />
                 <div>
-                  <h4 className="font-bold text-teal-300 mb-1">Audit-Ready Compliance</h4>
-                  <p className="text-slate-200 text-sm">Complete provenance trails for regulatory requirements</p>
+                  <h4 className="font-bold text-white mb-1">Audit-Ready Compliance</h4>
+                  <p className="text-blue-50 text-sm">Complete provenance trails for regulatory requirements</p>
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <CheckCircle2 className="w-6 h-6 text-blue-400 flex-shrink-0 mt-1" />
+                <CheckCircle2 className="w-6 h-6 text-white flex-shrink-0 mt-1" />
                 <div>
-                  <h4 className="font-bold text-blue-300 mb-1">Searchable Knowledge Base</h4>
-                  <p className="text-slate-200 text-sm">AI-ready infrastructure with advanced tagging</p>
+                  <h4 className="font-bold text-white mb-1">Searchable Knowledge Base</h4>
+                  <p className="text-blue-50 text-sm">AI-ready infrastructure with advanced tagging</p>
                 </div>
               </div>
             </div>
@@ -478,7 +478,7 @@ const HomePage: React.FC = () => {
           <div className="text-center scroll-animate">
             <Link
               to="/trace"
-              className="inline-flex items-center bg-emerald-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-emerald-500 transition-all duration-300 hover-lift hover-glow"
+              className="inline-flex items-center bg-white text-blue-700 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 hover-lift hover-glow shadow-lg"
             >
               Learn More About RAG Security
               <ArrowRight className="w-5 h-5 ml-2" />
