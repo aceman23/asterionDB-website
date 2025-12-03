@@ -23,10 +23,80 @@ const HomePage: React.FC = () => {
       {/* Hero Carousel Section */}
       <section className="relative overflow-hidden">
         <div className="relative min-h-[600px]">
-          {/* Slide 1 - AI Data Trace by AsterionDB */}
+          {/* Slide 1 - AsterionDB Platform */}
           <div
             className={`transition-all duration-1000 ${
               activeSlide === 0 ? 'opacity-100' : 'opacity-0 absolute inset-0 pointer-events-none'
+            }`}
+          >
+            <div className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white relative overflow-hidden">
+              {/* Animated Background Elements */}
+              <div className="absolute inset-0">
+                <div className="absolute top-20 left-10 w-32 h-32 bg-blue-600 rounded-full opacity-10 animate-float"></div>
+                <div className="absolute top-40 right-20 w-24 h-24 bg-blue-500 rounded-full opacity-20 animate-float" style={{animationDelay: '2s'}}></div>
+                <div className="absolute bottom-20 left-1/4 w-16 h-16 bg-blue-400 rounded-full opacity-15 animate-float" style={{animationDelay: '4s'}}></div>
+                <div className="absolute bottom-40 right-1/3 w-20 h-20 bg-blue-300 rounded-full opacity-10 animate-float" style={{animationDelay: '1s'}}></div>
+              </div>
+
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                  <div className="scroll-animate">
+                    <h1 className="text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                      AsterionDB: The Future of Data is
+                      <span className="block text-blue-200">Converged. Secure. Simple.</span>
+                    </h1>
+                    <p className="text-xl text-blue-100 mb-8 leading-relaxed">
+                      We migrate your at-risk unstructured data and business logic from the insecure file system
+                      into the Oracle data-layer, fundamentally transforming how you build secure applications.
+                      Stop ransomware and hackers by eliminating the file systems they rely on to find your assets.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                      <a
+                        href="mailto:sales@asteriondb.com?subject=Free Trial Request - AsterionDB&body=I am interested in a free trial of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: %0D%0A%0D%0APlease provide details about your use case:"
+                        className="bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 shadow-lg hover-lift hover-glow text-center"
+                      >
+                        Contact Sales For a Free Trial
+                      </a>
+                      <Link
+                        to="/resources"
+                        className="border-2 border-blue-200 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 hover-lift text-center"
+                      >
+                        Read the EMA White Paper
+                      </Link>
+                    </div>
+                    <div className="flex items-center space-x-8 text-sm text-blue-200">
+                      <span className="font-semibold">Trusted by:</span>
+                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300">AI Architects</span>
+                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.2s'}}>Data Scientists</span>
+                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.4s'}}>Fortune 1000</span>
+                    </div>
+                  </div>
+                  <div className="hidden lg:flex items-center justify-center scroll-animate" style={{animationDelay: '0.3s'}}>
+                    <div className="relative">
+                      {/* Animated Background Circles */}
+                      <div className="w-96 h-96 bg-gradient-to-br from-blue-600 to-blue-500 rounded-full opacity-20 absolute -top-12 -left-12 animate-pulse-glow"></div>
+                      <div className="w-72 h-72 bg-gradient-to-br from-blue-500 to-blue-400 rounded-full opacity-30 absolute -top-6 -left-6 animate-rotate-slow"></div>
+
+                      {/* Main Database Icon Container */}
+                      <div className="w-80 h-80 bg-white rounded-lg shadow-2xl flex items-center justify-center relative animate-pulse-glow hover-lift">
+                        <Database className="w-32 h-32 text-blue-700" />
+
+                        {/* Floating Data Points */}
+                        <div className="absolute -top-4 -right-4 w-8 h-8 bg-green-500 rounded-full opacity-80"></div>
+                        <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-purple-500 rounded-full opacity-80"></div>
+                        <div className="absolute top-1/4 -left-8 w-4 h-4 bg-orange-500 rounded-full opacity-80"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Slide 2 - AI Data Trace by AsterionDB */}
+          <div
+            className={`transition-all duration-1000 ${
+              activeSlide === 1 ? 'opacity-100' : 'opacity-0 absolute inset-0 pointer-events-none'
             }`}
           >
             <div className="bg-gradient-to-br from-emerald-900 via-teal-900 to-emerald-800 text-white relative overflow-hidden">
@@ -88,76 +158,6 @@ const HomePage: React.FC = () => {
                         <div className="absolute -top-4 -right-4 w-8 h-8 bg-teal-500 rounded-full opacity-80"></div>
                         <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-emerald-500 rounded-full opacity-80"></div>
                         <div className="absolute top-1/4 -left-8 w-4 h-4 bg-teal-400 rounded-full opacity-80"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Slide 2 - AsterionDB Platform */}
-          <div
-            className={`transition-all duration-1000 ${
-              activeSlide === 1 ? 'opacity-100' : 'opacity-0 absolute inset-0 pointer-events-none'
-            }`}
-          >
-            <div className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white relative overflow-hidden">
-              {/* Animated Background Elements */}
-              <div className="absolute inset-0">
-                <div className="absolute top-20 left-10 w-32 h-32 bg-blue-600 rounded-full opacity-10 animate-float"></div>
-                <div className="absolute top-40 right-20 w-24 h-24 bg-blue-500 rounded-full opacity-20 animate-float" style={{animationDelay: '2s'}}></div>
-                <div className="absolute bottom-20 left-1/4 w-16 h-16 bg-blue-400 rounded-full opacity-15 animate-float" style={{animationDelay: '4s'}}></div>
-                <div className="absolute bottom-40 right-1/3 w-20 h-20 bg-blue-300 rounded-full opacity-10 animate-float" style={{animationDelay: '1s'}}></div>
-              </div>
-
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                  <div className="scroll-animate">
-                    <h1 className="text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                      AsterionDB: The Future of Data is
-                      <span className="block text-blue-200">Converged. Secure. Simple.</span>
-                    </h1>
-                    <p className="text-xl text-blue-100 mb-8 leading-relaxed">
-                      We migrate your at-risk unstructured data and business logic from the insecure file system
-                      into the Oracle data-layer, fundamentally transforming how you build secure applications.
-                      Stop ransomware and hackers by eliminating the file systems they rely on to find your assets.
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                      <a
-                        href="mailto:sales@asteriondb.com?subject=Free Trial Request - AsterionDB&body=I am interested in a free trial of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: %0D%0A%0D%0APlease provide details about your use case:"
-                        className="bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 shadow-lg hover-lift hover-glow text-center"
-                      >
-                        Contact Sales For a Free Trial
-                      </a>
-                      <Link
-                        to="/resources"
-                        className="border-2 border-blue-200 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 hover-lift text-center"
-                      >
-                        Read the EMA White Paper
-                      </Link>
-                    </div>
-                    <div className="flex items-center space-x-8 text-sm text-blue-200">
-                      <span className="font-semibold">Trusted by:</span>
-                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300">AI Architects</span>
-                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.2s'}}>Data Scientists</span>
-                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.4s'}}>Fortune 1000</span>
-                    </div>
-                  </div>
-                  <div className="hidden lg:flex items-center justify-center scroll-animate" style={{animationDelay: '0.3s'}}>
-                    <div className="relative">
-                      {/* Animated Background Circles */}
-                      <div className="w-96 h-96 bg-gradient-to-br from-blue-600 to-blue-500 rounded-full opacity-20 absolute -top-12 -left-12 animate-pulse-glow"></div>
-                      <div className="w-72 h-72 bg-gradient-to-br from-blue-500 to-blue-400 rounded-full opacity-30 absolute -top-6 -left-6 animate-rotate-slow"></div>
-
-                      {/* Main Database Icon Container */}
-                      <div className="w-80 h-80 bg-white rounded-lg shadow-2xl flex items-center justify-center relative animate-pulse-glow hover-lift">
-                        <Database className="w-32 h-32 text-blue-700" />
-
-                        {/* Floating Data Points */}
-                        <div className="absolute -top-4 -right-4 w-8 h-8 bg-green-500 rounded-full opacity-80"></div>
-                        <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-purple-500 rounded-full opacity-80"></div>
-                        <div className="absolute top-1/4 -left-8 w-4 h-4 bg-orange-500 rounded-full opacity-80"></div>
                       </div>
                     </div>
                   </div>
