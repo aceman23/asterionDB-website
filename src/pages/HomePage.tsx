@@ -18,6 +18,12 @@ const HomePage: React.FC = () => {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    if ((window as any).twttr?.widgets) {
+      (window as any).twttr.widgets.load();
+    }
+  }, []);
+
   const goToSlide = (index: number) => {
     setActiveSlide(index);
   };
@@ -779,87 +785,125 @@ const HomePage: React.FC = () => {
           <div className="text-center mb-12 scroll-animate">
             <div className="flex items-center justify-center mb-4">
               <Newspaper className="w-8 h-8 text-blue-700 mr-3" />
-              <h2 className="text-4xl font-bold text-gray-900">Latest Industry News</h2>
+              <h2 className="text-4xl font-bold text-gray-900">Latest News & Updates</h2>
             </div>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Stay informed with the latest developments in AI, database security, and data governance
             </p>
           </div>
 
-          {latestNews.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {latestNews.map((article, index) => (
-                <div
-                  key={article.id}
-                  className="bg-gray-50 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate"
-                  style={{animationDelay: `${index * 0.1}s`}}
-                >
-                  {article.image_url && (
-                    <img
-                      src={article.image_url}
-                      alt={article.title}
-                      className="w-full h-48 object-cover"
-                    />
-                  )}
-                  <div className="p-6">
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      {article.keywords.slice(0, 2).map(keyword => (
-                        <span
-                          key={keyword}
-                          className="inline-block px-2 py-1 text-xs font-medium bg-blue-100 text-blue-700 rounded"
-                        >
-                          {keyword}
-                        </span>
-                      ))}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">Industry Articles</h3>
+              {latestNews.length > 0 ? (
+                <div className="space-y-6">
+                  {latestNews.map((article, index) => (
+                    <div
+                      key={article.id}
+                      className="bg-gray-50 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate"
+                      style={{animationDelay: `${index * 0.1}s`}}
+                    >
+                      <div className="md:flex">
+                        {article.image_url && (
+                          <div className="md:w-48 md:flex-shrink-0">
+                            <img
+                              src={article.image_url}
+                              alt={article.title}
+                              className="h-48 w-full md:h-full object-cover"
+                            />
+                          </div>
+                        )}
+                        <div className="p-6 flex-1">
+                          <div className="flex flex-wrap gap-2 mb-3">
+                            {article.keywords.slice(0, 2).map(keyword => (
+                              <span
+                                key={keyword}
+                                className="inline-block px-2 py-1 text-xs font-medium bg-blue-100 text-blue-700 rounded"
+                              >
+                                {keyword}
+                              </span>
+                            ))}
+                          </div>
+
+                          <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
+                            {article.title}
+                          </h3>
+
+                          <p className="text-gray-600 mb-4 line-clamp-2">
+                            {article.excerpt}
+                          </p>
+
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center text-sm text-gray-500">
+                              <Calendar className="w-4 h-4 mr-1" />
+                              {new Date(article.published_date).toLocaleDateString('en-US', {
+                                year: 'numeric',
+                                month: 'short',
+                                day: 'numeric'
+                              })}
+                            </div>
+
+                            {article.external_url && (
+                              <a
+                                href={article.external_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold text-sm"
+                              >
+                                Read More
+                                <ExternalLink className="w-4 h-4 ml-1" />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      </div>
                     </div>
-
-                    <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
-                      {article.title}
-                    </h3>
-
-                    <p className="text-gray-600 mb-4 line-clamp-3">
-                      {article.excerpt}
-                    </p>
-
-                    <div className="flex items-center text-sm text-gray-500 mb-4">
-                      <Calendar className="w-4 h-4 mr-1" />
-                      {new Date(article.published_date).toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'long',
-                        day: 'numeric'
-                      })}
-                    </div>
-
-                    {article.external_url && (
-                      <a
-                        href={article.external_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold"
-                      >
-                        Read Article
-                        <ExternalLink className="w-4 h-4 ml-1" />
-                      </a>
-                    )}
-                  </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-12 bg-gray-50 rounded-lg">
-              <Newspaper className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-600">No news articles available yet.</p>
-            </div>
-          )}
+              ) : (
+                <div className="text-center py-12 bg-gray-50 rounded-lg">
+                  <Newspaper className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                  <p className="text-gray-600">No news articles available yet.</p>
+                </div>
+              )}
 
-          <div className="text-center mt-12 scroll-animate">
-            <Link
-              to="/news"
-              className="inline-flex items-center bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 shadow-lg hover-lift hover-glow"
-            >
-              View All News
-              <ChevronRight className="w-5 h-5 ml-2 transition-transform duration-200 hover:translate-x-1" />
-            </Link>
+              <div className="text-center mt-8">
+                <Link
+                  to="/news"
+                  className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold"
+                >
+                  View All News Articles
+                  <ChevronRight className="w-5 h-5 ml-1" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-1">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">From Our Feed</h3>
+              <div className="bg-gray-50 rounded-lg shadow-lg p-6">
+                <a
+                  className="twitter-timeline"
+                  data-height="600"
+                  data-theme="light"
+                  data-tweet-limit="3"
+                  data-chrome="noheader nofooter noborders"
+                  href="https://twitter.com/dbAsterion?ref_src=twsrc%5Etfw"
+                >
+                  Loading posts from @dbAsterion...
+                </a>
+              </div>
+              <div className="text-center mt-4">
+                <a
+                  href="https://twitter.com/dbAsterion"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold text-sm"
+                >
+                  Follow @dbAsterion
+                  <ExternalLink className="w-4 h-4 ml-1" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
