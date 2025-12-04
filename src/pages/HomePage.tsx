@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Shield, Database, Zap, FileText, Building2, Heart, Scale, Users, ChevronRight, Check, GitBranch, Brain, ArrowRight, Target, CheckCircle2, Calendar, ExternalLink, Newspaper } from 'lucide-react';
 import { useNews } from '../contexts/NewsContext';
+import { TwitterFeed } from '../components/TwitterFeed';
 
 const HomePage: React.FC = () => {
   const { getLatestArticles } = useNews();
@@ -16,12 +17,6 @@ const HomePage: React.FC = () => {
     }, 12000);
 
     return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    if ((window as any).twttr?.widgets) {
-      (window as any).twttr.widgets.load();
-    }
   }, []);
 
   const goToSlide = (index: number) => {
@@ -880,17 +875,8 @@ const HomePage: React.FC = () => {
 
             <div className="lg:col-span-1">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">From Our Feed</h3>
-              <div className="bg-gray-50 rounded-lg shadow-lg p-6">
-                <a
-                  className="twitter-timeline"
-                  data-height="600"
-                  data-theme="light"
-                  data-tweet-limit="3"
-                  data-chrome="noheader nofooter noborders"
-                  href="https://twitter.com/dbAsterion?ref_src=twsrc%5Etfw"
-                >
-                  Loading posts from @dbAsterion...
-                </a>
+              <div className="bg-gray-50 rounded-lg shadow-lg p-4">
+                <TwitterFeed username="dbAsterion" limit={3} />
               </div>
               <div className="text-center mt-4">
                 <a
