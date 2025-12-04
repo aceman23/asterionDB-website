@@ -254,8 +254,8 @@ const TracePage: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-12">
             <div className="bg-white/10 backdrop-blur rounded-lg p-8 border border-red-300/40 scroll-animate hover-lift">
-              <div className="w-12 h-12 bg-red-100/20 rounded-lg flex items-center justify-center mb-6">
-                <Target className="w-6 h-6 text-red-100" />
+              <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center mb-6">
+                <Target className="w-6 h-6 text-orange-300" />
               </div>
               <h3 className="text-2xl font-bold mb-4 text-white">Challenge</h3>
               <p className="text-blue-50 leading-relaxed">
@@ -265,8 +265,8 @@ const TracePage: React.FC = () => {
             </div>
 
             <div className="bg-white/10 backdrop-blur rounded-lg p-8 border border-white/40 scroll-animate hover-lift" style={{animationDelay: '0.1s'}}>
-              <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-6">
-                <Shield className="w-6 h-6 text-white" />
+              <div className="w-12 h-12 bg-emerald-500/20 rounded-lg flex items-center justify-center mb-6">
+                <Shield className="w-6 h-6 text-emerald-300" />
               </div>
               <h3 className="text-2xl font-bold mb-4 text-white">Solution: AI Data Trace</h3>
               <p className="text-blue-50 leading-relaxed mb-4">
@@ -279,8 +279,8 @@ const TracePage: React.FC = () => {
           <div className="bg-white/10 backdrop-blur rounded-lg p-8 border border-white/30 scroll-animate">
             <div className="space-y-6">
               <div className="flex items-start space-x-4">
-                <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                  <CheckCircle2 className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                  <CheckCircle2 className="w-6 h-6 text-emerald-300" />
                 </div>
                 <div>
                   <h4 className="text-xl font-bold mb-2 text-white">Know the Origin</h4>
@@ -291,8 +291,8 @@ const TracePage: React.FC = () => {
               </div>
 
               <div className="flex items-start space-x-4">
-                <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                  <CheckCircle2 className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 bg-teal-500/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                  <CheckCircle2 className="w-6 h-6 text-teal-300" />
                 </div>
                 <div>
                   <h4 className="text-xl font-bold mb-2 text-white">Ensure Trust</h4>
@@ -304,8 +304,8 @@ const TracePage: React.FC = () => {
               </div>
 
               <div className="flex items-start space-x-4">
-                <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                  <CheckCircle2 className="w-6 h-6 text-white" />
+                <div className="w-10 h-10 bg-amber-500/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                  <CheckCircle2 className="w-6 h-6 text-amber-300" />
                 </div>
                 <div>
                   <h4 className="text-xl font-bold mb-2 text-white">Build the Knowledge Base</h4>
