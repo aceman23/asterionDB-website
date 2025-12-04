@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Edit, Trash2, Eye, Calendar, User, BarChart3, FileText, Newspaper, Twitter, RefreshCw } from 'lucide-react';
+import { Plus, Edit, Trash2, Eye, Calendar, User, BarChart3, FileText, Newspaper, Twitter, RefreshCw, Linkedin } from 'lucide-react';
 import { useBlog, BlogPost } from '../contexts/BlogContext';
 import { useNews } from '../contexts/NewsContext';
 import { createClient } from '@supabase/supabase-js';
@@ -12,16 +12,20 @@ const supabase = createClient(supabaseUrl, supabaseAnonKey);
 const AdminDashboard: React.FC = () => {
   const { posts, deletePost } = useBlog();
   const { articles, deleteArticle } = useNews();
-  const [selectedTab, setSelectedTab] = useState<'posts' | 'news' | 'analytics' | 'twitter'>('posts');
+  const [selectedTab, setSelectedTab] = useState<'posts' | 'news' | 'analytics' | 'twitter' | 'linkedin'>('posts');
   const [twitterLoading, setTwitterLoading] = useState(false);
   const [twitterMessage, setTwitterMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [tweetCount, setTweetCount] = useState(0);
+  const [linkedinLoading, setLinkedinLoading] = useState(false);
+  const [linkedinMessage, setLinkedinMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [linkedinPostCount, setLinkedinPostCount] = useState(0);
 
   const publishedPosts = posts.filter(post => post.status === 'published');
   const draftPosts = posts.filter(post => post.status === 'draft');
 
   React.useEffect(() => {
     loadTweetCount();
+    loadLinkedinPostCount();
   }, []);
 
   const loadTweetCount = async () => {
@@ -32,6 +36,17 @@ const AdminDashboard: React.FC = () => {
       setTweetCount(count || 0);
     } catch (error) {
       console.error('Error loading tweet count:', error);
+    }
+  };
+
+  const loadLinkedinPostCount = async () => {
+    try {
+      const { count } = await supabase
+        .from('linkedin_posts_cache')
+        .select('*', { count: 'exact', head: true });
+      setLinkedinPostCount(count || 0);
+    } catch (error) {
+      console.error('Error loading LinkedIn post count:', error);
     }
   };
 
@@ -70,6 +85,44 @@ const AdminDashboard: React.FC = () => {
       });
     } finally {
       setTwitterLoading(false);
+    }
+  };
+
+  const handleFetchLinkedinPosts = async () => {
+    setLinkedinLoading(true);
+    setLinkedinMessage(null);
+
+    try {
+      const response = await fetch(
+        `${supabaseUrl}/functions/v1/fetch-linkedin-posts?company_id=95262774&max_results=10`,
+        {
+          headers: {
+            'Authorization': `Bearer ${supabaseAnonKey}`,
+          },
+        }
+      );
+
+      const result = await response.json();
+
+      if (response.ok) {
+        setLinkedinMessage({
+          type: 'success',
+          text: `Successfully cached ${result.cached} LinkedIn posts!`
+        });
+        await loadLinkedinPostCount();
+      } else {
+        setLinkedinMessage({
+          type: 'error',
+          text: result.error || 'Failed to fetch LinkedIn posts'
+        });
+      }
+    } catch (error) {
+      setLinkedinMessage({
+        type: 'error',
+        text: 'Network error. Please try again.'
+      });
+    } finally {
+      setLinkedinLoading(false);
     }
   };
 
@@ -219,6 +272,16 @@ const AdminDashboard: React.FC = () => {
               }`}
             >
               Twitter Feed
+            </button>
+            <button
+              onClick={() => setSelectedTab('linkedin')}
+              className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${
+                selectedTab === 'linkedin'
+                  ? 'border-blue-500 text-blue-600'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+              }`}
+            >
+              LinkedIn Feed
             </button>
             <button
               onClick={() => setSelectedTab('analytics')}
@@ -491,6 +554,103 @@ const AdminDashboard: React.FC = () => {
                   </ol>
                   <p className="mt-4 text-xs text-gray-600">
                     For detailed instructions, see the <code className="bg-gray-200 px-1 py-0.5 rounded">TWITTER_FEED_SETUP.md</code> file in your project root.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* LinkedIn Feed Management */}
+        {selectedTab === 'linkedin' && (
+          <div className="bg-white shadow rounded-lg">
+            <div className="px-4 py-5 sm:p-6">
+              <div className="flex items-center justify-between mb-6">
+                <div>
+                  <h3 className="text-lg leading-6 font-medium text-gray-900 mb-2">LinkedIn Feed Cache</h3>
+                  <p className="text-sm text-gray-600">
+                    Manage cached posts from LinkedIn displayed on the homepage
+                  </p>
+                </div>
+                <button
+                  onClick={handleFetchLinkedinPosts}
+                  disabled={linkedinLoading}
+                  className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {linkedinLoading ? (
+                    <>
+                      <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
+                      Fetching...
+                    </>
+                  ) : (
+                    <>
+                      <RefreshCw className="w-4 h-4 mr-2" />
+                      Fetch Latest Posts
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {linkedinMessage && (
+                <div
+                  className={`mb-6 p-4 rounded-md ${
+                    linkedinMessage.type === 'success'
+                      ? 'bg-green-50 border border-green-200 text-green-800'
+                      : 'bg-red-50 border border-red-200 text-red-800'
+                  }`}
+                >
+                  {linkedinMessage.text}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-6 border border-blue-200">
+                  <div className="flex items-center">
+                    <Linkedin className="w-10 h-10 text-blue-600" />
+                    <div className="ml-4">
+                      <p className="text-sm font-medium text-gray-600">Cached Posts</p>
+                      <p className="text-3xl font-bold text-gray-900">{linkedinPostCount}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-6 border border-green-200">
+                  <div className="flex items-center">
+                    <User className="w-10 h-10 text-green-600" />
+                    <div className="ml-4">
+                      <p className="text-sm font-medium text-gray-600">Company</p>
+                      <p className="text-xl font-bold text-gray-900">AsterionDB</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-6 border border-purple-200">
+                  <div className="flex items-center">
+                    <Eye className="w-10 h-10 text-purple-600" />
+                    <div className="ml-4">
+                      <p className="text-sm font-medium text-gray-600">Display Limit</p>
+                      <p className="text-3xl font-bold text-gray-900">4</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                <h4 className="text-md font-semibold text-gray-900 mb-3 flex items-center">
+                  <Linkedin className="w-5 h-5 mr-2 text-blue-600" />
+                  How to Setup LinkedIn API
+                </h4>
+                <div className="space-y-2 text-sm text-gray-700">
+                  <p className="font-medium">To fetch posts automatically, you need to configure the LinkedIn API:</p>
+                  <ol className="list-decimal list-inside space-y-2 ml-2">
+                    <li>Create a LinkedIn App in the <a href="https://www.linkedin.com/developers/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">LinkedIn Developers Portal</a></li>
+                    <li>Get your Access Token from the app credentials</li>
+                    <li>Add it as a secret in your Supabase project dashboard</li>
+                    <li>Secret name: <code className="bg-gray-200 px-2 py-1 rounded text-xs font-mono">LINKEDIN_ACCESS_TOKEN</code></li>
+                    <li>Click "Fetch Latest Posts" above to populate the cache</li>
+                  </ol>
+                  <p className="mt-4 text-xs text-gray-600">
+                    Note: LinkedIn API requires proper app authentication and permissions for organization posts.
                   </p>
                 </div>
               </div>

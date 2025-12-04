@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Database, Zap, FileText, Building2, Heart, Scale, Users, ChevronRight, Check, GitBranch, Brain, ArrowRight, Target, CheckCircle2, Calendar, ExternalLink, Newspaper } from 'lucide-react';
+import { Shield, Database, Zap, FileText, Building2, Heart, Scale, Users, ChevronRight, Check, GitBranch, Brain, ArrowRight, Target, CheckCircle2, Calendar, ExternalLink, Newspaper, Linkedin } from 'lucide-react';
 import { useNews } from '../contexts/NewsContext';
-import { TwitterFeed } from '../components/TwitterFeed';
+import { LinkedInFeed } from '../components/LinkedInFeed';
 
 const HomePage: React.FC = () => {
   const { getLatestArticles } = useNews();
@@ -874,18 +874,21 @@ const HomePage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-1">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">From Our Feed</h3>
+              <div className="flex items-center gap-2 mb-6">
+                <Linkedin className="w-6 h-6 text-blue-700" />
+                <h3 className="text-2xl font-bold text-gray-900">Latest on LinkedIn</h3>
+              </div>
               <div className="bg-gray-50 rounded-lg shadow-lg p-4">
-                <TwitterFeed username="dbAsterion" limit={3} />
+                <LinkedInFeed companyName="AsterionDB" limit={4} />
               </div>
               <div className="text-center mt-4">
                 <a
-                  href="https://twitter.com/dbAsterion"
+                  href="https://www.linkedin.com/company/asterion-db"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold text-sm"
                 >
-                  Follow @dbAsterion
+                  Follow us on LinkedIn
                   <ExternalLink className="w-4 h-4 ml-1" />
                 </a>
               </div>

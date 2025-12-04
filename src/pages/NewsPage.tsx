@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, User, ExternalLink, Search } from 'lucide-react';
+import { Calendar, User, ExternalLink, Search, Twitter } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { useNews } from '../contexts/NewsContext';
+import { TwitterFeed } from '../components/TwitterFeed';
 
 const NewsPage: React.FC = () => {
   const { articles, loading, error } = useNews();
@@ -202,6 +203,29 @@ const NewsPage: React.FC = () => {
             )}
           </main>
         </div>
+
+        <section className="mt-16 mb-12">
+          <div className="max-w-4xl mx-auto">
+            <div className="flex items-center gap-3 mb-8">
+              <Twitter className="w-8 h-8 text-blue-500" />
+              <h2 className="text-3xl font-bold text-gray-900">Latest from X</h2>
+            </div>
+            <div className="bg-gray-50 rounded-lg shadow-lg p-6">
+              <TwitterFeed username="dbAsterion" limit={5} />
+            </div>
+            <div className="text-center mt-6">
+              <a
+                href="https://twitter.com/dbAsterion"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold"
+              >
+                Follow @dbAsterion for more updates
+                <ExternalLink className="w-4 h-4 ml-2" />
+              </a>
+            </div>
+          </div>
+        </section>
       </div>
 
       <Footer />
