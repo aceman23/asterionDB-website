@@ -21,6 +21,7 @@ const Header: React.FC = () => {
     { name: 'Resources', href: '/resources' },
     { name: 'FAQ', href: '/resources' },
     { name: 'Blog', href: '/blog' },
+    { name: 'News', href: '/news' },
     { name: 'Contact', href: '/contact' },
   ];
   const isActive = (path: string) => location.pathname === path;

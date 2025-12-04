@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Database, Zap, FileText, Building2, Heart, Scale, Users, ChevronRight, Check, GitBranch, Brain, ArrowRight, Target, CheckCircle2 } from 'lucide-react';
+import { Shield, Database, Zap, FileText, Building2, Heart, Scale, Users, ChevronRight, Check, GitBranch, Brain, ArrowRight, Target, CheckCircle2, Calendar, ExternalLink, Newspaper } from 'lucide-react';
+import { useNews } from '../contexts/NewsContext';
 
 const HomePage: React.FC = () => {
+  const { getLatestArticles } = useNews();
+  const latestNews = getLatestArticles(3);
+
   const [activeSlide, setActiveSlide] = useState(0);
   const totalSlides = 2;
 
@@ -758,11 +762,102 @@ const HomePage: React.FC = () => {
           </div>
 
           <div className="text-center mt-12 scroll-animate" style={{animationDelay: '0.4s'}}>
-            <Link 
+            <Link
               to="/resources"
               className="inline-flex items-center text-blue-700 font-semibold hover:text-blue-800 transition-colors duration-200"
             >
               View All FAQs
+              <ChevronRight className="w-5 h-5 ml-2 transition-transform duration-200 hover:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Latest News Section */}
+      <section className="py-20 bg-white scroll-animate">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12 scroll-animate">
+            <div className="flex items-center justify-center mb-4">
+              <Newspaper className="w-8 h-8 text-blue-700 mr-3" />
+              <h2 className="text-4xl font-bold text-gray-900">Latest Industry News</h2>
+            </div>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Stay informed with the latest developments in AI, database security, and data governance
+            </p>
+          </div>
+
+          {latestNews.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {latestNews.map((article, index) => (
+                <div
+                  key={article.id}
+                  className="bg-gray-50 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate"
+                  style={{animationDelay: `${index * 0.1}s`}}
+                >
+                  {article.image_url && (
+                    <img
+                      src={article.image_url}
+                      alt={article.title}
+                      className="w-full h-48 object-cover"
+                    />
+                  )}
+                  <div className="p-6">
+                    <div className="flex flex-wrap gap-2 mb-3">
+                      {article.keywords.slice(0, 2).map(keyword => (
+                        <span
+                          key={keyword}
+                          className="inline-block px-2 py-1 text-xs font-medium bg-blue-100 text-blue-700 rounded"
+                        >
+                          {keyword}
+                        </span>
+                      ))}
+                    </div>
+
+                    <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
+                      {article.title}
+                    </h3>
+
+                    <p className="text-gray-600 mb-4 line-clamp-3">
+                      {article.excerpt}
+                    </p>
+
+                    <div className="flex items-center text-sm text-gray-500 mb-4">
+                      <Calendar className="w-4 h-4 mr-1" />
+                      {new Date(article.published_date).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                      })}
+                    </div>
+
+                    {article.external_url && (
+                      <a
+                        href={article.external_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold"
+                      >
+                        Read Article
+                        <ExternalLink className="w-4 h-4 ml-1" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12 bg-gray-50 rounded-lg">
+              <Newspaper className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+              <p className="text-gray-600">No news articles available yet.</p>
+            </div>
+          )}
+
+          <div className="text-center mt-12 scroll-animate">
+            <Link
+              to="/news"
+              className="inline-flex items-center bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 shadow-lg hover-lift hover-glow"
+            >
+              View All News
               <ChevronRight className="w-5 h-5 ml-2 transition-transform duration-200 hover:translate-x-1" />
             </Link>
           </div>

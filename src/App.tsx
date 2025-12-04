@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { useScrollAnimation } from './components/useScrollAnimation';
 import { BlogProvider } from './contexts/BlogContext';
+import { NewsProvider } from './contexts/NewsContext';
 import ScrollToTop from './components/ScrollToTop';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -15,8 +16,10 @@ import ProductVideoPage from './pages/ProductVideoPage';
 import TracePage from './pages/TracePage';
 import BlogPage from './pages/BlogPage';
 import BlogPostPage from './pages/BlogPostPage';
+import NewsPage from './pages/NewsPage';
 import AdminDashboard from './pages/AdminDashboard';
 import BlogEditor from './pages/BlogEditor';
+import NewsEditor from './pages/NewsEditor';
 import ContactPage from './pages/ContactPage';
 import AboutPage from './pages/AboutPage';
 
@@ -41,9 +44,12 @@ function AppContent() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
+          <Route path="/news" element={<NewsPage />} />
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/blog/new" element={<BlogEditor />} />
           <Route path="/admin/blog/edit/:id" element={<BlogEditor />} />
+          <Route path="/admin/news/new" element={<NewsEditor />} />
+          <Route path="/admin/news/edit/:id" element={<NewsEditor />} />
         </Routes>
         <Footer />
       </div>
@@ -54,9 +60,11 @@ function AppContent() {
 function App() {
   return (
     <BlogProvider>
-      <Router>
-        <AppContent />
-      </Router>
+      <NewsProvider>
+        <Router>
+          <AppContent />
+        </Router>
+      </NewsProvider>
     </BlogProvider>
   );
 }
