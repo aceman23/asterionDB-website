@@ -119,117 +119,105 @@ export const LinkedInFeed: React.FC<LinkedInFeedProps> = ({
   return (
     <div className="space-y-4">
       {posts.map((post) => (
-        <div
+        <article
           key={post.id}
-          className="bg-white rounded-lg p-6 shadow hover:shadow-md transition-shadow border border-gray-100"
+          className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300"
         >
-          <div className="flex items-start gap-3 mb-4">
-            <div className="flex-shrink-0">
-              {post.author_profile_image ? (
-                <img
-                  src={post.author_profile_image}
-                  alt={post.author_name}
-                  className="w-12 h-12 rounded-full"
-                />
-              ) : (
-                <div className="w-12 h-12 rounded-full bg-blue-700 flex items-center justify-center">
-                  <Linkedin className="w-6 h-6 text-white" />
-                </div>
-              )}
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-start justify-between">
-                <div>
-                  <h4 className="font-bold text-gray-900">{post.author_name}</h4>
-                  {post.author_title && (
-                    <p className="text-sm text-gray-600">{post.author_title}</p>
-                  )}
-                  <p className="text-xs text-gray-500 mt-1">
-                    {formatDate(post.created_at)}
-                  </p>
-                </div>
-                <a
-                  href={post.company_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-700 hover:text-blue-800"
-                >
-                  <Linkedin className="w-5 h-5" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <p className="text-gray-900 whitespace-pre-wrap mb-4 break-words">
-            {truncateText(post.text)}
-          </p>
-
           {post.media_urls && post.media_urls.length > 0 && (
-            <div className="mb-4 space-y-2">
+            <div className="h-40">
               {post.media_type === 'video' || post.media_type === 'mixed' ? (
                 post.media_urls.map((url, index) => {
                   const isVideo = url.includes('.mp4') || url.includes('video') || post.media_type === 'video';
                   return isVideo ? (
-                    <div key={index} className="rounded-lg overflow-hidden">
-                      <video
-                        controls
-                        className="w-full h-auto"
-                        preload="metadata"
-                      >
-                        <source src={url} type="video/mp4" />
-                        Your browser does not support the video tag.
-                      </video>
-                    </div>
+                    <video
+                      key={index}
+                      controls
+                      className="w-full h-40 object-cover"
+                      preload="metadata"
+                    >
+                      <source src={url} type="video/mp4" />
+                    </video>
                   ) : (
-                    <div key={index} className="rounded-lg overflow-hidden">
-                      <img
-                        src={url}
-                        alt={`Post media ${index + 1}`}
-                        className="w-full h-auto"
-                      />
-                    </div>
+                    <img
+                      key={index}
+                      src={url}
+                      alt={`Post media ${index + 1}`}
+                      className="w-full h-40 object-cover"
+                    />
                   );
-                })
+                })[0]
               ) : (
-                <div className={`grid gap-2 ${post.media_urls.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
-                  {post.media_urls.map((url, index) => (
-                    <div key={index} className="rounded-lg overflow-hidden">
-                      <img
-                        src={url}
-                        alt={`Post media ${index + 1}`}
-                        className="w-full h-auto object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
+                <img
+                  src={post.media_urls[0]}
+                  alt="Post media"
+                  className="w-full h-40 object-cover"
+                />
               )}
             </div>
           )}
+          <div className="p-4">
+            <div className="flex items-start gap-3 mb-3">
+              <div className="flex-shrink-0">
+                {post.author_profile_image ? (
+                  <img
+                    src={post.author_profile_image}
+                    alt={post.author_name}
+                    className="w-10 h-10 rounded-full"
+                  />
+                ) : (
+                  <div className="w-10 h-10 rounded-full bg-blue-700 flex items-center justify-center">
+                    <Linkedin className="w-5 h-5 text-white" />
+                  </div>
+                )}
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex flex-col">
+                  <span className="font-bold text-gray-900 text-sm truncate">
+                    {post.author_name}
+                  </span>
+                  <div className="flex items-center gap-1">
+                    {post.author_title && (
+                      <span className="text-gray-500 text-xs truncate">
+                        {post.author_title}
+                      </span>
+                    )}
+                    {post.author_title && <span className="text-gray-500 text-xs">·</span>}
+                    <span className="text-gray-500 text-xs flex-shrink-0">
+                      {formatDate(post.created_at)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <a
+                href={post.post_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-shrink-0 text-blue-700 hover:text-blue-800"
+              >
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
 
-          <div className="flex items-center gap-6 text-gray-500 text-sm pt-3 border-t border-gray-100">
-            <div className="flex items-center gap-1">
-              <ThumbsUp className="w-4 h-4" />
-              <span>{formatNumber(post.like_count)}</span>
+            <p className="text-gray-900 text-sm mb-3 break-words line-clamp-4">
+              {truncateText(post.text, 200)}
+            </p>
+
+            <div className="flex items-center gap-4 text-gray-500 text-xs pt-3 border-t border-gray-100">
+              <div className="flex items-center gap-1">
+                <ThumbsUp className="w-3 h-3" />
+                <span>{formatNumber(post.like_count)}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <MessageCircle className="w-3 h-3" />
+                <span>{formatNumber(post.comment_count)}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Share2 className="w-3 h-3" />
+                <span>{formatNumber(post.share_count)}</span>
+              </div>
             </div>
-            <div className="flex items-center gap-1">
-              <MessageCircle className="w-4 h-4" />
-              <span>{formatNumber(post.comment_count)}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <Share2 className="w-4 h-4" />
-              <span>{formatNumber(post.share_count)}</span>
-            </div>
-            <a
-              href={post.post_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-auto flex items-center gap-1 text-blue-700 hover:text-blue-800"
-            >
-              <span className="text-sm">View on LinkedIn</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
           </div>
-        </div>
+        </article>
       ))}
     </div>
   );

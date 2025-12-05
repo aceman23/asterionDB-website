@@ -210,7 +210,7 @@ const NewsPage: React.FC = () => {
               <Twitter className="w-6 h-6 text-blue-500" />
               <h2 className="text-2xl font-bold text-gray-900">Latest from X</h2>
             </div>
-            <div className="bg-gray-50 rounded-lg shadow-lg p-6 mb-6">
+            <div className="space-y-4 mb-6">
               <TwitterFeed username="dbAsterion" limit={10} />
             </div>
             <div className="text-center">
@@ -231,8 +231,8 @@ const NewsPage: React.FC = () => {
               <Linkedin className="w-6 h-6 text-blue-700" />
               <h2 className="text-2xl font-bold text-gray-900">Latest from LinkedIn</h2>
             </div>
-            <div className="bg-gray-50 rounded-lg shadow-lg p-6 mb-6">
-              <LinkedInFeed companyName="AsterionDB" limit={10} />
+            <div className="space-y-4 mb-6">
+              <LinkedInFeed companyName="AsterionDB" limit={5} />
             </div>
             <div className="text-center">
               <a

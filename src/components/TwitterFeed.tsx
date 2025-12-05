@@ -111,71 +111,72 @@ export const TwitterFeed: React.FC<TwitterFeedProps> = ({
   return (
     <div className="space-y-4">
       {tweets.map((tweet) => (
-        <div
+        <article
           key={tweet.id}
-          className="bg-white rounded-lg p-4 shadow hover:shadow-md transition-shadow border border-gray-100"
+          className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300"
         >
-          <div className="flex items-start gap-3">
-            {tweet.author_profile_image && (
-              <img
-                src={tweet.author_profile_image}
-                alt={tweet.author_name}
-                className="w-12 h-12 rounded-full flex-shrink-0"
-              />
-            )}
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
-                <span className="font-bold text-gray-900 truncate">
-                  {tweet.author_name}
-                </span>
-                <span className="text-gray-500 text-sm truncate">
-                  @{tweet.author_username}
-                </span>
-                <span className="text-gray-500 text-sm">·</span>
-                <span className="text-gray-500 text-sm flex-shrink-0">
-                  {formatDate(tweet.created_at)}
-                </span>
-              </div>
-
-              <p className="text-gray-900 whitespace-pre-wrap mb-3 break-words">
-                {tweet.text}
-              </p>
-
-              {tweet.media_urls && tweet.media_urls.length > 0 && (
-                <div className="mb-3 rounded-lg overflow-hidden">
-                  <img
-                    src={tweet.media_urls[0]}
-                    alt="Tweet media"
-                    className="w-full h-auto"
-                  />
-                </div>
+          {tweet.media_urls && tweet.media_urls.length > 0 && (
+            <img
+              src={tweet.media_urls[0]}
+              alt="Tweet media"
+              className="h-40 w-full object-cover"
+            />
+          )}
+          <div className="p-4">
+            <div className="flex items-start gap-3 mb-3">
+              {tweet.author_profile_image && (
+                <img
+                  src={tweet.author_profile_image}
+                  alt={tweet.author_name}
+                  className="w-10 h-10 rounded-full flex-shrink-0"
+                />
               )}
+              <div className="flex-1 min-w-0">
+                <div className="flex flex-col">
+                  <span className="font-bold text-gray-900 text-sm truncate">
+                    {tweet.author_name}
+                  </span>
+                  <div className="flex items-center gap-1">
+                    <span className="text-gray-500 text-xs truncate">
+                      @{tweet.author_username}
+                    </span>
+                    <span className="text-gray-500 text-xs">·</span>
+                    <span className="text-gray-500 text-xs flex-shrink-0">
+                      {formatDate(tweet.created_at)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <a
+                href={tweet.tweet_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-shrink-0 text-blue-700 hover:text-blue-800"
+              >
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
 
-              <div className="flex items-center gap-6 text-gray-500 text-sm">
-                <div className="flex items-center gap-1">
-                  <MessageCircle className="w-4 h-4" />
-                  <span>{formatNumber(tweet.reply_count)}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Repeat2 className="w-4 h-4" />
-                  <span>{formatNumber(tweet.retweet_count)}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <Heart className="w-4 h-4" />
-                  <span>{formatNumber(tweet.like_count)}</span>
-                </div>
-                <a
-                  href={tweet.tweet_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ml-auto flex items-center gap-1 text-blue-700 hover:text-blue-800"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                </a>
+            <p className="text-gray-900 text-sm mb-3 break-words line-clamp-4">
+              {tweet.text}
+            </p>
+
+            <div className="flex items-center gap-4 text-gray-500 text-xs pt-3 border-t border-gray-100">
+              <div className="flex items-center gap-1">
+                <MessageCircle className="w-3 h-3" />
+                <span>{formatNumber(tweet.reply_count)}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Repeat2 className="w-3 h-3" />
+                <span>{formatNumber(tweet.retweet_count)}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Heart className="w-3 h-3" />
+                <span>{formatNumber(tweet.like_count)}</span>
               </div>
             </div>
           </div>
-        </div>
+        </article>
       ))}
     </div>
   );
