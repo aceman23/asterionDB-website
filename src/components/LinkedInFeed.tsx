@@ -31,7 +31,7 @@ interface LinkedInFeedProps {
 
 export const LinkedInFeed: React.FC<LinkedInFeedProps> = ({
   companyName = 'AsterionDB',
-  limit = 4
+  limit = 5
 }) => {
   const [posts, setPosts] = useState<LinkedInPost[]>([]);
   const [loading, setLoading] = useState(true);
@@ -165,12 +165,44 @@ export const LinkedInFeed: React.FC<LinkedInFeedProps> = ({
           </p>
 
           {post.media_urls && post.media_urls.length > 0 && (
-            <div className="mb-4 rounded-lg overflow-hidden">
-              <img
-                src={post.media_urls[0]}
-                alt="Post media"
-                className="w-full h-auto"
-              />
+            <div className="mb-4 space-y-2">
+              {post.media_type === 'video' || post.media_type === 'mixed' ? (
+                post.media_urls.map((url, index) => {
+                  const isVideo = url.includes('.mp4') || url.includes('video') || post.media_type === 'video';
+                  return isVideo ? (
+                    <div key={index} className="rounded-lg overflow-hidden">
+                      <video
+                        controls
+                        className="w-full h-auto"
+                        preload="metadata"
+                      >
+                        <source src={url} type="video/mp4" />
+                        Your browser does not support the video tag.
+                      </video>
+                    </div>
+                  ) : (
+                    <div key={index} className="rounded-lg overflow-hidden">
+                      <img
+                        src={url}
+                        alt={`Post media ${index + 1}`}
+                        className="w-full h-auto"
+                      />
+                    </div>
+                  );
+                })
+              ) : (
+                <div className={`grid gap-2 ${post.media_urls.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                  {post.media_urls.map((url, index) => (
+                    <div key={index} className="rounded-lg overflow-hidden">
+                      <img
+                        src={url}
+                        alt={`Post media ${index + 1}`}
+                        className="w-full h-auto object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 

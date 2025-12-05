@@ -146,6 +146,14 @@ Deno.serve(async (req: Request) => {
         mediaType = 'image';
       }
 
+      if (post.videos && post.videos.length > 0) {
+        mediaUrls.push(...post.videos.map((v: any) => v.url || v));
+        mediaType = mediaType ? 'mixed' : 'video';
+      } else if (post.video) {
+        mediaUrls.push(post.video.url || post.video);
+        mediaType = mediaType ? 'mixed' : 'video';
+      }
+
       return {
         post_id: post.urn || post.id || `linkedin_${Date.now()}_${Math.random()}`,
         company_name: 'AsterionDB',
