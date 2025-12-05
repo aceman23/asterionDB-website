@@ -15,6 +15,7 @@ export interface NewsArticle {
   author: string;
   image_url?: string;
   external_url?: string;
+  source?: string;
   created_at?: string;
   updated_at?: string;
 }

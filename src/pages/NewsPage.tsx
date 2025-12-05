@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, User, ExternalLink, Search, Twitter } from 'lucide-react';
+import { Calendar, User, ExternalLink, Search, Twitter, Linkedin } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { useNews } from '../contexts/NewsContext';
 import { TwitterFeed } from '../components/TwitterFeed';
+import { LinkedInFeed } from '../components/LinkedInFeed';
 
 const NewsPage: React.FC = () => {
   const { articles, loading, error } = useNews();
@@ -182,6 +183,13 @@ const NewsPage: React.FC = () => {
                             <User className="w-4 h-4 mr-1" />
                             {article.author}
                           </div>
+                          {article.source && (
+                            <div className="flex items-center">
+                              <span className="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-1 rounded">
+                                {article.source}
+                              </span>
+                            </div>
+                          )}
                         </div>
 
                         {article.external_url && (
@@ -204,14 +212,14 @@ const NewsPage: React.FC = () => {
           </main>
         </div>
 
-        <section className="mt-16 mb-12">
-          <div className="max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-16 mb-12">
+          <section>
             <div className="flex items-center gap-3 mb-8">
               <Twitter className="w-8 h-8 text-blue-500" />
               <h2 className="text-3xl font-bold text-gray-900">Latest from X</h2>
             </div>
             <div className="bg-gray-50 rounded-lg shadow-lg p-6">
-              <TwitterFeed username="dbAsterion" limit={5} />
+              <TwitterFeed username="dbAsterion" limit={3} />
             </div>
             <div className="text-center mt-6">
               <a
@@ -224,8 +232,29 @@ const NewsPage: React.FC = () => {
                 <ExternalLink className="w-4 h-4 ml-2" />
               </a>
             </div>
-          </div>
-        </section>
+          </section>
+
+          <section>
+            <div className="flex items-center gap-3 mb-8">
+              <Linkedin className="w-8 h-8 text-blue-700" />
+              <h2 className="text-3xl font-bold text-gray-900">Latest from LinkedIn</h2>
+            </div>
+            <div className="bg-gray-50 rounded-lg shadow-lg p-6">
+              <LinkedInFeed companyName="AsterionDB" limit={3} />
+            </div>
+            <div className="text-center mt-6">
+              <a
+                href="https://www.linkedin.com/company/asterion-db"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold"
+              >
+                Follow AsterionDB on LinkedIn
+                <ExternalLink className="w-4 h-4 ml-2" />
+              </a>
+            </div>
+          </section>
+        </div>
       </div>
 
       <Footer />
