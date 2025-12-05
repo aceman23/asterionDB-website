@@ -1,8 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Calendar, User, ExternalLink, Search, Twitter, Linkedin } from 'lucide-react';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
 import { useNews } from '../contexts/NewsContext';
 import { TwitterFeed } from '../components/TwitterFeed';
 import { LinkedInFeed } from '../components/LinkedInFeed';
@@ -54,8 +51,7 @@ const NewsPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <Header />
+    <div className="bg-gray-50">
 
       <div className="relative bg-gradient-to-br from-blue-800 via-teal-600 to-emerald-500 text-white py-20">
         <div className="absolute inset-0 bg-black/20"></div>
@@ -248,8 +244,6 @@ const NewsPage: React.FC = () => {
           </div>
         </div>
       </div>
-
-      <Footer />
     </div>
   );
 };
