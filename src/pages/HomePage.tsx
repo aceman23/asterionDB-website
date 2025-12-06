@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Database, Zap, FileText, Building2, Heart, Scale, Users, ChevronRight, Check, GitBranch, Brain, ArrowRight, Target, CheckCircle2, Calendar, ExternalLink, Newspaper, Linkedin } from 'lucide-react';
+import { Shield, Database, Zap, FileText, Building2, Heart, Scale, Users, ChevronRight, Check, GitBranch, Brain, ArrowRight, Target, CheckCircle2, Calendar, ExternalLink, Newspaper, Linkedin, Twitter } from 'lucide-react';
 import { useNews } from '../contexts/NewsContext';
 import { LinkedInFeed } from '../components/LinkedInFeed';
+import { TwitterFeed } from '../components/TwitterFeed';
 
 const HomePage: React.FC = () => {
   const { getLatestArticles } = useNews();
@@ -787,7 +788,7 @@ const HomePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             <div className="lg:col-span-2">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">Industry Articles</h3>
               {latestNews.length > 0 ? (
@@ -870,6 +871,27 @@ const HomePage: React.FC = () => {
                   View All News Articles
                   <ChevronRight className="w-5 h-5 ml-1" />
                 </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-1">
+              <div className="flex items-center gap-2 mb-6">
+                <Twitter className="w-6 h-6 text-blue-700" />
+                <h3 className="text-2xl font-bold text-gray-900">Latest on X</h3>
+              </div>
+              <div className="bg-gray-50 rounded-lg shadow-lg p-4">
+                <TwitterFeed username="dbAsterion" limit={4} />
+              </div>
+              <div className="text-center mt-4">
+                <a
+                  href="https://x.com/dbAsterion"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold text-sm"
+                >
+                  Follow us on X
+                  <ExternalLink className="w-4 h-4 ml-1" />
+                </a>
               </div>
             </div>
 
