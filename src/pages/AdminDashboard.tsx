@@ -134,9 +134,13 @@ const AdminDashboard: React.FC = () => {
     });
   };
 
-  const handleDeletePost = (id: string) => {
+  const handleDeletePost = async (id: string) => {
     if (window.confirm('Are you sure you want to delete this post?')) {
-      deletePost(id);
+      try {
+        await deletePost(id);
+      } catch (error) {
+        alert('Failed to delete post. Please try again.');
+      }
     }
   };
 

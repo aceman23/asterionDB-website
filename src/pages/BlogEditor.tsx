@@ -82,16 +82,21 @@ const BlogEditor: React.FC = () => {
     }));
   };
 
-  const handleSave = (status: 'draft' | 'published') => {
-    const postData = { ...formData, status };
-    
-    if (isEditing && id) {
-      updatePost(id, postData);
-    } else {
-      addPost(postData);
+  const handleSave = async (status: 'draft' | 'published') => {
+    try {
+      const postData = { ...formData, status };
+
+      if (isEditing && id) {
+        await updatePost(id, postData);
+      } else {
+        await addPost(postData);
+      }
+
+      navigate('/admin');
+    } catch (error) {
+      console.error('Error saving post:', error);
+      alert('Failed to save post. Please try again.');
     }
-    
-    navigate('/admin');
   };
 
   const categories = ['Technology', 'Security', 'Healthcare', 'Government', 'Banking', 'Industry'];
