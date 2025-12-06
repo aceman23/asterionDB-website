@@ -788,8 +788,8 @@ const HomePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            <div className="lg:col-span-2">
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+            <div className="lg:col-span-1 xl:col-span-2">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">Industry Articles</h3>
               {latestNews.length > 0 ? (
                 <div className="space-y-6">
@@ -874,13 +874,13 @@ const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-1">
+            <div className="lg:col-span-1 xl:col-span-1">
               <div className="flex items-center gap-2 mb-6">
                 <Twitter className="w-6 h-6 text-blue-700" />
                 <h3 className="text-2xl font-bold text-gray-900">Latest on X</h3>
               </div>
               <div className="bg-gray-50 rounded-lg shadow-lg p-4">
-                <TwitterFeed username="dbAsterion" limit={4} />
+                <TwitterFeed username="dbAsterion" limit={3} />
               </div>
               <div className="text-center mt-4">
                 <a
@@ -895,7 +895,7 @@ const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-1">
+            <div className="lg:col-span-1 xl:col-span-1">
               <div className="flex items-center gap-2 mb-6">
                 <Linkedin className="w-6 h-6 text-blue-700" />
                 <h3 className="text-2xl font-bold text-gray-900">Latest on LinkedIn</h3>
