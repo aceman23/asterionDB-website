@@ -102,10 +102,10 @@ const NewsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-1">
+        <div className="grid grid-cols-1 lg:grid-cols-7 gap-8">
+          <div className="lg:col-span-3">
             <div className="flex items-center gap-3 mb-6 sticky top-4">
-              <h2 className="text-2xl font-bold text-gray-900">Industry News</h2>
+              <h2 className="text-3xl font-bold text-gray-900">Industry News</h2>
             </div>
             {loading ? (
               <div className="text-center py-12">
@@ -136,28 +136,28 @@ const NewsPage: React.FC = () => {
                 {filteredArticles.map((article) => (
                   <article
                     key={article.id}
-                    className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300"
+                    className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300"
                   >
                     {article.image_url && (
                       <img
                         src={article.image_url}
                         alt={article.title}
-                        className="h-40 w-full object-cover"
+                        className="h-64 w-full object-cover"
                       />
                     )}
-                    <div className="p-4">
-                      <div className="flex flex-wrap gap-1 mb-2">
-                        {article.keywords.slice(0, 2).map(keyword => (
+                    <div className="p-6">
+                      <div className="flex flex-wrap gap-2 mb-3">
+                        {article.keywords.slice(0, 3).map(keyword => (
                           <span
                             key={keyword}
-                            className="inline-block px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded"
+                            className="inline-block px-3 py-1 text-sm font-medium bg-blue-100 text-blue-800 rounded"
                           >
                             {keyword}
                           </span>
                         ))}
                       </div>
 
-                      <h3 className="text-lg font-bold text-gray-900 mb-2 hover:text-blue-700 transition-colors">
+                      <h3 className="text-2xl font-bold text-gray-900 mb-3 hover:text-blue-700 transition-colors">
                         {article.external_url ? (
                           <a
                             href={article.external_url}
@@ -166,31 +166,31 @@ const NewsPage: React.FC = () => {
                             className="flex items-center"
                           >
                             {article.title}
-                            <ExternalLink className="w-3 h-3 ml-1 flex-shrink-0" />
+                            <ExternalLink className="w-4 h-4 ml-2 flex-shrink-0" />
                           </a>
                         ) : (
                           article.title
                         )}
                       </h3>
 
-                      <p className="text-gray-600 text-sm mb-3 line-clamp-2">
+                      <p className="text-gray-600 text-base mb-4 line-clamp-3">
                         {article.excerpt}
                       </p>
 
-                      <div className="flex flex-col gap-2 text-xs text-gray-500">
+                      <div className="flex flex-col gap-2 text-sm text-gray-500">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center">
-                            <Calendar className="w-3 h-3 mr-1" />
+                            <Calendar className="w-4 h-4 mr-2" />
                             {formatDate(article.published_date)}
                           </div>
                           {article.source && (
-                            <span className="text-xs font-medium text-blue-700 bg-blue-50 px-2 py-1 rounded">
+                            <span className="text-sm font-medium text-blue-700 bg-blue-50 px-3 py-1 rounded">
                               {article.source}
                             </span>
                           )}
                         </div>
                         <div className="flex items-center">
-                          <User className="w-3 h-3 mr-1" />
+                          <User className="w-4 h-4 mr-2" />
                           {article.author}
                         </div>
                       </div>
@@ -201,7 +201,7 @@ const NewsPage: React.FC = () => {
             )}
           </div>
 
-          <div className="lg:col-span-1">
+          <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-6 sticky top-4">
               <Twitter className="w-6 h-6 text-blue-500" />
               <h2 className="text-2xl font-bold text-gray-900">Latest from X</h2>
@@ -222,7 +222,7 @@ const NewsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-1">
+          <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-6 sticky top-4">
               <Linkedin className="w-6 h-6 text-blue-700" />
               <h2 className="text-2xl font-bold text-gray-900">Latest from LinkedIn</h2>
