@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Calendar, User, ExternalLink, Search, Twitter, Linkedin } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Calendar, User, ExternalLink, Search, Twitter, Linkedin, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useNews } from '../contexts/NewsContext';
 import { TwitterFeed } from '../components/TwitterFeed';
 import { LinkedInFeed } from '../components/LinkedInFeed';
@@ -8,6 +8,10 @@ const NewsPage: React.FC = () => {
   const { articles, loading, error } = useNews();
   const [selectedKeyword, setSelectedKeyword] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [slideDirection, setSlideDirection] = useState<'left' | 'right' | null>(null);
+
+  const articlesPerPage = 9;
 
   const asterionDBKeywords = [
     'Oracle',
@@ -40,6 +44,31 @@ const NewsPage: React.FC = () => {
       article.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesKeyword && matchesSearch;
   }).sort((a, b) => new Date(b.published_date).getTime() - new Date(a.published_date).getTime());
+
+  const totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
+  const startIndex = (currentPage - 1) * articlesPerPage;
+  const endIndex = startIndex + articlesPerPage;
+  const currentArticles = filteredArticles.slice(startIndex, endIndex);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedKeyword, searchQuery]);
+
+  useEffect(() => {
+    if (slideDirection) {
+      const timer = setTimeout(() => setSlideDirection(null), 300);
+      return () => clearTimeout(timer);
+    }
+  }, [slideDirection]);
+
+  const handlePageChange = (newPage: number) => {
+    if (newPage < currentPage) {
+      setSlideDirection('right');
+    } else {
+      setSlideDirection('left');
+    }
+    setCurrentPage(newPage);
+  };
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -131,72 +160,122 @@ const NewsPage: React.FC = () => {
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredArticles.map((article) => (
-                <article
-                  key={article.id}
-                  className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300"
+            <>
+              <div className="relative overflow-hidden">
+                <div
+                  className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-300 ${
+                    slideDirection === 'left'
+                      ? 'animate-slide-in-left'
+                      : slideDirection === 'right'
+                      ? 'animate-slide-in-right'
+                      : ''
+                  }`}
                 >
-                  {article.image_url && (
-                    <img
-                      src={article.image_url}
-                      alt={article.title}
-                      className="h-64 w-full object-cover"
-                    />
-                  )}
-                  <div className="p-6">
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      {article.keywords.slice(0, 3).map(keyword => (
-                        <span
-                          key={keyword}
-                          className="inline-block px-3 py-1 text-sm font-medium bg-blue-100 text-blue-800 rounded"
-                        >
-                          {keyword}
-                        </span>
-                      ))}
-                    </div>
-
-                    <h3 className="text-2xl font-bold text-gray-900 mb-3 hover:text-blue-700 transition-colors">
-                      {article.external_url ? (
-                        <a
-                          href={article.external_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center"
-                        >
-                          {article.title}
-                          <ExternalLink className="w-4 h-4 ml-2 flex-shrink-0" />
-                        </a>
-                      ) : (
-                        article.title
+                  {currentArticles.map((article) => (
+                    <article
+                      key={article.id}
+                      className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300"
+                    >
+                      {article.image_url && (
+                        <img
+                          src={article.image_url}
+                          alt={article.title}
+                          className="h-64 w-full object-cover"
+                        />
                       )}
-                    </h3>
-
-                    <p className="text-gray-600 text-base mb-4 line-clamp-3">
-                      {article.excerpt}
-                    </p>
-
-                    <div className="flex flex-col gap-2 text-sm text-gray-500">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center">
-                          <Calendar className="w-4 h-4 mr-2" />
-                          {formatDate(article.published_date)}
+                      <div className="p-6">
+                        <div className="flex flex-wrap gap-2 mb-3">
+                          {article.keywords.slice(0, 3).map(keyword => (
+                            <span
+                              key={keyword}
+                              className="inline-block px-3 py-1 text-sm font-medium bg-blue-100 text-blue-800 rounded"
+                            >
+                              {keyword}
+                            </span>
+                          ))}
                         </div>
-                        {article.source && (
-                          <span className="text-sm font-medium text-blue-700 bg-blue-50 px-3 py-1 rounded">
-                            {article.source}
-                          </span>
-                        )}
+
+                        <h3 className="text-2xl font-bold text-gray-900 mb-3 hover:text-blue-700 transition-colors">
+                          {article.external_url ? (
+                            <a
+                              href={article.external_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex items-center"
+                            >
+                              {article.title}
+                              <ExternalLink className="w-4 h-4 ml-2 flex-shrink-0" />
+                            </a>
+                          ) : (
+                            article.title
+                          )}
+                        </h3>
+
+                        <p className="text-gray-600 text-base mb-4 line-clamp-3">
+                          {article.excerpt}
+                        </p>
+
+                        <div className="flex flex-col gap-2 text-sm text-gray-500">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center">
+                              <Calendar className="w-4 h-4 mr-2" />
+                              {formatDate(article.published_date)}
+                            </div>
+                            {article.source && (
+                              <span className="text-sm font-medium text-blue-700 bg-blue-50 px-3 py-1 rounded">
+                                {article.source}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center">
+                            <User className="w-4 h-4 mr-2" />
+                            {article.author}
+                          </div>
+                        </div>
                       </div>
-                      <div className="flex items-center">
-                        <User className="w-4 h-4 mr-2" />
-                        {article.author}
-                      </div>
-                    </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              {totalPages > 1 && (
+                <div className="mt-8 flex items-center justify-center gap-2">
+                  <button
+                    onClick={() => handlePageChange(currentPage - 1)}
+                    disabled={currentPage === 1}
+                    className="p-2 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    aria-label="Previous page"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+
+                  <div className="flex gap-2">
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                      <button
+                        key={page}
+                        onClick={() => handlePageChange(page)}
+                        className={`px-4 py-2 rounded-lg font-medium transition-colors ${
+                          currentPage === page
+                            ? 'bg-blue-700 text-white'
+                            : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'
+                        }`}
+                      >
+                        {page}
+                      </button>
+                    ))}
                   </div>
-                </article>
-              ))}
-            </div>
+
+                  <button
+                    onClick={() => handlePageChange(currentPage + 1)}
+                    disabled={currentPage === totalPages}
+                    className="p-2 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                    aria-label="Next page"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
 
