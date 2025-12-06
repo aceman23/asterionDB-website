@@ -102,144 +102,147 @@ const NewsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-7 gap-8">
-          <div className="lg:col-span-3">
-            <div className="flex items-center gap-3 mb-6 sticky top-4">
-              <h2 className="text-3xl font-bold text-gray-900">Industry News</h2>
+        <div className="mb-12">
+          <div className="flex items-center gap-3 mb-6">
+            <h2 className="text-3xl font-bold text-gray-900">Industry News</h2>
+          </div>
+          {loading ? (
+            <div className="text-center py-12">
+              <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-700"></div>
+              <p className="mt-4 text-gray-600">Loading articles...</p>
             </div>
-            {loading ? (
-              <div className="text-center py-12">
-                <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-700"></div>
-                <p className="mt-4 text-gray-600">Loading articles...</p>
-              </div>
-            ) : error ? (
-              <div className="bg-red-50 border border-red-200 rounded-lg p-6 text-center">
-                <p className="text-red-800">{error}</p>
-              </div>
-            ) : filteredArticles.length === 0 ? (
-              <div className="bg-white rounded-lg shadow-md p-8 text-center">
-                <p className="text-gray-600">No articles found matching your criteria.</p>
-                {(selectedKeyword || searchQuery) && (
-                  <button
-                    onClick={() => {
-                      setSelectedKeyword('');
-                      setSearchQuery('');
-                    }}
-                    className="mt-4 text-blue-700 hover:text-blue-800 font-medium"
-                  >
-                    Clear filters
-                  </button>
-                )}
-              </div>
-            ) : (
-              <div className="space-y-6">
-                {filteredArticles.map((article) => (
-                  <article
-                    key={article.id}
-                    className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300"
-                  >
-                    {article.image_url && (
-                      <img
-                        src={article.image_url}
-                        alt={article.title}
-                        className="h-64 w-full object-cover"
-                      />
-                    )}
-                    <div className="p-6">
-                      <div className="flex flex-wrap gap-2 mb-3">
-                        {article.keywords.slice(0, 3).map(keyword => (
-                          <span
-                            key={keyword}
-                            className="inline-block px-3 py-1 text-sm font-medium bg-blue-100 text-blue-800 rounded"
-                          >
-                            {keyword}
-                          </span>
-                        ))}
-                      </div>
+          ) : error ? (
+            <div className="bg-red-50 border border-red-200 rounded-lg p-6 text-center">
+              <p className="text-red-800">{error}</p>
+            </div>
+          ) : filteredArticles.length === 0 ? (
+            <div className="bg-white rounded-lg shadow-md p-8 text-center">
+              <p className="text-gray-600">No articles found matching your criteria.</p>
+              {(selectedKeyword || searchQuery) && (
+                <button
+                  onClick={() => {
+                    setSelectedKeyword('');
+                    setSearchQuery('');
+                  }}
+                  className="mt-4 text-blue-700 hover:text-blue-800 font-medium"
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredArticles.map((article) => (
+                <article
+                  key={article.id}
+                  className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300"
+                >
+                  {article.image_url && (
+                    <img
+                      src={article.image_url}
+                      alt={article.title}
+                      className="h-64 w-full object-cover"
+                    />
+                  )}
+                  <div className="p-6">
+                    <div className="flex flex-wrap gap-2 mb-3">
+                      {article.keywords.slice(0, 3).map(keyword => (
+                        <span
+                          key={keyword}
+                          className="inline-block px-3 py-1 text-sm font-medium bg-blue-100 text-blue-800 rounded"
+                        >
+                          {keyword}
+                        </span>
+                      ))}
+                    </div>
 
-                      <h3 className="text-2xl font-bold text-gray-900 mb-3 hover:text-blue-700 transition-colors">
-                        {article.external_url ? (
-                          <a
-                            href={article.external_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center"
-                          >
-                            {article.title}
-                            <ExternalLink className="w-4 h-4 ml-2 flex-shrink-0" />
-                          </a>
-                        ) : (
-                          article.title
-                        )}
-                      </h3>
+                    <h3 className="text-2xl font-bold text-gray-900 mb-3 hover:text-blue-700 transition-colors">
+                      {article.external_url ? (
+                        <a
+                          href={article.external_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center"
+                        >
+                          {article.title}
+                          <ExternalLink className="w-4 h-4 ml-2 flex-shrink-0" />
+                        </a>
+                      ) : (
+                        article.title
+                      )}
+                    </h3>
 
-                      <p className="text-gray-600 text-base mb-4 line-clamp-3">
-                        {article.excerpt}
-                      </p>
+                    <p className="text-gray-600 text-base mb-4 line-clamp-3">
+                      {article.excerpt}
+                    </p>
 
-                      <div className="flex flex-col gap-2 text-sm text-gray-500">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center">
-                            <Calendar className="w-4 h-4 mr-2" />
-                            {formatDate(article.published_date)}
-                          </div>
-                          {article.source && (
-                            <span className="text-sm font-medium text-blue-700 bg-blue-50 px-3 py-1 rounded">
-                              {article.source}
-                            </span>
-                          )}
-                        </div>
+                    <div className="flex flex-col gap-2 text-sm text-gray-500">
+                      <div className="flex items-center justify-between">
                         <div className="flex items-center">
-                          <User className="w-4 h-4 mr-2" />
-                          {article.author}
+                          <Calendar className="w-4 h-4 mr-2" />
+                          {formatDate(article.published_date)}
                         </div>
+                        {article.source && (
+                          <span className="text-sm font-medium text-blue-700 bg-blue-50 px-3 py-1 rounded">
+                            {article.source}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center">
+                        <User className="w-4 h-4 mr-2" />
+                        {article.author}
                       </div>
                     </div>
-                  </article>
-                ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="border-t border-gray-200 pt-12">
+          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">Social Media Updates</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <Twitter className="w-6 h-6 text-blue-500" />
+                <h3 className="text-2xl font-bold text-gray-900">Latest from X</h3>
               </div>
-            )}
-          </div>
+              <div className="space-y-4 mb-6">
+                <TwitterFeed username="dbAsterion" limit={9} />
+              </div>
+              <div className="text-center">
+                <a
+                  href="https://twitter.com/dbAsterion"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold"
+                >
+                  Follow @dbAsterion
+                  <ExternalLink className="w-4 h-4 ml-2" />
+                </a>
+              </div>
+            </div>
 
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-6 sticky top-4">
-              <Twitter className="w-6 h-6 text-blue-500" />
-              <h2 className="text-2xl font-bold text-gray-900">Latest from X</h2>
-            </div>
-            <div className="space-y-4 mb-6">
-              <TwitterFeed username="dbAsterion" limit={10} />
-            </div>
-            <div className="text-center">
-              <a
-                href="https://twitter.com/dbAsterion"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold"
-              >
-                Follow @dbAsterion
-                <ExternalLink className="w-4 h-4 ml-2" />
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-6 sticky top-4">
-              <Linkedin className="w-6 h-6 text-blue-700" />
-              <h2 className="text-2xl font-bold text-gray-900">Latest from LinkedIn</h2>
-            </div>
-            <div className="space-y-4 mb-6">
-              <LinkedInFeed companyName="AsterionDB" limit={5} />
-            </div>
-            <div className="text-center">
-              <a
-                href="https://www.linkedin.com/company/asterion-db"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold"
-              >
-                Follow on LinkedIn
-                <ExternalLink className="w-4 h-4 ml-2" />
-              </a>
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <Linkedin className="w-6 h-6 text-blue-700" />
+                <h3 className="text-2xl font-bold text-gray-900">Latest from LinkedIn</h3>
+              </div>
+              <div className="space-y-4 mb-6">
+                <LinkedInFeed companyName="AsterionDB" limit={9} />
+              </div>
+              <div className="text-center">
+                <a
+                  href="https://www.linkedin.com/company/asterion-db"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold"
+                >
+                  Follow on LinkedIn
+                  <ExternalLink className="w-4 h-4 ml-2" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
