@@ -133,18 +133,24 @@ npm run preview
 
 ### Supabase Edge Function Environment Variables
 
-The Edge Function requires the following environment variable (configured in Supabase):
+The Edge Functions require the following environment variables (configured in Supabase):
 
-| Variable | Description | How to Get |
-|----------|-------------|------------|
-| `RESEND_API_KEY` | API key for Resend email service | Sign up at [resend.com](https://resend.com) and get your API key from the dashboard |
+| Variable | Required | Description | How to Get |
+|----------|----------|-------------|------------|
+| `RESEND_API_KEY` | Yes | API key for Resend email service | Sign up at [resend.com](https://resend.com) and get your API key from the dashboard |
+| `TWITTER_BEARER_TOKEN` | Optional | Twitter API v2 Bearer Token for fetching tweets | Create app at [developer.twitter.com](https://developer.twitter.com) and generate Bearer Token |
+| `RAPIDAPI_KEY` | Optional | RapidAPI key for LinkedIn Data API | Sign up at [rapidapi.com](https://rapidapi.com) and subscribe to LinkedIn Data API |
 
 **Setting Edge Function secrets:**
 1. Go to Supabase Dashboard
 2. Navigate to Edge Functions
-3. Select your function
-4. Go to Settings tab
-5. Add `RESEND_API_KEY` as a secret
+3. Click on "Edge Functions" in the sidebar
+4. Go to Settings → Secrets
+5. Add your environment variables as secrets
+
+**Note:** The Twitter and RapidAPI keys are optional. Without them:
+- Twitter function will fail to fetch real tweets
+- LinkedIn function will use mock/sample data
 
 ## Build and Deployment
 
@@ -219,6 +225,39 @@ project/
 └── eslint.config.js                 # ESLint configuration
 ```
 
+## Content Management
+
+### Automated Weekly Content Refresh
+
+The website includes an automated system that refreshes content from multiple sources every Monday at 9:00 AM UTC.
+
+**Refresh Schedule:**
+- **9:00 AM UTC** - News articles refresh
+- **9:15 AM UTC** - Twitter/X posts refresh (@dbAsterion)
+- **9:30 AM UTC** - LinkedIn posts refresh (AsterionDB company page)
+
+**Manual Refresh Commands:**
+```bash
+# Refresh all content sources
+npm run refresh:all
+
+# Refresh individual sources
+npm run refresh:news
+npm run refresh:twitter
+npm run refresh:linkedin
+```
+
+**Monitoring:**
+For detailed information about monitoring and managing the content refresh system, see [CONTENT_REFRESH_GUIDE.md](./CONTENT_REFRESH_GUIDE.md)
+
+### Client-Side Caching
+
+The frontend implements intelligent caching:
+- Content is cached in localStorage for 5 minutes
+- Reduces database queries and improves performance
+- Automatic cache invalidation after 5 minutes
+- Manual refresh available via context methods
+
 ## Supabase Edge Functions
 
 ### send-contact-email
@@ -256,6 +295,60 @@ This Edge Function handles contact form submissions and sends emails via Resend 
 - Error handling
 - Integration with Resend API
 - Sends to: sales@asteriondb.com
+
+### fetch-news-articles
+
+Fetches and caches industry news articles related to databases, AI, and technology.
+
+**Location:** `supabase/functions/fetch-news-articles/index.ts`
+
+**Endpoint:** `https://[your-project-ref].supabase.co/functions/v1/fetch-news-articles`
+
+**Method:** POST
+
+**Features:**
+- Automatically populates news_articles table
+- Uses sample articles for demonstration
+- Called weekly via pg_cron scheduler
+
+### fetch-tweets
+
+Fetches and caches tweets from the AsterionDB Twitter/X account.
+
+**Location:** `supabase/functions/fetch-tweets/index.ts`
+
+**Endpoint:** `https://[your-project-ref].supabase.co/functions/v1/fetch-tweets`
+
+**Method:** POST
+
+**Required Environment Variable:**
+- `TWITTER_BEARER_TOKEN` - Twitter API v2 Bearer Token
+
+**Features:**
+- Fetches latest tweets with metrics
+- Includes media attachments
+- Caches in tweets_cache table
+- Called weekly via pg_cron scheduler
+
+### fetch-linkedin-posts
+
+Fetches and caches LinkedIn posts from the AsterionDB company page.
+
+**Location:** `supabase/functions/fetch-linkedin-posts/index.ts`
+
+**Endpoint:** `https://[your-project-ref].supabase.co/functions/v1/fetch-linkedin-posts`
+
+**Method:** POST
+
+**Optional Environment Variable:**
+- `RAPIDAPI_KEY` - RapidAPI key for LinkedIn Data API
+- Falls back to mock data if not configured
+
+**Features:**
+- Fetches company posts with engagement metrics
+- Includes media (images/videos)
+- Caches in linkedin_posts_cache table
+- Called weekly via pg_cron scheduler
 
 ## Deployment Options
 

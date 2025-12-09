@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "refresh:all": "node scripts/trigger-content-refresh.js --all",
+    "refresh:news": "node scripts/trigger-content-refresh.js --news",
+    "refresh:twitter": "node scripts/trigger-content-refresh.js --twitter",
+    "refresh:linkedin": "node scripts/trigger-content-refresh.js --linkedin"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
