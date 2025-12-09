@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Plus, Edit, Trash2, Eye, Calendar, User, BarChart3, FileText, Newspaper, Twitter, RefreshCw, Linkedin } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Plus, Edit, Trash2, Eye, Calendar, User, BarChart3, FileText, Newspaper, Twitter, RefreshCw, Linkedin, LogOut } from 'lucide-react';
 import { useBlog, BlogPost } from '../contexts/BlogContext';
 import { useNews } from '../contexts/NewsContext';
+import { useAuth } from '../contexts/AuthContext';
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -10,6 +11,8 @@ const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 const AdminDashboard: React.FC = () => {
+  const navigate = useNavigate();
+  const { signOut, user } = useAuth();
   const { posts, deletePost } = useBlog();
   const { articles, deleteArticle } = useNews();
   const [selectedTab, setSelectedTab] = useState<'posts' | 'news' | 'analytics' | 'twitter' | 'linkedin'>('posts');
@@ -161,6 +164,11 @@ const AdminDashboard: React.FC = () => {
     return <span className="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs font-medium">Draft</span>;
   };
 
+  const handleLogout = async () => {
+    await signOut();
+    navigate('/login');
+  };
+
   return (
     <div className="min-h-screen bg-gray-100">
       {/* Admin Header */}
@@ -171,6 +179,16 @@ const AdminDashboard: React.FC = () => {
               <h1 className="text-2xl font-bold text-gray-900">Content Admin</h1>
             </div>
             <div className="flex items-center space-x-4">
+              <div className="text-sm text-gray-600">
+                {user?.email}
+              </div>
+              <button
+                onClick={handleLogout}
+                className="text-gray-600 hover:text-gray-900 transition-colors flex items-center"
+              >
+                <LogOut className="w-4 h-4 mr-1" />
+                Logout
+              </button>
               <Link
                 to="/"
                 className="text-gray-600 hover:text-gray-900 transition-colors"
