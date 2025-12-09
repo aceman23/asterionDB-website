@@ -43,22 +43,75 @@ export const useNews = () => {
   return context;
 };
 
+const CACHE_KEY = 'news_articles_cache';
+const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes in milliseconds
+
+interface CachedData {
+  articles: NewsArticle[];
+  timestamp: number;
+}
+
 export const NewsProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [articles, setArticles] = useState<NewsArticle[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchArticles = async () => {
+  const getCachedArticles = (): NewsArticle[] | null => {
+    try {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (!cached) return null;
+
+      const { articles: cachedArticles, timestamp }: CachedData = JSON.parse(cached);
+      const now = Date.now();
+
+      if (now - timestamp < CACHE_DURATION) {
+        return cachedArticles;
+      }
+
+      localStorage.removeItem(CACHE_KEY);
+      return null;
+    } catch (error) {
+      console.error('Error reading cache:', error);
+      return null;
+    }
+  };
+
+  const setCachedArticles = (articles: NewsArticle[]) => {
+    try {
+      const cacheData: CachedData = {
+        articles,
+        timestamp: Date.now(),
+      };
+      localStorage.setItem(CACHE_KEY, JSON.stringify(cacheData));
+    } catch (error) {
+      console.error('Error setting cache:', error);
+    }
+  };
+
+  const fetchArticles = async (forceRefresh = false) => {
     try {
       setLoading(true);
       setError(null);
+
+      if (!forceRefresh) {
+        const cachedArticles = getCachedArticles();
+        if (cachedArticles) {
+          setArticles(cachedArticles);
+          setLoading(false);
+          return;
+        }
+      }
+
       const { data, error: fetchError } = await supabase
         .from('news_articles')
         .select('*')
         .order('published_date', { ascending: false });
 
       if (fetchError) throw fetchError;
-      setArticles(data || []);
+
+      const fetchedArticles = data || [];
+      setArticles(fetchedArticles);
+      setCachedArticles(fetchedArticles);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to fetch articles');
       console.error('Error fetching articles:', err);
@@ -81,7 +134,9 @@ export const NewsProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
       if (insertError) throw insertError;
       if (data) {
-        setArticles(prev => [data, ...prev]);
+        const updatedArticles = [data, ...articles];
+        setArticles(updatedArticles);
+        setCachedArticles(updatedArticles);
       }
     } catch (err) {
       console.error('Error adding article:', err);
@@ -100,9 +155,9 @@ export const NewsProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
       if (updateError) throw updateError;
       if (data) {
-        setArticles(prev =>
-          prev.map(article => (article.id === id ? data : article))
-        );
+        const updatedArticles = articles.map(article => (article.id === id ? data : article));
+        setArticles(updatedArticles);
+        setCachedArticles(updatedArticles);
       }
     } catch (err) {
       console.error('Error updating article:', err);
@@ -118,7 +173,9 @@ export const NewsProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         .eq('id', id);
 
       if (deleteError) throw deleteError;
-      setArticles(prev => prev.filter(article => article.id !== id));
+      const updatedArticles = articles.filter(article => article.id !== id);
+      setArticles(updatedArticles);
+      setCachedArticles(updatedArticles);
     } catch (err) {
       console.error('Error deleting article:', err);
       throw err;
@@ -142,7 +199,7 @@ export const NewsProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   const refreshArticles = async () => {
-    await fetchArticles();
+    await fetchArticles(true);
   };
 
   const value: NewsContextType = {
