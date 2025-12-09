@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, User, Tag, Clock, ChevronRight } from 'lucide-react';
+import { Calendar, User, Tag, Clock, ChevronRight, FileText } from 'lucide-react';
 import { useBlog } from '../contexts/BlogContext';
 
 const BlogPage: React.FC = () => {
@@ -27,7 +27,7 @@ const BlogPage: React.FC = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-900 via-purple-800 to-blue-700 text-white py-20">
+      <section className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <h1 className="text-5xl font-bold mb-6">AsterionDB Insights</h1>
@@ -46,7 +46,15 @@ const BlogPage: React.FC = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
               {featuredPosts.map((post, index) => (
                 <article key={post.id} className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift">
-                  <div className="h-64 bg-gradient-to-br from-blue-500 to-purple-600 rounded-t-lg"></div>
+                  {post.imageUrl ? (
+                    <img
+                      src={post.imageUrl}
+                      alt={post.title}
+                      className="h-64 w-full object-cover rounded-t-lg"
+                    />
+                  ) : (
+                    <div className="h-64 bg-gradient-to-br from-blue-500 to-blue-700 rounded-t-lg"></div>
+                  )}
                   <div className="p-8">
                     <div className="flex items-center text-sm text-gray-500 mb-4">
                       <Calendar className="w-4 h-4 mr-2" />
@@ -58,13 +66,13 @@ const BlogPage: React.FC = () => {
                       <Clock className="w-4 h-4 mr-2" />
                       <span>{getReadingTime(post.content)} min read</span>
                     </div>
-                    
+
                     <h3 className="text-2xl font-bold text-gray-900 mb-4 hover:text-blue-700 transition-colors">
                       <Link to={`/blog/${post.slug}`}>{post.title}</Link>
                     </h3>
-                    
+
                     <p className="text-gray-600 mb-6 line-clamp-3">{post.excerpt}</p>
-                    
+
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-2">
                         <Tag className="w-4 h-4 text-gray-400" />
@@ -72,7 +80,7 @@ const BlogPage: React.FC = () => {
                           {post.category}
                         </span>
                       </div>
-                      <Link 
+                      <Link
                         to={`/blog/${post.slug}`}
                         className="text-blue-700 font-medium hover:text-blue-800 transition-colors flex items-center"
                       >
@@ -91,43 +99,62 @@ const BlogPage: React.FC = () => {
       {/* All Posts */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-12">All Articles</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {regularPosts.map((post, index) => (
-              <article key={post.id} className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift">
-                <div className="h-48 bg-gradient-to-br from-gray-400 to-gray-600 rounded-t-lg"></div>
-                <div className="p-6">
-                  <div className="flex items-center text-sm text-gray-500 mb-3">
-                    <Calendar className="w-4 h-4 mr-2" />
-                    <span>{formatDate(post.publishedDate)}</span>
-                    <span className="mx-2">•</span>
-                    <span className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">
-                      {post.category}
-                    </span>
-                  </div>
-                  
-                  <h3 className="text-xl font-bold text-gray-900 mb-3 hover:text-blue-700 transition-colors">
-                    <Link to={`/blog/${post.slug}`}>{post.title}</Link>
-                  </h3>
-                  
-                  <p className="text-gray-600 mb-4 line-clamp-3 text-sm">{post.excerpt}</p>
-                  
-                  <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center text-gray-500">
-                      <Clock className="w-4 h-4 mr-1" />
-                      <span>{getReadingTime(post.content)} min</span>
+          <h2 className="text-3xl font-bold text-gray-900 mb-12">
+            {featuredPosts.length > 0 ? 'All Articles' : 'Latest Articles'}
+          </h2>
+
+          {publishedPosts.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {regularPosts.map((post, index) => (
+                <article key={post.id} className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift">
+                  {post.imageUrl ? (
+                    <img
+                      src={post.imageUrl}
+                      alt={post.title}
+                      className="h-48 w-full object-cover rounded-t-lg"
+                    />
+                  ) : (
+                    <div className="h-48 bg-gradient-to-br from-blue-500 to-blue-700 rounded-t-lg"></div>
+                  )}
+                  <div className="p-6">
+                    <div className="flex items-center text-sm text-gray-500 mb-3">
+                      <Calendar className="w-4 h-4 mr-2" />
+                      <span>{formatDate(post.publishedDate)}</span>
+                      <span className="mx-2">•</span>
+                      <span className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">
+                        {post.category}
+                      </span>
                     </div>
-                    <Link 
-                      to={`/blog/${post.slug}`}
-                      className="text-blue-700 font-medium hover:text-blue-800 transition-colors"
-                    >
-                      Read More →
-                    </Link>
+
+                    <h3 className="text-xl font-bold text-gray-900 mb-3 hover:text-blue-700 transition-colors">
+                      <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+                    </h3>
+
+                    <p className="text-gray-600 mb-4 line-clamp-3 text-sm">{post.excerpt}</p>
+
+                    <div className="flex items-center justify-between text-sm">
+                      <div className="flex items-center text-gray-500">
+                        <Clock className="w-4 h-4 mr-1" />
+                        <span>{getReadingTime(post.content)} min</span>
+                      </div>
+                      <Link
+                        to={`/blog/${post.slug}`}
+                        className="text-blue-700 font-medium hover:text-blue-800 transition-colors"
+                      >
+                        Read More →
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12">
+              <FileText className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+              <p className="text-gray-600 text-lg mb-2">No blog posts available yet.</p>
+              <p className="text-gray-500">Check back soon for insights on converged computing and security innovation.</p>
+            </div>
+          )}
         </div>
       </section>
 
