@@ -169,168 +169,163 @@ const AdminDashboard: React.FC = () => {
     navigate('/login');
   };
 
+  const currentDate = new Date();
+  const monthYear = currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  const userName = user?.email?.split('@')[0] || 'User';
+
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-gray-50">
       {/* Admin Header */}
-      <header className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center">
-              <h1 className="text-2xl font-bold text-gray-900">Content Admin</h1>
-            </div>
-            <div className="flex items-center space-x-4">
-              <div className="text-sm text-gray-600">
-                {user?.email}
+      <header className="bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-6">
+          <div className="flex justify-between items-center">
+            <div>
+              <h1 className="text-3xl font-bold text-gray-900 mb-2">Admin Dashboard</h1>
+              <div className="flex items-center space-x-3">
+                <span className="text-gray-600">Welcome back, {userName}</span>
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                  <User className="w-3 h-3 mr-1" />
+                  Admin
+                </span>
               </div>
-              <button
-                onClick={handleLogout}
-                className="text-gray-600 hover:text-gray-900 transition-colors flex items-center"
-              >
-                <LogOut className="w-4 h-4 mr-1" />
-                Logout
-              </button>
-              <Link
-                to="/"
-                className="text-gray-600 hover:text-gray-900 transition-colors"
-              >
-                ← Back to Site
-              </Link>
-              {selectedTab === 'posts' && (
-                <Link
-                  to="/admin/blog/new"
-                  className="bg-blue-700 text-white px-4 py-2 rounded-md hover:bg-blue-800 transition-colors font-medium flex items-center"
-                >
-                  <Plus className="w-4 h-4 mr-2" />
-                  New Post
-                </Link>
-              )}
-              {selectedTab === 'news' && (
-                <Link
-                  to="/admin/news/new"
-                  className="bg-blue-700 text-white px-4 py-2 rounded-md hover:bg-blue-800 transition-colors font-medium flex items-center"
-                >
-                  <Plus className="w-4 h-4 mr-2" />
-                  New Article
-                </Link>
-              )}
             </div>
+            <button
+              onClick={handleLogout}
+              className="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium shadow-sm"
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              Sign Out
+            </button>
           </div>
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Stats Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white rounded-lg shadow p-6">
-            <div className="flex items-center">
-              <FileText className="w-8 h-8 text-blue-600" />
-              <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Blog Posts</p>
-                <p className="text-2xl font-bold text-gray-900">{posts.length}</p>
-              </div>
-            </div>
-          </div>
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8">
+        {/* Monthly Statistics */}
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">Monthly Statistics</h2>
 
-          <div className="bg-white rounded-lg shadow p-6">
-            <div className="flex items-center">
-              <Newspaper className="w-8 h-8 text-emerald-600" />
-              <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">News Articles</p>
-                <p className="text-2xl font-bold text-gray-900">{articles.length}</p>
-              </div>
+          <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+            <div className="flex items-center mb-6">
+              <Calendar className="w-5 h-5 text-green-600 mr-2" />
+              <span className="text-lg font-semibold text-gray-900">{monthYear}</span>
             </div>
-          </div>
 
-          <div className="bg-white rounded-lg shadow p-6">
-            <div className="flex items-center">
-              <Eye className="w-8 h-8 text-green-600" />
-              <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Published</p>
-                <p className="text-2xl font-bold text-gray-900">{publishedPosts.length}</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="border-l-4 border-blue-500 bg-white pl-4 py-3">
+                <p className="text-sm text-gray-600 mb-1">Blog Posts</p>
+                <div className="flex items-center justify-between">
+                  <p className="text-4xl font-bold text-gray-900">{posts.length}</p>
+                  <FileText className="w-8 h-8 text-blue-400" />
+                </div>
               </div>
-            </div>
-          </div>
 
-          <div className="bg-white rounded-lg shadow p-6">
-            <div className="flex items-center">
-              <Edit className="w-8 h-8 text-yellow-600" />
-              <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">Drafts</p>
-                <p className="text-2xl font-bold text-gray-900">{draftPosts.length}</p>
+              <div className="border-l-4 border-green-500 bg-white pl-4 py-3">
+                <p className="text-sm text-gray-600 mb-1">News Articles</p>
+                <div className="flex items-center justify-between">
+                  <p className="text-4xl font-bold text-gray-900">{articles.length}</p>
+                  <Newspaper className="w-8 h-8 text-green-400" />
+                </div>
+              </div>
+
+              <div className="border-l-4 border-purple-500 bg-white pl-4 py-3">
+                <p className="text-sm text-gray-600 mb-1">Published Posts</p>
+                <div className="flex items-center justify-between">
+                  <p className="text-4xl font-bold text-gray-900">{publishedPosts.length}</p>
+                  <Eye className="w-8 h-8 text-purple-400" />
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="mb-8">
-          <nav className="flex space-x-8">
+        <div className="bg-white rounded-xl shadow-sm border border-gray-200">
+          <nav className="flex border-b border-gray-200 px-6 overflow-x-auto">
             <button
               onClick={() => setSelectedTab('posts')}
-              className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${
+              className={`py-4 px-4 border-b-2 font-medium text-sm transition-colors flex items-center whitespace-nowrap ${
                 selectedTab === 'posts'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  ? 'border-green-600 text-green-700'
+                  : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300'
               }`}
             >
-              Blog Posts
+              <FileText className="w-4 h-4 mr-2" />
+              Blog Posts ({posts.length})
             </button>
             <button
               onClick={() => setSelectedTab('news')}
-              className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${
+              className={`py-4 px-4 border-b-2 font-medium text-sm transition-colors flex items-center whitespace-nowrap ${
                 selectedTab === 'news'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  ? 'border-green-600 text-green-700'
+                  : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300'
               }`}
             >
-              News Articles
+              <Newspaper className="w-4 h-4 mr-2" />
+              News ({articles.length})
             </button>
             <button
               onClick={() => setSelectedTab('twitter')}
-              className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${
+              className={`py-4 px-4 border-b-2 font-medium text-sm transition-colors flex items-center whitespace-nowrap ${
                 selectedTab === 'twitter'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  ? 'border-green-600 text-green-700'
+                  : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300'
               }`}
             >
-              Twitter Feed
+              <Twitter className="w-4 h-4 mr-2" />
+              Twitter ({tweetCount})
             </button>
             <button
               onClick={() => setSelectedTab('linkedin')}
-              className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${
+              className={`py-4 px-4 border-b-2 font-medium text-sm transition-colors flex items-center whitespace-nowrap ${
                 selectedTab === 'linkedin'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  ? 'border-green-600 text-green-700'
+                  : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300'
               }`}
             >
-              LinkedIn Feed
+              <Linkedin className="w-4 h-4 mr-2" />
+              LinkedIn ({linkedinPostCount})
             </button>
             <button
               onClick={() => setSelectedTab('analytics')}
-              className={`py-2 px-1 border-b-2 font-medium text-sm transition-colors ${
+              className={`py-4 px-4 border-b-2 font-medium text-sm transition-colors flex items-center whitespace-nowrap ${
                 selectedTab === 'analytics'
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  ? 'border-green-600 text-green-700'
+                  : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300'
               }`}
             >
+              <BarChart3 className="w-4 h-4 mr-2" />
               Analytics
             </button>
           </nav>
-        </div>
 
-        {/* Posts Management */}
-        {selectedTab === 'posts' && (
-          <div className="bg-white shadow rounded-lg">
-            <div className="px-4 py-5 sm:p-6">
-              <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">All Posts</h3>
-              
-              <div className="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
-                <table className="min-w-full divide-y divide-gray-300">
-                  <thead className="bg-gray-50">
-                    <tr>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        Title
-                      </th>
+          {/* Posts Management */}
+          {selectedTab === 'posts' && (
+            <div className="p-6">
+              <div className="flex justify-between items-center mb-6">
+                <h3 className="text-lg font-semibold text-gray-900">All Blog Posts</h3>
+                <Link
+                  to="/admin/blog/new"
+                  className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium shadow-sm"
+                >
+                  <Plus className="w-4 h-4 mr-2" />
+                  New Post
+                </Link>
+              </div>
+
+              {posts.length === 0 ? (
+                <div className="text-center py-12">
+                  <FileText className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                  <p className="text-gray-600">No blog posts yet.</p>
+                </div>
+              ) : (
+                <div className="overflow-x-auto border border-gray-200 rounded-lg">
+                  <table className="min-w-full divide-y divide-gray-200">
+                    <thead className="bg-gray-50">
+                      <tr>
+                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          Title
+                        </th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                         Status
                       </th>
@@ -399,18 +394,32 @@ const AdminDashboard: React.FC = () => {
                   </tbody>
                 </table>
               </div>
-            </div>
+            )}
           </div>
         )}
 
         {/* News Management */}
         {selectedTab === 'news' && (
-          <div className="bg-white shadow rounded-lg">
-            <div className="px-4 py-5 sm:p-6">
-              <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">All News Articles</h3>
+          <div className="p-6">
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="text-lg font-semibold text-gray-900">All News Articles</h3>
+              <Link
+                to="/admin/news/new"
+                className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium shadow-sm"
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                New Article
+              </Link>
+            </div>
 
-              <div className="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
-                <table className="min-w-full divide-y divide-gray-300">
+            {articles.length === 0 ? (
+              <div className="text-center py-12">
+                <Newspaper className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                <p className="text-gray-600">No news articles yet.</p>
+              </div>
+            ) : (
+              <div className="overflow-x-auto border border-gray-200 rounded-lg">
+                <table className="min-w-full divide-y divide-gray-200">
                   <thead className="bg-gray-50">
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -483,14 +492,13 @@ const AdminDashboard: React.FC = () => {
                   </tbody>
                 </table>
               </div>
-            </div>
+            )}
           </div>
         )}
 
-        {/* Twitter Feed Management */}
-        {selectedTab === 'twitter' && (
-          <div className="bg-white shadow rounded-lg">
-            <div className="px-4 py-5 sm:p-6">
+          {/* Twitter Feed Management */}
+          {selectedTab === 'twitter' && (
+            <div className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h3 className="text-lg leading-6 font-medium text-gray-900 mb-2">Twitter Feed Cache</h3>
@@ -580,13 +588,11 @@ const AdminDashboard: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* LinkedIn Feed Management */}
-        {selectedTab === 'linkedin' && (
-          <div className="bg-white shadow rounded-lg">
-            <div className="px-4 py-5 sm:p-6">
+          {/* LinkedIn Feed Management */}
+          {selectedTab === 'linkedin' && (
+            <div className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <h3 className="text-lg leading-6 font-medium text-gray-900 mb-2">LinkedIn Feed Cache</h3>
@@ -677,13 +683,11 @@ const AdminDashboard: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* Analytics */}
-        {selectedTab === 'analytics' && (
-          <div className="bg-white shadow rounded-lg">
-            <div className="px-4 py-5 sm:p-6">
+          {/* Analytics */}
+          {selectedTab === 'analytics' && (
+            <div className="p-6">
               <h3 className="text-lg leading-6 font-medium text-gray-900 mb-4">Blog Analytics</h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -722,8 +726,8 @@ const AdminDashboard: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );
