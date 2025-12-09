@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Plus, Edit, Trash2, Eye, Calendar, User, BarChart3, FileText, Newspaper, Twitter, RefreshCw, Linkedin, LogOut } from 'lucide-react';
+import { Plus, Edit, Trash2, Eye, Calendar, User, BarChart3, FileText, Newspaper, Twitter, RefreshCw, Linkedin, LogOut, Users, Shield } from 'lucide-react';
 import { useBlog, BlogPost } from '../contexts/BlogContext';
 import { useNews } from '../contexts/NewsContext';
 import { useAuth } from '../contexts/AuthContext';
@@ -15,13 +15,16 @@ const AdminDashboard: React.FC = () => {
   const { signOut, user } = useAuth();
   const { posts, deletePost } = useBlog();
   const { articles, deleteArticle } = useNews();
-  const [selectedTab, setSelectedTab] = useState<'posts' | 'news' | 'analytics' | 'twitter' | 'linkedin'>('posts');
+  const [selectedTab, setSelectedTab] = useState<'posts' | 'news' | 'analytics' | 'twitter' | 'linkedin' | 'admins'>('posts');
   const [twitterLoading, setTwitterLoading] = useState(false);
   const [twitterMessage, setTwitterMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [tweetCount, setTweetCount] = useState(0);
   const [linkedinLoading, setLinkedinLoading] = useState(false);
   const [linkedinMessage, setLinkedinMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [linkedinPostCount, setLinkedinPostCount] = useState(0);
+  const [adminUsers, setAdminUsers] = useState<Array<{ id: string; email: string; created_at: string; created_by: string }>>([]);
+  const [newAdminEmail, setNewAdminEmail] = useState('');
+  const [adminMessage, setAdminMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const publishedPosts = posts.filter(post => post.status === 'published');
   const draftPosts = posts.filter(post => post.status === 'draft');
@@ -29,6 +32,7 @@ const AdminDashboard: React.FC = () => {
   React.useEffect(() => {
     loadTweetCount();
     loadLinkedinPostCount();
+    loadAdminUsers();
   }, []);
 
   const loadTweetCount = async () => {
@@ -50,6 +54,83 @@ const AdminDashboard: React.FC = () => {
       setLinkedinPostCount(count || 0);
     } catch (error) {
       console.error('Error loading LinkedIn post count:', error);
+    }
+  };
+
+  const loadAdminUsers = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('admin_users')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      setAdminUsers(data || []);
+    } catch (error) {
+      console.error('Error loading admin users:', error);
+    }
+  };
+
+  const addAdminUser = async () => {
+    if (!newAdminEmail.trim()) {
+      setAdminMessage({ type: 'error', text: 'Please enter an email address' });
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(newAdminEmail)) {
+      setAdminMessage({ type: 'error', text: 'Please enter a valid email address' });
+      return;
+    }
+
+    try {
+      const { error } = await supabase
+        .from('admin_users')
+        .insert([
+          {
+            email: newAdminEmail.toLowerCase().trim(),
+            created_by: user?.email || ''
+          }
+        ]);
+
+      if (error) {
+        if (error.code === '23505') {
+          setAdminMessage({ type: 'error', text: 'This user is already an admin' });
+        } else {
+          throw error;
+        }
+      } else {
+        setAdminMessage({ type: 'success', text: 'Admin user added successfully' });
+        setNewAdminEmail('');
+        await loadAdminUsers();
+      }
+    } catch (error) {
+      console.error('Error adding admin user:', error);
+      setAdminMessage({ type: 'error', text: 'Failed to add admin user' });
+    }
+  };
+
+  const deleteAdminUser = async (id: string, email: string) => {
+    if (email === user?.email) {
+      setAdminMessage({ type: 'error', text: 'You cannot remove yourself as an admin' });
+      return;
+    }
+
+    if (window.confirm(`Are you sure you want to remove ${email} as an admin?`)) {
+      try {
+        const { error } = await supabase
+          .from('admin_users')
+          .delete()
+          .eq('id', id);
+
+        if (error) throw error;
+
+        setAdminMessage({ type: 'success', text: 'Admin user removed successfully' });
+        await loadAdminUsers();
+      } catch (error) {
+        console.error('Error deleting admin user:', error);
+        setAdminMessage({ type: 'error', text: 'Failed to remove admin user' });
+      }
     }
   };
 
@@ -296,6 +377,17 @@ const AdminDashboard: React.FC = () => {
             >
               <BarChart3 className="w-4 h-4 mr-2" />
               Analytics
+            </button>
+            <button
+              onClick={() => setSelectedTab('admins')}
+              className={`py-4 px-4 border-b-2 font-medium text-sm transition-colors flex items-center whitespace-nowrap ${
+                selectedTab === 'admins'
+                  ? 'border-green-600 text-green-700'
+                  : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300'
+              }`}
+            >
+              <Shield className="w-4 h-4 mr-2" />
+              Admin Users ({adminUsers.length})
             </button>
           </nav>
 
@@ -724,6 +816,137 @@ const AdminDashboard: React.FC = () => {
                       ))}
                   </div>
                 </div>
+              </div>
+            </div>
+          )}
+
+          {/* Admin Users Management */}
+          {selectedTab === 'admins' && (
+            <div className="p-6">
+              <div className="mb-6">
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">Manage Admin Users</h3>
+                <p className="text-sm text-gray-600">
+                  Add or remove users who can access the admin dashboard
+                </p>
+              </div>
+
+              {adminMessage && (
+                <div
+                  className={`mb-6 p-4 rounded-md ${
+                    adminMessage.type === 'success'
+                      ? 'bg-green-50 border border-green-200 text-green-800'
+                      : 'bg-red-50 border border-red-200 text-red-800'
+                  }`}
+                >
+                  {adminMessage.text}
+                </div>
+              )}
+
+              <div className="bg-gray-50 rounded-lg p-6 mb-6 border border-gray-200">
+                <h4 className="text-md font-semibold text-gray-900 mb-4 flex items-center">
+                  <Users className="w-5 h-5 mr-2 text-blue-600" />
+                  Add New Admin User
+                </h4>
+                <div className="flex gap-3">
+                  <input
+                    type="email"
+                    value={newAdminEmail}
+                    onChange={(e) => setNewAdminEmail(e.target.value)}
+                    onKeyPress={(e) => e.key === 'Enter' && addAdminUser()}
+                    placeholder="Enter email address"
+                    className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  />
+                  <button
+                    onClick={addAdminUser}
+                    className="inline-flex items-center px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium shadow-sm"
+                  >
+                    <Plus className="w-4 h-4 mr-2" />
+                    Add Admin
+                  </button>
+                </div>
+                <p className="text-xs text-gray-500 mt-2">
+                  The user must have an account to access the admin dashboard
+                </p>
+              </div>
+
+              {adminUsers.length === 0 ? (
+                <div className="text-center py-12">
+                  <Shield className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                  <p className="text-gray-600">No admin users found.</p>
+                  <p className="text-sm text-gray-500 mt-2">Add the first admin user above to get started.</p>
+                </div>
+              ) : (
+                <div className="overflow-x-auto border border-gray-200 rounded-lg">
+                  <table className="min-w-full divide-y divide-gray-200">
+                    <thead className="bg-gray-50">
+                      <tr>
+                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          Email
+                        </th>
+                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          Added By
+                        </th>
+                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          Date Added
+                        </th>
+                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                          Actions
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="bg-white divide-y divide-gray-200">
+                      {adminUsers.map((admin) => (
+                        <tr key={admin.id} className="hover:bg-gray-50">
+                          <td className="px-6 py-4 whitespace-nowrap">
+                            <div className="flex items-center">
+                              <User className="w-4 h-4 text-gray-400 mr-2" />
+                              <span className="text-sm font-medium text-gray-900">{admin.email}</span>
+                              {admin.email === user?.email && (
+                                <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">
+                                  You
+                                </span>
+                              )}
+                            </div>
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
+                            {admin.created_by || 'System'}
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 flex items-center">
+                            <Calendar className="w-4 h-4 mr-1" />
+                            {formatDate(admin.created_at)}
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            {admin.email !== user?.email ? (
+                              <button
+                                onClick={() => deleteAdminUser(admin.id, admin.email)}
+                                className="text-red-600 hover:text-red-900 transition-colors flex items-center"
+                                title="Remove Admin"
+                              >
+                                <Trash2 className="w-4 h-4 mr-1" />
+                                Remove
+                              </button>
+                            ) : (
+                              <span className="text-gray-400">Cannot remove self</span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h4 className="text-sm font-semibold text-gray-900 mb-2 flex items-center">
+                  <Shield className="w-4 h-4 mr-2 text-blue-600" />
+                  Important Notes
+                </h4>
+                <ul className="text-sm text-gray-700 space-y-1 list-disc list-inside">
+                  <li>Admin users have full access to create, edit, and delete all content</li>
+                  <li>Users must have an existing account to become admins</li>
+                  <li>You cannot remove yourself from the admin list</li>
+                  <li>Changes take effect immediately</li>
+                </ul>
               </div>
             </div>
           )}
