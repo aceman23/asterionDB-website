@@ -2,12 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Shield, Database, Zap, FileText, Building2, Heart, Scale, Users, ChevronRight, Check, GitBranch, Brain, ArrowRight, Target, CheckCircle2, Calendar, ExternalLink, Newspaper, Linkedin, Twitter } from 'lucide-react';
 import { useNews } from '../contexts/NewsContext';
+import { useBlog } from '../contexts/BlogContext';
 import { LinkedInFeed } from '../components/LinkedInFeed';
 import { TwitterFeed } from '../components/TwitterFeed';
 
 const HomePage: React.FC = () => {
   const { getLatestArticles } = useNews();
+  const { getPublishedPosts } = useBlog();
   const latestNews = getLatestArticles(3);
+  const latestBlogs = getPublishedPosts().slice(0, 3);
 
   const [activeSlide, setActiveSlide] = useState(0);
   const totalSlides = 2;
@@ -648,78 +651,53 @@ const HomePage: React.FC = () => {
               Stay updated with the latest insights, industry trends, and product updates from our team
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            <article className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate">
-              <div className="h-48 bg-gradient-to-br from-blue-500 to-blue-700 rounded-t-lg"></div>
-              <div className="p-6">
-                <div className="flex items-center text-sm text-gray-500 mb-2">
-                  <span>December 15, 2024</span>
-                  <span className="mx-2">•</span>
-                  <span>Security</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2 hover:text-blue-700 transition-colors cursor-pointer">
-                  The Evolution of Zero-Trust Architecture
-                </h3>
-                <p className="text-gray-600 mb-4 line-clamp-3">
-                  How AsterionDB is pioneering the next generation of zero-trust security by eliminating traditional attack vectors entirely.
-                </p>
-                <Link to="/blog/evolution-zero-trust" className="text-blue-700 font-medium hover:text-blue-800 transition-colors flex items-center">
-                  Read More <ChevronRight className="w-4 h-4 ml-1" />
-                </Link>
-              </div>
-            </article>
 
-            <article className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate" style={{animationDelay: '0.1s'}}>
-              <div className="h-48 bg-gradient-to-br from-green-500 to-green-700 rounded-t-lg"></div>
-              <div className="p-6">
-                <div className="flex items-center text-sm text-gray-500 mb-2">
-                  <span>December 10, 2024</span>
-                  <span className="mx-2">•</span>
-                  <span>Healthcare</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2 hover:text-blue-700 transition-colors cursor-pointer">
-                  HIPAA Compliance Made Simple
-                </h3>
-                <p className="text-gray-600 mb-4 line-clamp-3">
-                  Discover how consolidating medical records and DICOM images in the database streamlines HIPAA compliance.
-                </p>
-                <Link to="/blog/hipaa-compliance-simple" className="text-blue-700 font-medium hover:text-blue-800 transition-colors flex items-center">
-                  Read More <ChevronRight className="w-4 h-4 ml-1" />
-                </Link>
+          {latestBlogs.length > 0 ? (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                {latestBlogs.map((post, index) => (
+                  <article
+                    key={post.id}
+                    className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate"
+                    style={{animationDelay: `${index * 0.1}s`}}
+                  >
+                    <div className="h-48 bg-gradient-to-br from-blue-500 to-blue-700 rounded-t-lg"></div>
+                    <div className="p-6">
+                      <div className="flex items-center text-sm text-gray-500 mb-2">
+                        <span>{new Date(post.publishedDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                        <span className="mx-2">•</span>
+                        <span>{post.category}</span>
+                      </div>
+                      <h3 className="text-xl font-bold text-gray-900 mb-2 hover:text-blue-700 transition-colors cursor-pointer">
+                        <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+                      </h3>
+                      <p className="text-gray-600 mb-4 line-clamp-3">
+                        {post.excerpt}
+                      </p>
+                      <Link to={`/blog/${post.slug}`} className="text-blue-700 font-medium hover:text-blue-800 transition-colors flex items-center">
+                        Read More <ChevronRight className="w-4 h-4 ml-1" />
+                      </Link>
+                    </div>
+                  </article>
+                ))}
               </div>
-            </article>
 
-            <article className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate" style={{animationDelay: '0.2s'}}>
-              <div className="h-48 bg-gradient-to-br from-purple-500 to-purple-700 rounded-t-lg"></div>
-              <div className="p-6">
-                <div className="flex items-center text-sm text-gray-500 mb-2">
-                  <span>December 5, 2024</span>
-                  <span className="mx-2">•</span>
-                  <span>Technology</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2 hover:text-blue-700 transition-colors cursor-pointer">
-                  Converged Computing: The Future is Now
-                </h3>
-                <p className="text-gray-600 mb-4 line-clamp-3">
-                  Understanding how data convergence eliminates complexity while enhancing security and performance.
-                </p>
-                <Link to="/blog/converged-computing-future" className="text-blue-700 font-medium hover:text-blue-800 transition-colors flex items-center">
-                  Read More <ChevronRight className="w-4 h-4 ml-1" />
+              <div className="text-center scroll-animate" style={{animationDelay: '0.3s'}}>
+                <Link
+                  to="/blog"
+                  className="inline-flex items-center bg-gray-900 text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-all duration-300 hover-lift hover-glow"
+                >
+                  View All Articles
+                  <ChevronRight className="w-5 h-5 ml-2 transition-transform duration-200 hover:translate-x-1" />
                 </Link>
               </div>
-            </article>
-          </div>
-          
-          <div className="text-center scroll-animate" style={{animationDelay: '0.3s'}}>
-            <Link 
-              to="/blog"
-              className="inline-flex items-center bg-gray-900 text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-all duration-300 hover-lift hover-glow"
-            >
-              View All Articles
-              <ChevronRight className="w-5 h-5 ml-2 transition-transform duration-200 hover:translate-x-1" />
-            </Link>
-          </div>
+            </>
+          ) : (
+            <div className="text-center py-12">
+              <FileText className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+              <p className="text-gray-600">No blog posts available yet.</p>
+            </div>
+          )}
         </div>
       </section>
 
