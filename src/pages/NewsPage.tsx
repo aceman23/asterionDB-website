@@ -10,6 +10,7 @@ const NewsPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [slideDirection, setSlideDirection] = useState<'left' | 'right' | null>(null);
+  const [filterType, setFilterType] = useState<'all' | 'press-release' | 'industry'>('all');
 
   const articlesPerPage = 9;
 
@@ -42,7 +43,10 @@ const NewsPage: React.FC = () => {
     const matchesSearch = !searchQuery ||
       article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       article.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesKeyword && matchesSearch;
+    const matchesType = filterType === 'all' ||
+      (filterType === 'press-release' && article.source === 'Press Release') ||
+      (filterType === 'industry' && article.source !== 'Press Release');
+    return matchesKeyword && matchesSearch && matchesType;
   }).sort((a, b) => new Date(b.published_date).getTime() - new Date(a.published_date).getTime());
 
   const totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
@@ -52,7 +56,7 @@ const NewsPage: React.FC = () => {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedKeyword, searchQuery]);
+  }, [selectedKeyword, searchQuery, filterType]);
 
   useEffect(() => {
     if (slideDirection) {
@@ -93,6 +97,39 @@ const NewsPage: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="mb-6 flex gap-3">
+          <button
+            onClick={() => setFilterType('all')}
+            className={`px-6 py-2.5 rounded-md text-sm font-semibold transition-colors ${
+              filterType === 'all'
+                ? 'bg-blue-700 text-white shadow-lg'
+                : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'
+            }`}
+          >
+            All News
+          </button>
+          <button
+            onClick={() => setFilterType('press-release')}
+            className={`px-6 py-2.5 rounded-md text-sm font-semibold transition-colors ${
+              filterType === 'press-release'
+                ? 'bg-blue-700 text-white shadow-lg'
+                : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'
+            }`}
+          >
+            Press Releases
+          </button>
+          <button
+            onClick={() => setFilterType('industry')}
+            className={`px-6 py-2.5 rounded-md text-sm font-semibold transition-colors ${
+              filterType === 'industry'
+                ? 'bg-blue-700 text-white shadow-lg'
+                : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'
+            }`}
+          >
+            Industry News
+          </button>
+        </div>
+
         <div className="mb-8 flex justify-between items-center">
           <div className="relative flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -147,11 +184,12 @@ const NewsPage: React.FC = () => {
           ) : filteredArticles.length === 0 ? (
             <div className="bg-white rounded-lg shadow-md p-8 text-center">
               <p className="text-gray-600">No articles found matching your criteria.</p>
-              {(selectedKeyword || searchQuery) && (
+              {(selectedKeyword || searchQuery || filterType !== 'all') && (
                 <button
                   onClick={() => {
                     setSelectedKeyword('');
                     setSearchQuery('');
+                    setFilterType('all');
                   }}
                   className="mt-4 text-blue-700 hover:text-blue-800 font-medium"
                 >
@@ -210,6 +248,18 @@ const NewsPage: React.FC = () => {
                             article.title
                           )}
                         </h3>
+
+                        {article.external_url && article.external_url.endsWith('.pdf') && (
+                          <a
+                            href={article.external_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center text-sm font-medium text-blue-700 hover:text-blue-800 mb-3"
+                          >
+                            Download Full Press Release (PDF)
+                            <ExternalLink className="w-3 h-3 ml-1" />
+                          </a>
+                        )}
 
                         <p className="text-gray-600 text-base mb-4 line-clamp-3">
                           {article.excerpt}
