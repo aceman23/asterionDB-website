@@ -271,7 +271,7 @@ const AboutPage: React.FC = () => {
                 <div className="p-8">
                   <div className="mb-4">
                     <h3 className="text-2xl font-bold text-gray-900">Anton Ansalmar</h3>
-                    <p className="text-blue-700 font-semibold text-lg">Director of Growth Marketing</p>
+                    <p className="text-blue-700 font-semibold text-lg">Director Of AI & Growth</p>
                   </div>
                   <div className="text-gray-700 space-y-3">
                     <p>

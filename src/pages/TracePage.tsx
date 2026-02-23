@@ -241,6 +241,96 @@ const TracePage: React.FC = () => {
         </div>
       </section>
 
+      {/* RAG Showcase Section */}
+      <section className="py-20 bg-gradient-to-br from-blue-600 via-teal-600 to-emerald-600 text-white relative overflow-hidden scroll-animate">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12 scroll-animate">
+            <h2 className="text-4xl font-bold mb-4">AI Data Trace: Securing Retrieval-Augmented Generation (RAG)</h2>
+            <p className="text-xl text-blue-50 max-w-3xl mx-auto">
+              Your LLMs rely on Retrieval-Augmented Generation (RAG) to provide accurate, contextual answers.
+              If the underlying data is untracked, your entire AI investment is at risk.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-12">
+            <div className="bg-white/10 backdrop-blur rounded-lg p-8 border border-red-300/40 scroll-animate hover-lift">
+              <div className="w-12 h-12 bg-orange-500/20 rounded-lg flex items-center justify-center mb-6">
+                <Target className="w-6 h-6 text-orange-300" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4 text-white">Challenge</h3>
+              <p className="text-blue-50 leading-relaxed">
+                Training proprietary internal LLMs requires reliable, traceable data. Without precise origin
+                tracking (provenance), your RAG context is vulnerable to inaccuracy, bias, and critical compliance risks.
+              </p>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur rounded-lg p-8 border border-white/40 scroll-animate hover-lift" style={{animationDelay: '0.1s'}}>
+              <div className="w-12 h-12 bg-emerald-500/20 rounded-lg flex items-center justify-center mb-6">
+                <Shield className="w-6 h-6 text-emerald-300" />
+              </div>
+              <h3 className="text-2xl font-bold mb-4 text-white">Solution: AI Data Trace</h3>
+              <p className="text-blue-50 leading-relaxed mb-4">
+                AI Data Trace closes the critical "Lineage Gap" by providing the API-driven provenance
+                solutions necessary for auditable LLM training.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white/10 backdrop-blur rounded-lg p-8 border border-white/30 scroll-animate">
+            <div className="space-y-6">
+              <div className="flex items-start space-x-4">
+                <div className="w-10 h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                  <CheckCircle2 className="w-6 h-6 text-emerald-300" />
+                </div>
+                <div>
+                  <h4 className="text-xl font-bold mb-2 text-white">Know the Origin</h4>
+                  <p className="text-blue-50 leading-relaxed">
+                    We empower Generative Data Scientists to know where each unstructured data source originated from.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <div className="w-10 h-10 bg-teal-500/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                  <CheckCircle2 className="w-6 h-6 text-teal-300" />
+                </div>
+                <div>
+                  <h4 className="text-xl font-bold mb-2 text-white">Ensure Trust</h4>
+                  <p className="text-blue-50 leading-relaxed">
+                    We deliver complete data provenance tracking for every training input, guaranteeing the context
+                    retrieved for your RAG model is trustworthy and secure.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <div className="w-10 h-10 bg-amber-500/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                  <CheckCircle2 className="w-6 h-6 text-amber-300" />
+                </div>
+                <div>
+                  <h4 className="text-xl font-bold mb-2 text-white">Build the Knowledge Base</h4>
+                  <p className="text-blue-50 leading-relaxed">
+                    Our platform provides the AI-Ready Multi-Modal Data Infrastructure and keyword/tagging mechanisms
+                    required to create a robust and searchable knowledge base for high-accuracy retrieval.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center mt-12 scroll-animate">
+            <p className="text-2xl font-bold text-white mb-6">Achieve True Trust in Generative AI: Secure your RAG pipeline today.</p>
+            <a
+              href="mailto:sales@asteriondb.com?subject=AI Data Trace - Secure RAG Pipeline&body=I am interested in securing my RAG pipeline with AI Data Trace by AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+              className="bg-white text-blue-700 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 shadow-lg hover-lift hover-glow inline-flex items-center justify-center"
+            >
+              Secure Your RAG Pipeline
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Core Features Section */}
       <section className="py-20 bg-white scroll-animate">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

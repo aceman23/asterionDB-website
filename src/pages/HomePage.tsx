@@ -1,8 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Database, Zap, FileText, Building2, Heart, Scale, Users, ChevronRight, Check, GitBranch, Brain, ArrowRight } from 'lucide-react';
+import { Shield, Database, Zap, FileText, Building2, Heart, Scale, Users, ChevronRight, Check, GitBranch, Brain, ArrowRight, Target, CheckCircle2, Calendar, ExternalLink, Newspaper, Linkedin, Twitter } from 'lucide-react';
+import { useNews } from '../contexts/NewsContext';
+import { useBlog } from '../contexts/BlogContext';
+import { LinkedInFeed } from '../components/LinkedInFeed';
+import { TwitterFeed } from '../components/TwitterFeed';
 
 const HomePage: React.FC = () => {
+  const { getLatestArticles } = useNews();
+  const { getPublishedPosts } = useBlog();
+  const latestNews = getLatestArticles(3);
+  const latestBlogs = getPublishedPosts().slice(0, 3);
+
   const [activeSlide, setActiveSlide] = useState(0);
   const totalSlides = 2;
 
@@ -23,10 +32,80 @@ const HomePage: React.FC = () => {
       {/* Hero Carousel Section */}
       <section className="relative overflow-hidden">
         <div className="relative min-h-[600px]">
-          {/* Slide 1 - AI Data Trace by AsterionDB */}
+          {/* Slide 1 - AsterionDB Platform */}
           <div
             className={`transition-all duration-1000 ${
               activeSlide === 0 ? 'opacity-100' : 'opacity-0 absolute inset-0 pointer-events-none'
+            }`}
+          >
+            <div className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white relative overflow-hidden">
+              {/* Animated Background Elements */}
+              <div className="absolute inset-0">
+                <div className="absolute top-20 left-10 w-32 h-32 bg-blue-600 rounded-full opacity-10 animate-float"></div>
+                <div className="absolute top-40 right-20 w-24 h-24 bg-blue-500 rounded-full opacity-20 animate-float" style={{animationDelay: '2s'}}></div>
+                <div className="absolute bottom-20 left-1/4 w-16 h-16 bg-blue-400 rounded-full opacity-15 animate-float" style={{animationDelay: '4s'}}></div>
+                <div className="absolute bottom-40 right-1/3 w-20 h-20 bg-blue-300 rounded-full opacity-10 animate-float" style={{animationDelay: '1s'}}></div>
+              </div>
+
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                  <div className="scroll-animate">
+                    <h1 className="text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                      AsterionDB: The Future of Data is
+                      <span className="block text-blue-200">Converged. Secure. Simple.</span>
+                    </h1>
+                    <p className="text-xl text-blue-100 mb-8 leading-relaxed">
+                      We migrate your at-risk unstructured data and business logic from the insecure file system
+                      into the Oracle data-layer, fundamentally transforming how you build secure applications.
+                      Stop ransomware and hackers by eliminating the file systems they rely on to find your assets.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                      <a
+                        href="mailto:sales@asteriondb.com?subject=Free Trial Request - AsterionDB&body=I am interested in a free trial of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: %0D%0A%0D%0APlease provide details about your use case:"
+                        className="bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 shadow-lg hover-lift hover-glow text-center"
+                      >
+                        Contact Sales For a Free Trial
+                      </a>
+                      <Link
+                        to="/resources"
+                        className="border-2 border-blue-200 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 hover-lift text-center"
+                      >
+                        Read the EMA White Paper
+                      </Link>
+                    </div>
+                    <div className="flex items-center space-x-8 text-sm text-blue-200">
+                      <span className="font-semibold">Trusted by:</span>
+                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300">AI Architects</span>
+                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.2s'}}>Data Scientists</span>
+                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.4s'}}>Fortune 1000</span>
+                    </div>
+                  </div>
+                  <div className="hidden lg:flex items-center justify-center scroll-animate" style={{animationDelay: '0.3s'}}>
+                    <div className="relative">
+                      {/* Animated Background Circles */}
+                      <div className="w-96 h-96 bg-gradient-to-br from-blue-600 to-blue-500 rounded-full opacity-20 absolute -top-12 -left-12 animate-pulse-glow"></div>
+                      <div className="w-72 h-72 bg-gradient-to-br from-blue-500 to-blue-400 rounded-full opacity-30 absolute -top-6 -left-6 animate-rotate-slow"></div>
+
+                      {/* Main Database Icon Container */}
+                      <div className="w-80 h-80 bg-white rounded-lg shadow-2xl flex items-center justify-center relative animate-pulse-glow hover-lift">
+                        <Database className="w-32 h-32 text-blue-700" />
+
+                        {/* Floating Data Points */}
+                        <div className="absolute -top-4 -right-4 w-8 h-8 bg-green-500 rounded-full opacity-80"></div>
+                        <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-purple-500 rounded-full opacity-80"></div>
+                        <div className="absolute top-1/4 -left-8 w-4 h-4 bg-orange-500 rounded-full opacity-80"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Slide 2 - AI Data Trace by AsterionDB */}
+          <div
+            className={`transition-all duration-1000 ${
+              activeSlide === 1 ? 'opacity-100' : 'opacity-0 absolute inset-0 pointer-events-none'
             }`}
           >
             <div className="bg-gradient-to-br from-emerald-900 via-teal-900 to-emerald-800 text-white relative overflow-hidden">
@@ -88,76 +167,6 @@ const HomePage: React.FC = () => {
                         <div className="absolute -top-4 -right-4 w-8 h-8 bg-teal-500 rounded-full opacity-80"></div>
                         <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-emerald-500 rounded-full opacity-80"></div>
                         <div className="absolute top-1/4 -left-8 w-4 h-4 bg-teal-400 rounded-full opacity-80"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Slide 2 - AsterionDB Platform */}
-          <div
-            className={`transition-all duration-1000 ${
-              activeSlide === 1 ? 'opacity-100' : 'opacity-0 absolute inset-0 pointer-events-none'
-            }`}
-          >
-            <div className="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white relative overflow-hidden">
-              {/* Animated Background Elements */}
-              <div className="absolute inset-0">
-                <div className="absolute top-20 left-10 w-32 h-32 bg-blue-600 rounded-full opacity-10 animate-float"></div>
-                <div className="absolute top-40 right-20 w-24 h-24 bg-blue-500 rounded-full opacity-20 animate-float" style={{animationDelay: '2s'}}></div>
-                <div className="absolute bottom-20 left-1/4 w-16 h-16 bg-blue-400 rounded-full opacity-15 animate-float" style={{animationDelay: '4s'}}></div>
-                <div className="absolute bottom-40 right-1/3 w-20 h-20 bg-blue-300 rounded-full opacity-10 animate-float" style={{animationDelay: '1s'}}></div>
-              </div>
-
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                  <div className="scroll-animate">
-                    <h1 className="text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                      AsterionDB: The Future of Data is
-                      <span className="block text-blue-200">Converged. Secure. Simple.</span>
-                    </h1>
-                    <p className="text-xl text-blue-100 mb-8 leading-relaxed">
-                      We migrate your at-risk unstructured data and business logic from the insecure file system
-                      into the Oracle data-layer, fundamentally transforming how you build secure applications.
-                      Stop ransomware and hackers by eliminating the file systems they rely on to find your assets.
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 mb-8">
-                      <a
-                        href="mailto:sales@asteriondb.com?subject=Free Trial Request - AsterionDB&body=I am interested in a free trial of AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: %0D%0A%0D%0APlease provide details about your use case:"
-                        className="bg-white text-blue-900 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 shadow-lg hover-lift hover-glow text-center"
-                      >
-                        Contact Sales For a Free Trial
-                      </a>
-                      <Link
-                        to="/resources"
-                        className="border-2 border-blue-200 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-800 transition-all duration-300 hover-lift text-center"
-                      >
-                        Read the EMA White Paper
-                      </Link>
-                    </div>
-                    <div className="flex items-center space-x-8 text-sm text-blue-200">
-                      <span className="font-semibold">Trusted by:</span>
-                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300">AI Architects</span>
-                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.2s'}}>Data Scientists</span>
-                      <span className="bg-blue-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.4s'}}>Fortune 1000</span>
-                    </div>
-                  </div>
-                  <div className="hidden lg:flex items-center justify-center scroll-animate" style={{animationDelay: '0.3s'}}>
-                    <div className="relative">
-                      {/* Animated Background Circles */}
-                      <div className="w-96 h-96 bg-gradient-to-br from-blue-600 to-blue-500 rounded-full opacity-20 absolute -top-12 -left-12 animate-pulse-glow"></div>
-                      <div className="w-72 h-72 bg-gradient-to-br from-blue-500 to-blue-400 rounded-full opacity-30 absolute -top-6 -left-6 animate-rotate-slow"></div>
-
-                      {/* Main Database Icon Container */}
-                      <div className="w-80 h-80 bg-white rounded-lg shadow-2xl flex items-center justify-center relative animate-pulse-glow hover-lift">
-                        <Database className="w-32 h-32 text-blue-700" />
-
-                        {/* Floating Data Points */}
-                        <div className="absolute -top-4 -right-4 w-8 h-8 bg-green-500 rounded-full opacity-80"></div>
-                        <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-purple-500 rounded-full opacity-80"></div>
-                        <div className="absolute top-1/4 -left-8 w-4 h-4 bg-orange-500 rounded-full opacity-80"></div>
                       </div>
                     </div>
                   </div>
@@ -405,6 +414,88 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* RAG Security Section - SEO Optimized */}
+      <section className="py-20 bg-gradient-to-br from-blue-600 via-teal-600 to-emerald-600 text-white relative overflow-hidden scroll-animate">
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute top-10 right-10 w-24 h-24 bg-white rounded-full animate-float"></div>
+          <div className="absolute bottom-20 left-20 w-32 h-32 bg-white rounded-full animate-float" style={{animationDelay: '2s'}}></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="text-center mb-12 scroll-animate">
+            <h2 className="text-4xl font-bold mb-4">Secure Your RAG Pipeline with AI Data Provenance</h2>
+            <p className="text-xl text-blue-50 max-w-3xl mx-auto">
+              Retrieval-Augmented Generation (RAG) systems need trustworthy data. AI Data Trace by AsterionDB ensures
+              every data source in your LLM training pipeline is tracked, auditable, and secure.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div className="bg-white/10 backdrop-blur rounded-lg p-6 border border-red-300/40 scroll-animate hover-lift">
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-10 h-10 bg-red-100/20 rounded-lg flex items-center justify-center">
+                  <Target className="w-5 h-5 text-red-100" />
+                </div>
+                <h3 className="text-xl font-bold text-white">The RAG Challenge</h3>
+              </div>
+              <p className="text-blue-50">
+                Without data provenance tracking, your RAG systems are vulnerable to inaccuracy, bias,
+                and compliance risks. Unknown data origins undermine AI trustworthiness.
+              </p>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur rounded-lg p-6 border border-white/40 scroll-animate hover-lift" style={{animationDelay: '0.1s'}}>
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+                  <Shield className="w-5 h-5 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-white">AI Data Trace Solution</h3>
+              </div>
+              <p className="text-blue-50">
+                Complete API-driven data lineage for LLM training. Track every unstructured data source,
+                ensure compliance, and build trustworthy generative AI systems.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white/10 backdrop-blur rounded-lg p-8 border border-white/30 scroll-animate mb-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="flex items-start space-x-3">
+                <CheckCircle2 className="w-6 h-6 text-white flex-shrink-0 mt-1" />
+                <div>
+                  <h4 className="font-bold text-white mb-1">Data Origin Tracking</h4>
+                  <p className="text-blue-50 text-sm">Know exactly where each training data source originated</p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-3">
+                <CheckCircle2 className="w-6 h-6 text-white flex-shrink-0 mt-1" />
+                <div>
+                  <h4 className="font-bold text-white mb-1">Audit-Ready Compliance</h4>
+                  <p className="text-blue-50 text-sm">Complete provenance trails for regulatory requirements</p>
+                </div>
+              </div>
+              <div className="flex items-start space-x-3">
+                <CheckCircle2 className="w-6 h-6 text-white flex-shrink-0 mt-1" />
+                <div>
+                  <h4 className="font-bold text-white mb-1">Searchable Knowledge Base</h4>
+                  <p className="text-blue-50 text-sm">AI-ready infrastructure with advanced tagging</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center scroll-animate">
+            <Link
+              to="/trace"
+              className="inline-flex items-center bg-white text-blue-700 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-all duration-300 hover-lift hover-glow shadow-lg"
+            >
+              Learn More About RAG Security
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Product Demo Video Section */}
       <section className="py-20 bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white relative overflow-hidden animate-gradient">
         {/* Animated Background Elements */}
@@ -560,78 +651,53 @@ const HomePage: React.FC = () => {
               Stay updated with the latest insights, industry trends, and product updates from our team
             </p>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            <article className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate">
-              <div className="h-48 bg-gradient-to-br from-blue-500 to-blue-700 rounded-t-lg"></div>
-              <div className="p-6">
-                <div className="flex items-center text-sm text-gray-500 mb-2">
-                  <span>December 15, 2024</span>
-                  <span className="mx-2">•</span>
-                  <span>Security</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2 hover:text-blue-700 transition-colors cursor-pointer">
-                  The Evolution of Zero-Trust Architecture
-                </h3>
-                <p className="text-gray-600 mb-4 line-clamp-3">
-                  How AsterionDB is pioneering the next generation of zero-trust security by eliminating traditional attack vectors entirely.
-                </p>
-                <Link to="/blog/evolution-zero-trust" className="text-blue-700 font-medium hover:text-blue-800 transition-colors flex items-center">
-                  Read More <ChevronRight className="w-4 h-4 ml-1" />
-                </Link>
-              </div>
-            </article>
 
-            <article className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate" style={{animationDelay: '0.1s'}}>
-              <div className="h-48 bg-gradient-to-br from-green-500 to-green-700 rounded-t-lg"></div>
-              <div className="p-6">
-                <div className="flex items-center text-sm text-gray-500 mb-2">
-                  <span>December 10, 2024</span>
-                  <span className="mx-2">•</span>
-                  <span>Healthcare</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2 hover:text-blue-700 transition-colors cursor-pointer">
-                  HIPAA Compliance Made Simple
-                </h3>
-                <p className="text-gray-600 mb-4 line-clamp-3">
-                  Discover how consolidating medical records and DICOM images in the database streamlines HIPAA compliance.
-                </p>
-                <Link to="/blog/hipaa-compliance-simple" className="text-blue-700 font-medium hover:text-blue-800 transition-colors flex items-center">
-                  Read More <ChevronRight className="w-4 h-4 ml-1" />
-                </Link>
+          {latestBlogs.length > 0 ? (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                {latestBlogs.map((post, index) => (
+                  <article
+                    key={post.id}
+                    className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate"
+                    style={{animationDelay: `${index * 0.1}s`}}
+                  >
+                    <div className="h-48 bg-gradient-to-br from-blue-500 to-blue-700 rounded-t-lg"></div>
+                    <div className="p-6">
+                      <div className="flex items-center text-sm text-gray-500 mb-2">
+                        <span>{new Date(post.publishedDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                        <span className="mx-2">•</span>
+                        <span>{post.category}</span>
+                      </div>
+                      <h3 className="text-xl font-bold text-gray-900 mb-2 hover:text-blue-700 transition-colors cursor-pointer">
+                        <Link to={`/blog/${post.slug}`}>{post.title}</Link>
+                      </h3>
+                      <p className="text-gray-600 mb-4 line-clamp-3">
+                        {post.excerpt}
+                      </p>
+                      <Link to={`/blog/${post.slug}`} className="text-blue-700 font-medium hover:text-blue-800 transition-colors flex items-center">
+                        Read More <ChevronRight className="w-4 h-4 ml-1" />
+                      </Link>
+                    </div>
+                  </article>
+                ))}
               </div>
-            </article>
 
-            <article className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate" style={{animationDelay: '0.2s'}}>
-              <div className="h-48 bg-gradient-to-br from-purple-500 to-purple-700 rounded-t-lg"></div>
-              <div className="p-6">
-                <div className="flex items-center text-sm text-gray-500 mb-2">
-                  <span>December 5, 2024</span>
-                  <span className="mx-2">•</span>
-                  <span>Technology</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2 hover:text-blue-700 transition-colors cursor-pointer">
-                  Converged Computing: The Future is Now
-                </h3>
-                <p className="text-gray-600 mb-4 line-clamp-3">
-                  Understanding how data convergence eliminates complexity while enhancing security and performance.
-                </p>
-                <Link to="/blog/converged-computing-future" className="text-blue-700 font-medium hover:text-blue-800 transition-colors flex items-center">
-                  Read More <ChevronRight className="w-4 h-4 ml-1" />
+              <div className="text-center scroll-animate" style={{animationDelay: '0.3s'}}>
+                <Link
+                  to="/blog"
+                  className="inline-flex items-center bg-gray-900 text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-all duration-300 hover-lift hover-glow"
+                >
+                  View All Articles
+                  <ChevronRight className="w-5 h-5 ml-2 transition-transform duration-200 hover:translate-x-1" />
                 </Link>
               </div>
-            </article>
-          </div>
-          
-          <div className="text-center scroll-animate" style={{animationDelay: '0.3s'}}>
-            <Link 
-              to="/blog"
-              className="inline-flex items-center bg-gray-900 text-white px-8 py-4 rounded-lg font-semibold hover:bg-gray-800 transition-all duration-300 hover-lift hover-glow"
-            >
-              View All Articles
-              <ChevronRight className="w-5 h-5 ml-2 transition-transform duration-200 hover:translate-x-1" />
-            </Link>
-          </div>
+            </>
+          ) : (
+            <div className="text-center py-12">
+              <FileText className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+              <p className="text-gray-600">No blog posts available yet.</p>
+            </div>
+          )}
         </div>
       </section>
 
@@ -676,13 +742,157 @@ const HomePage: React.FC = () => {
           </div>
 
           <div className="text-center mt-12 scroll-animate" style={{animationDelay: '0.4s'}}>
-            <Link 
+            <Link
               to="/resources"
               className="inline-flex items-center text-blue-700 font-semibold hover:text-blue-800 transition-colors duration-200"
             >
               View All FAQs
               <ChevronRight className="w-5 h-5 ml-2 transition-transform duration-200 hover:translate-x-1" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Latest News Section */}
+      <section className="py-20 bg-white scroll-animate">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12 scroll-animate">
+            <div className="flex items-center justify-center mb-4">
+              <Newspaper className="w-8 h-8 text-blue-700 mr-3" />
+              <h2 className="text-4xl font-bold text-gray-900">Latest News & Updates</h2>
+            </div>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Stay informed with the latest developments in AI, database security, and data governance
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-8">
+            <div className="lg:col-span-1 xl:col-span-2">
+              <h3 className="text-2xl font-bold text-gray-900 mb-6">Industry Articles</h3>
+              {latestNews.length > 0 ? (
+                <div className="space-y-6">
+                  {latestNews.map((article, index) => (
+                    <div
+                      key={article.id}
+                      className="bg-gray-50 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate"
+                      style={{animationDelay: `${index * 0.1}s`}}
+                    >
+                      <div className="md:flex">
+                        {article.image_url && (
+                          <div className="md:w-48 md:flex-shrink-0">
+                            <img
+                              src={article.image_url}
+                              alt={article.title}
+                              className="h-48 w-full md:h-full object-cover"
+                            />
+                          </div>
+                        )}
+                        <div className="p-6 flex-1">
+                          <div className="flex flex-wrap gap-2 mb-3">
+                            {article.keywords.slice(0, 2).map(keyword => (
+                              <span
+                                key={keyword}
+                                className="inline-block px-2 py-1 text-xs font-medium bg-blue-100 text-blue-700 rounded"
+                              >
+                                {keyword}
+                              </span>
+                            ))}
+                          </div>
+
+                          <h3 className="text-xl font-bold text-gray-900 mb-3 line-clamp-2">
+                            {article.title}
+                          </h3>
+
+                          <p className="text-gray-600 mb-4 line-clamp-2">
+                            {article.excerpt}
+                          </p>
+
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center text-sm text-gray-500">
+                              <Calendar className="w-4 h-4 mr-1" />
+                              {new Date(article.published_date).toLocaleDateString('en-US', {
+                                year: 'numeric',
+                                month: 'short',
+                                day: 'numeric'
+                              })}
+                            </div>
+
+                            {article.external_url && (
+                              <a
+                                href={article.external_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold text-sm"
+                              >
+                                Read More
+                                <ExternalLink className="w-4 h-4 ml-1" />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-12 bg-gray-50 rounded-lg">
+                  <Newspaper className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                  <p className="text-gray-600">No news articles available yet.</p>
+                </div>
+              )}
+
+              <div className="text-center mt-8">
+                <Link
+                  to="/news"
+                  className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold"
+                >
+                  View All News Articles
+                  <ChevronRight className="w-5 h-5 ml-1" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-1 xl:col-span-1">
+              <div className="flex items-center gap-2 mb-6">
+                <Twitter className="w-6 h-6 text-blue-700" />
+                <h3 className="text-2xl font-bold text-gray-900">Latest on X</h3>
+              </div>
+              <div className="bg-gray-50 rounded-lg shadow-lg p-4">
+                <TwitterFeed username="dbAsterion" limit={3} />
+              </div>
+              <div className="text-center mt-4">
+                <a
+                  href="https://x.com/dbAsterion"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold text-sm"
+                >
+                  Follow us on X
+                  <ExternalLink className="w-4 h-4 ml-1" />
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-1 xl:col-span-1">
+              <div className="flex items-center gap-2 mb-6">
+                <Linkedin className="w-6 h-6 text-blue-700" />
+                <h3 className="text-2xl font-bold text-gray-900">Latest on LinkedIn</h3>
+              </div>
+              <div className="bg-gray-50 rounded-lg shadow-lg p-4">
+                <LinkedInFeed companyName="AsterionDB" limit={4} />
+              </div>
+              <div className="text-center mt-4">
+                <a
+                  href="https://www.linkedin.com/company/asterion-db"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center text-blue-700 hover:text-blue-800 font-semibold text-sm"
+                >
+                  Follow us on LinkedIn
+                  <ExternalLink className="w-4 h-4 ml-1" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
