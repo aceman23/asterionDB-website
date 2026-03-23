@@ -1,6 +1,20 @@
-# Security Issues - Fixed
+# Security Issues - Status Report
 
-This document summarizes the security and performance issues that were identified and resolved.
+This document summarizes the security and performance issues that were identified and their current status.
+
+## 📊 Current Status
+
+| Issue | Status | Action Required |
+|-------|--------|----------------|
+| RLS Policy Always True (18 policies) | ✅ Fixed | None |
+| Auth RLS Performance | ✅ Fixed | None |
+| Unused Indexes | ✅ Fixed | None |
+| Auth DB Connection Strategy | ⚠️ Manual | **Configure in Dashboard** |
+| Extension in Public Schema | ℹ️ Ignore | **Safe for Supabase** |
+
+### Quick Actions
+- **Required:** [Configure Auth Connection Pool](#1-auth-db-connection-strategy--action-required) in Supabase Dashboard
+- **Optional:** Review security verification queries below to confirm fixes
 
 ## ✅ Fixed Issues
 
@@ -59,17 +73,24 @@ $$;
 - `idx_linkedin_posts_cache_company`
 - `idx_blog_posts_status`
 
-**Created Optimized Indexes:**
-- `idx_blog_posts_published_date_desc` - For blog listing page
-- `idx_news_articles_published_date_desc` - For news page
-- `idx_tweets_cache_created_at_desc` - For Twitter feed
-- `idx_linkedin_posts_cache_created_at_desc` - For LinkedIn feed
+**Optimized Composite Indexes (Current):**
+- `idx_blog_posts_status_published_date` - Matches: `WHERE status = 'published' ORDER BY published_date DESC`
+- `idx_news_articles_published_date_order` - Matches: `ORDER BY published_date DESC`
+- `idx_tweets_cache_author_visible_created` - Matches: `WHERE author_username = X AND is_visible = true ORDER BY created_at DESC`
+- `idx_linkedin_posts_cache_company_visible_created` - Matches: `WHERE company_name = X AND is_visible = true ORDER BY created_at DESC`
 
-These new indexes match actual query patterns and include DESC ordering for better performance.
+**Why Composite Indexes?**
+Composite indexes include all columns used in WHERE clauses AND sort columns. This allows PostgreSQL to:
+1. Use the index to filter rows efficiently
+2. Use the same index to sort results without additional work
+3. Avoid table scans entirely for covered queries
+
+**Note on Small Tables:**
+For cache tables with < 100 rows, PostgreSQL may still choose sequential scans as they can be faster than index lookups. This is optimal behavior and not a problem.
 
 ## ⚠️ Manual Steps Required
 
-### 1. Auth DB Connection Strategy
+### 1. Auth DB Connection Strategy ⚠️ ACTION REQUIRED
 
 **Issue:** Auth server is configured with a fixed connection pool (10 connections). This prevents scaling when instance size increases.
 
@@ -82,7 +103,9 @@ These new indexes match actual query patterns and include DESC ordering for bett
 
 **Why:** Percentage-based allocation automatically scales with your instance, ensuring Auth server performance improves when you upgrade.
 
-### 2. Extension in Public Schema
+**Impact if not fixed:** Auth server won't benefit from instance upgrades, potentially causing authentication bottlenecks as your application scales.
+
+### 2. Extension in Public Schema ✅ SAFE TO IGNORE
 
 **Issue:** The `pg_net` extension is installed in the public schema.
 
@@ -90,9 +113,28 @@ These new indexes match actual query patterns and include DESC ordering for bett
 
 **Explanation:**
 - Supabase requires `pg_net` in the public schema for Edge Functions
-- Moving it would break Edge Functions and automated jobs
+- Moving it would break Edge Functions and automated jobs (fetch-news-articles, fetch-tweets, fetch-linkedin-posts, send-contact-email)
 - This is safe in Supabase's managed environment
 - Only a concern for self-hosted PostgreSQL with untrusted users
+- **Do not attempt to move this extension**
+
+### 3. Unused Indexes ✅ FIXED
+
+**Previous Issue:** Initial indexes didn't match actual query patterns.
+
+**Resolution:**
+- Dropped 4 single-column DESC indexes that weren't being used
+- Created 4 optimized composite indexes matching actual query patterns:
+  - `idx_blog_posts_status_published_date` - For published blog listing
+  - `idx_news_articles_published_date_order` - For news page
+  - `idx_tweets_cache_author_visible_created` - For Twitter feed with filters
+  - `idx_linkedin_posts_cache_company_visible_created` - For LinkedIn feed with filters
+
+**Note on Cache Tables:**
+- Twitter and LinkedIn cache tables typically have < 100 rows
+- PostgreSQL may still prefer sequential scans for very small tables
+- This is optimal behavior and doesn't indicate a problem
+- Indexes become more valuable as data grows
 
 ## Security Verification
 
@@ -146,8 +188,9 @@ SELECT COUNT(*) FROM linkedin_posts_cache;
 - Faster write operations (estimated 15-20% improvement)
 - Better query performance with DESC indexes
 
-## Migration Applied
+## Migrations Applied
 
+### Migration 1: Critical Security Issues
 ```
 Migration: 20251223000000_fix_critical_security_issues.sql
 Status: ✅ Applied Successfully
@@ -155,8 +198,17 @@ Tables Modified: 5
 Policies Created: 18
 Policies Dropped: 18
 Indexes Dropped: 4
-Indexes Created: 4
-Functions Created: 1
+Indexes Created: 4 (later optimized)
+Functions Created: 1 (is_admin)
+```
+
+### Migration 2: Optimize Indexes
+```
+Migration: 20260323180000_optimize_indexes_for_queries.sql
+Status: ✅ Applied Successfully
+Indexes Dropped: 4 (single-column)
+Indexes Created: 4 (composite, matching query patterns)
+Tables Analyzed: 4 (statistics updated)
 ```
 
 ## Recommendations
