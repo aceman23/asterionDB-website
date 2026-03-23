@@ -1513,6 +1513,34 @@ const blogPosts = await supabase.from('blog_posts').select('*');
 const customers = await oracleConnection.execute('SELECT * FROM customers');
 ```
 
+### Security and Performance
+
+The database has been secured with comprehensive Row Level Security (RLS) policies:
+
+**Security Model:**
+- ✅ **Public users**: READ access to published content only
+- ✅ **Authenticated users**: READ access to all content
+- ✅ **Admin users**: Full CRUD access (verified via database function)
+
+**Recent Security Fixes:**
+- Fixed 18 overly permissive RLS policies
+- Optimized auth function calls for better performance
+- Removed unused indexes and created optimized ones
+
+For complete details, see [SECURITY_FIXES.md](./SECURITY_FIXES.md)
+
+**⚠️ Manual Configuration Required:**
+
+After database setup, you need to configure the Auth connection pool:
+
+1. Go to your Supabase Dashboard
+2. Navigate to **Settings** → **Database** → **Connection Pooling**
+3. Find the **Auth** connection pool setting
+4. Change from **Fixed (10 connections)** to **Percentage-based**
+5. Set to **10%** of total connections
+
+This allows the Auth server to scale automatically with your instance size.
+
 ### Database Maintenance
 
 #### Automated Jobs
