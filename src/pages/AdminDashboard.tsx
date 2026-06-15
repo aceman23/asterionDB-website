@@ -1,14 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Plus, Edit, Trash2, Eye, Calendar, User, BarChart3, FileText, Newspaper, Twitter, RefreshCw, Linkedin, LogOut, Users, Shield } from 'lucide-react';
+import { Plus, CreditCard as Edit, Trash2, Eye, Calendar, User, BarChart3, FileText, Newspaper, Twitter, RefreshCw, Linkedin, LogOut, Users, Shield } from 'lucide-react';
 import { useBlog, BlogPost } from '../contexts/BlogContext';
 import { useNews } from '../contexts/NewsContext';
 import { useAuth } from '../contexts/AuthContext';
-import { createClient } from '@supabase/supabase-js';
-
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-const supabase = createClient(supabaseUrl, supabaseAnonKey);
+import { supabase } from '../lib/supabase';
 
 const AdminDashboard: React.FC = () => {
   const navigate = useNavigate();
