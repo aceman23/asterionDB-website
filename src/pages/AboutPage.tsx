@@ -239,6 +239,29 @@ const AboutPage: React.FC = () => {
               <div className="md:flex">
                 <div className="md:flex-shrink-0 bg-gradient-to-br from-blue-100 to-gray-100 flex items-center justify-center p-8">
                   <img
+                    src="/Kubie_LifeStyle-1114.jpg"
+                    alt="Kent Kubie"
+                    className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
+                  />
+                </div>
+                <div className="p-8">
+                  <div className="mb-4">
+                    <h3 className="text-2xl font-bold text-gray-900">Kent Kubie</h3>
+                    <p className="text-blue-700 font-semibold text-lg">CRO / COS</p>
+                  </div>
+                  <div className="text-gray-700 space-y-3">
+                    <p>
+                      Kent Kubie is a 37+ year growth executive, founder, and advisor with deep experience scaling enterprise software, AI, cybersecurity, cloud, and healthcare businesses. As the CRO/COS, his focus is to accelerate growth, strengthen execution, and build enterprise value through disciplined go-to-market and operating strategy.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+              <div className="md:flex">
+                <div className="md:flex-shrink-0 bg-gradient-to-br from-blue-100 to-gray-100 flex items-center justify-center p-8">
+                  <img
                     src="/Colonel Mike Morgan .jpg"
                     alt="Colonel Mike Morgan"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
