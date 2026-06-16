@@ -22,7 +22,7 @@ const AboutPage: React.FC = () => {
             <h2 className="text-4xl font-bold text-gray-900 mb-6">Our Mission</h2>
             <p className="text-lg text-gray-600 mb-4">
               At AsterionDB, we're on a mission to transform how organizations manage and secure their most critical data assets.
-              By converging computing and storage, we eliminate the traditional vulnerabilities of file systems while delivering
+              By converging compute and storage, we eliminate the traditional vulnerabilities of file systems while delivering
               unprecedented performance and security.
             </p>
             <p className="text-lg text-gray-600">
