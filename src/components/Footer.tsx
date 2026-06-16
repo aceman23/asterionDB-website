@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone } from 'lucide-react';
+import moment from "moment-timezone"
 
 const Footer: React.FC = () => {
+  let year = moment(Date.now()).format('yyyy');
   return (
     <footer className="bg-gray-900 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -117,7 +119,7 @@ const Footer: React.FC = () => {
         <div className="border-t border-gray-800 mt-8 pt-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-center md:text-left text-gray-400">
-              <p>&copy; 2025 Asterion Database Technology Group, LLC. All rights reserved. | <a href="https://cloud-eval.asteriondb.com/streaming/streamObject?YMG8YTBDD8LR8SEC80DL3ZHEZT8KOYJH" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</a> | Terms of Service | <Link to="/admin" className="text-gray-400 hover:text-white transition-colors">Admin</Link></p>
+              <p>©{year} Asterion Database Technology Group, LLC. All rights reserved. | <a href="https://cloud-eval.asteriondb.com/streaming/streamObject?YMG8YTBDD8LR8SEC80DL3ZHEZT8KOYJH" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</a> | Terms of Service | <Link to="/admin" className="text-gray-400 hover:text-white transition-colors">Admin</Link></p>
             </div>
             <div className="flex items-center gap-4">
               <span className="text-gray-400 text-sm font-semibold">Official Oracle Partner</span>
