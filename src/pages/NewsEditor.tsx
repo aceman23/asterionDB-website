@@ -18,7 +18,8 @@ const NewsEditor: React.FC = () => {
     published_date: new Date().toISOString().split('T')[0],
     author: '',
     image_url: '',
-    external_url: ''
+    external_url: '',
+    source: ''
   });
 
   const [keywordInput, setKeywordInput] = useState('');
@@ -54,7 +55,8 @@ const NewsEditor: React.FC = () => {
         published_date: existingArticle.published_date.split('T')[0],
         author: existingArticle.author,
         image_url: existingArticle.image_url || '',
-        external_url: existingArticle.external_url || ''
+        external_url: existingArticle.external_url || '',
+        source: existingArticle.source || ''
       });
     }
   }, [existingArticle]);
@@ -266,6 +268,22 @@ const NewsEditor: React.FC = () => {
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   placeholder="https://example.com/article"
                 />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Source</label>
+                <select
+                  value={formData.source}
+                  onChange={(e) => handleInputChange('source', e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                  <option value="">Select source...</option>
+                  <option value="Press Release">Press Release</option>
+                  <option value="TechCrunch">TechCrunch</option>
+                  <option value="CIO Bulletin">CIO Bulletin</option>
+                  <option value="Google Technology News">Google Technology News</option>
+                  <option value="Industry News">Industry News</option>
+                </select>
               </div>
 
               <div>

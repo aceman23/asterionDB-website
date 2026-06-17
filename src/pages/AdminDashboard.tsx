@@ -4,7 +4,7 @@ import { Plus, CreditCard as Edit, Trash2, Eye, Calendar, User, BarChart3, FileT
 import { useBlog, BlogPost } from '../contexts/BlogContext';
 import { useNews } from '../contexts/NewsContext';
 import { useAuth } from '../contexts/AuthContext';
-import { supabase } from '../lib/supabase';
+import { supabase, supabaseUrl, supabaseAnonKey } from '../lib/supabase';
 
 const AdminDashboard: React.FC = () => {
   const navigate = useNavigate();

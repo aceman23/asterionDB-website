@@ -97,7 +97,7 @@ const AboutPage: React.FC = () => {
               <div className="md:flex">
                 <div className="md:flex-shrink-0 bg-gradient-to-br from-blue-100 to-gray-100 flex items-center justify-center p-8">
                   <img
-                    src="/Steve Guilford .png"
+                    src="/Steve_Guilford.png"
                     alt="Steve Guilford"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
                   />
@@ -139,7 +139,7 @@ const AboutPage: React.FC = () => {
               <div className="md:flex">
                 <div className="md:flex-shrink-0 bg-gradient-to-br from-blue-100 to-gray-100 flex items-center justify-center p-8">
                   <img
-                    src="/Tim Robertson.jpg"
+                    src="/Tim_Robertson.jpg"
                     alt="Tim Robertson"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
                   />
@@ -176,7 +176,7 @@ const AboutPage: React.FC = () => {
               <div className="md:flex">
                 <div className="md:flex-shrink-0 bg-gradient-to-br from-blue-100 to-gray-100 flex items-center justify-center p-8">
                   <img
-                    src="/Paul Lesniewski.png"
+                    src="/Paul_Lesniewski.png"
                     alt="Paul Lesniewski"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
                   />
@@ -203,7 +203,7 @@ const AboutPage: React.FC = () => {
               <div className="md:flex">
                 <div className="md:flex-shrink-0 bg-white flex items-center justify-center p-8">
                   <img
-                    src="/Rick Kahn.png"
+                    src="/Rick_Kahn.png"
                     alt="Rick Kahn"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
                   />
@@ -262,7 +262,7 @@ const AboutPage: React.FC = () => {
               <div className="md:flex">
                 <div className="md:flex-shrink-0 bg-gradient-to-br from-blue-100 to-gray-100 flex items-center justify-center p-8">
                   <img
-                    src="/Colonel Mike Morgan .jpg"
+                    src="/Colonel_Mike_Morgan.jpg"
                     alt="Colonel Mike Morgan"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
                   />
