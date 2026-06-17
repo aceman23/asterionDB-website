@@ -286,6 +286,35 @@ const AboutPage: React.FC = () => {
               <div className="md:flex">
                 <div className="md:flex-shrink-0 bg-gradient-to-br from-blue-100 to-gray-100 flex items-center justify-center p-8">
                   <img
+                    src="/Photo_Graydon_Harrah_2020.JPG"
+                    alt="Graydon Harrah"
+                    className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
+                  />
+                </div>
+                <div className="p-8">
+                  <div className="mb-4">
+                    <h3 className="text-2xl font-bold text-gray-900">Graydon Harrah</h3>
+                    <p className="text-blue-700 font-semibold text-lg">Business Development</p>
+                  </div>
+                  <div className="text-gray-700 space-y-3">
+                    <p>
+                      Graydon Harrah brings more than 35 years of experience in enterprise IT sales, sales management, and business development. His career has focused on solution-based selling, professional services, and management consulting, working extensively with C-suite executives and IT leadership teams to address complex business and technology challenges.
+                    </p>
+                    <p>
+                      His industry expertise spans aerospace and defense, as well as higher education, energy, healthcare, financial services, legal, media, and transportation sectors.
+                    </p>
+                    <p>
+                      Graydon recently joined AsterionDB, Inc., where he leads business development initiatives focused on commercial enterprises with critical data security requirements. He helps organizations strengthen their security posture through a secure, zero-trust data foundation designed to deliver immediate business value and long-term resilience. Graydon was previously cleared TS/SCI with Crypto Access.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+              <div className="md:flex">
+                <div className="md:flex-shrink-0 bg-gradient-to-br from-blue-100 to-gray-100 flex items-center justify-center p-8">
+                  <img
                     src="/Anton_Color_HighRes.jpg"
                     alt="Anton Ansalmar"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
