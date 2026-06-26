@@ -36,43 +36,90 @@ const BlogPostPage: React.FC = () => {
     return minutes;
   };
 
+  const renderInlineMarkdown = (text: string) => {
+    const parts: React.ReactNode[] = [];
+    let remaining = text;
+    let key = 0;
+
+    while (remaining.length > 0) {
+      const linkMatch = remaining.match(/\[([^\]]+)\]\(([^)]+)\)/);
+      const boldMatch = remaining.match(/\*\*(.*?)\*\*/);
+
+      const linkIndex = linkMatch ? remaining.indexOf(linkMatch[0]) : -1;
+      const boldIndex = boldMatch ? remaining.indexOf(boldMatch[0]) : -1;
+
+      let nextMatch: { index: number; length: number; node: React.ReactNode } | null = null;
+
+      if (linkIndex >= 0 && (boldIndex < 0 || linkIndex <= boldIndex)) {
+        const isExternal = linkMatch![2].startsWith('http');
+        nextMatch = {
+          index: linkIndex,
+          length: linkMatch![0].length,
+          node: isExternal ? (
+            <a key={key++} href={linkMatch![2]} target="_blank" rel="noopener noreferrer" className="text-blue-700 hover:text-blue-800 underline font-medium">{linkMatch![1]}</a>
+          ) : (
+            <a key={key++} href={linkMatch![2]} className="inline-flex items-center gap-2 bg-blue-700 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-blue-800 transition-colors mt-2">{linkMatch![1]}</a>
+          ),
+        };
+      } else if (boldIndex >= 0) {
+        nextMatch = {
+          index: boldIndex,
+          length: boldMatch![0].length,
+          node: <strong key={key++} className="text-gray-900">{boldMatch![1]}</strong>,
+        };
+      }
+
+      if (!nextMatch) {
+        parts.push(remaining);
+        break;
+      }
+
+      if (nextMatch.index > 0) {
+        parts.push(remaining.substring(0, nextMatch.index));
+      }
+      parts.push(nextMatch.node);
+      remaining = remaining.substring(nextMatch.index + nextMatch.length);
+    }
+
+    return parts;
+  };
+
   const renderContent = (content: string) => {
-    // Simple markdown-like rendering
     return content
       .split('\n')
       .map((line, index) => {
         if (line.startsWith('# ')) {
-          return <h1 key={index} className="text-4xl font-bold text-gray-900 mb-6 mt-8 first:mt-0">{line.substring(2)}</h1>;
+          return <h1 key={index} className="text-4xl font-bold text-gray-900 mb-6 mt-8 first:mt-0">{renderInlineMarkdown(line.substring(2))}</h1>;
         }
         if (line.startsWith('## ')) {
-          return <h2 key={index} className="text-3xl font-bold text-gray-900 mb-4 mt-8">{line.substring(3)}</h2>;
+          return <h2 key={index} className="text-3xl font-bold text-gray-900 mb-4 mt-8">{renderInlineMarkdown(line.substring(3))}</h2>;
         }
         if (line.startsWith('### ')) {
-          return <h3 key={index} className="text-2xl font-bold text-gray-900 mb-3 mt-6">{line.substring(4)}</h3>;
+          return <h3 key={index} className="text-2xl font-bold text-gray-900 mb-3 mt-6">{renderInlineMarkdown(line.substring(4))}</h3>;
         }
         if (line.startsWith('#### ')) {
-          return <h4 key={index} className="text-xl font-bold text-gray-900 mb-2 mt-4">{line.substring(5)}</h4>;
+          return <h4 key={index} className="text-xl font-bold text-gray-900 mb-2 mt-4">{renderInlineMarkdown(line.substring(5))}</h4>;
         }
         if (line.startsWith('- **') && line.includes('**:')) {
           const [, boldText, rest] = line.match(/- \*\*(.*?)\*\*: (.*)/) || [];
           if (boldText && rest) {
             return (
               <li key={index} className="mb-2">
-                <strong className="text-gray-900">{boldText}:</strong> <span className="text-gray-700">{rest}</span>
+                <strong className="text-gray-900">{boldText}:</strong> <span className="text-gray-700">{renderInlineMarkdown(rest)}</span>
               </li>
             );
           }
         }
         if (line.startsWith('- ')) {
-          return <li key={index} className="mb-2 text-gray-700">{line.substring(2)}</li>;
+          return <li key={index} className="mb-2 text-gray-700">{renderInlineMarkdown(line.substring(2))}</li>;
         }
         if (line.startsWith('1. ') || line.startsWith('2. ') || line.startsWith('3. ') || line.startsWith('4. ')) {
-          return <li key={index} className="mb-2 text-gray-700">{line.substring(3)}</li>;
+          return <li key={index} className="mb-2 text-gray-700">{renderInlineMarkdown(line.substring(3))}</li>;
         }
         if (line.trim() === '') {
           return <br key={index} />;
         }
-        return <p key={index} className="text-gray-700 mb-4 leading-relaxed">{line}</p>;
+        return <p key={index} className="text-gray-700 mb-4 leading-relaxed">{renderInlineMarkdown(line)}</p>;
       });
   };
 
@@ -89,7 +136,7 @@ const BlogPostPage: React.FC = () => {
       </nav>
 
       {/* Article Header */}
-      <header className="bg-gradient-to-r from-blue-900 via-purple-800 to-blue-700 text-white py-20">
+      <header className="bg-gradient-to-r from-blue-900 via-blue-800 to-blue-700 text-white py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="flex items-center justify-center text-blue-200 mb-4">
@@ -111,7 +158,7 @@ const BlogPostPage: React.FC = () => {
                 {post.category}
               </span>
               {post.tags.map(tag => (
-                <span key={tag} className="bg-purple-800 text-purple-100 px-3 py-1 rounded-full text-sm">
+                <span key={tag} className="bg-blue-700 text-blue-100 px-3 py-1 rounded-full text-sm">
                   {tag}
                 </span>
               ))}

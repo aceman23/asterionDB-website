@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileText, Play, Download, ExternalLink, HelpCircle, ChevronDown, ChevronRight } from 'lucide-react';
+import { FileText, Play, Download, ExternalLink, HelpCircle, ChevronDown, ChevronRight, ShieldCheck } from 'lucide-react';
 
 const ResourcesPage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -135,6 +135,58 @@ const ResourcesPage: React.FC = () => {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Whitepapers Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-6">Whitepapers</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              In-depth technical analysis and research from the AsterionDB team
+            </p>
+          </div>
+
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-xl transition-shadow duration-300">
+              <div className="bg-gradient-to-r from-gray-900 to-blue-900 p-8 text-white">
+                <div className="flex items-center gap-3 mb-4">
+                  <ShieldCheck className="w-6 h-6 text-blue-300" />
+                  <span className="text-sm font-semibold uppercase tracking-wider text-blue-300">White Paper</span>
+                </div>
+                <h3 className="text-2xl lg:text-3xl font-bold leading-tight">
+                  Why Quantum Computing and Harvest Now, Decrypt Later Attacks Cannot Compromise Data Stored in AsterionDB
+                </h3>
+              </div>
+              <div className="p-8">
+                <p className="text-gray-600 mb-4 leading-relaxed">
+                  An architectural analysis of Oracle Tablespaces, Oracle Securefiles, and the AsterionDB API-first data enclave. This paper explains how AsterionDB's No File System (NoFS) architecture structurally neutralizes the quantum computing / HNDL threat at the architecture level, independent of encryption algorithm selection.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {['Post-Quantum Cryptography', 'HNDL', 'Zero-Trust', 'Oracle Securefiles', 'Data Security'].map(tag => (
+                    <span key={tag} className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-500">
+                    Prepared by: Asterion Database Technology Group, LLC
+                  </span>
+                  <a
+                    href="/whitepapers/20260625_-_AsterionDB_PQC_HNDL_WhitePaper.docx.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200"
+                  >
+                    <Download className="w-4 h-4 mr-2" />
+                    Download PDF
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
