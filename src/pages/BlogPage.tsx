@@ -46,15 +46,13 @@ const BlogPage: React.FC = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
               {featuredPosts.map((post, index) => (
                 <article key={post.id} className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift">
-                  {post.imageUrl ? (
+                  <div className="h-64 rounded-t-lg overflow-hidden">
                     <img
-                      src={post.imageUrl}
+                      src={post.imageUrl || `/images/blog/AsterionDB_background${(index % 3) + 1}.png`}
                       alt={post.title}
-                      className="h-64 w-full object-cover rounded-t-lg"
+                      className="w-full h-full object-cover"
                     />
-                  ) : (
-                    <div className="h-64 bg-gradient-to-br from-blue-500 to-blue-700 rounded-t-lg"></div>
-                  )}
+                  </div>
                   <div className="p-8">
                     <div className="flex items-center text-sm text-gray-500 mb-4">
                       <Calendar className="w-4 h-4 mr-2" />
@@ -107,15 +105,13 @@ const BlogPage: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {regularPosts.map((post, index) => (
                 <article key={post.id} className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift">
-                  {post.imageUrl ? (
+                  <div className="h-48 rounded-t-lg overflow-hidden">
                     <img
-                      src={post.imageUrl}
+                      src={post.imageUrl || `/images/blog/AsterionDB_background${(index % 3) + 1}.png`}
                       alt={post.title}
-                      className="h-48 w-full object-cover rounded-t-lg"
+                      className="w-full h-full object-cover"
                     />
-                  ) : (
-                    <div className="h-48 bg-gradient-to-br from-blue-500 to-blue-700 rounded-t-lg"></div>
-                  )}
+                  </div>
                   <div className="p-6">
                     <div className="flex items-center text-sm text-gray-500 mb-3">
                       <Calendar className="w-4 h-4 mr-2" />

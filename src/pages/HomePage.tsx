@@ -661,7 +661,13 @@ const HomePage: React.FC = () => {
                     className="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift scroll-animate"
                     style={{animationDelay: `${index * 0.1}s`}}
                   >
-                    <div className="h-48 bg-gradient-to-br from-blue-500 to-blue-700 rounded-t-lg"></div>
+                    <div className="h-48 rounded-t-lg overflow-hidden">
+                      <img
+                        src={`/images/blog/AsterionDB_background${(index % 3) + 1}.png`}
+                        alt={post.title}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
                     <div className="p-6">
                       <div className="flex items-center text-sm text-gray-500 mb-2">
                         <span>{new Date(post.publishedDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
