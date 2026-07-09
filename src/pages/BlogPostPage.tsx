@@ -221,9 +221,15 @@ const BlogPostPage: React.FC = () => {
             {allPosts
               .filter(p => p.slug !== post.slug)
               .slice(0, 3)
-              .map((relatedPost) => (
+              .map((relatedPost, index) => (
                 <article key={relatedPost.id} className="bg-gray-50 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover-lift">
-                  <div className="h-48 bg-gradient-to-br from-gray-400 to-gray-600 rounded-t-lg"></div>
+                  <div className="h-48 rounded-t-lg overflow-hidden">
+                    <img
+                      src={relatedPost.imageUrl || `/images/blog/AsterionDB_background${(index % 3) + 1}.png`}
+                      alt={relatedPost.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                   <div className="p-6">
                     <div className="flex items-center text-sm text-gray-500 mb-3">
                       <span className="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs">
