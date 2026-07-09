@@ -1,6 +1,49 @@
 import React, { useState } from 'react';
 import { FileText, Play, Download, ExternalLink, HelpCircle, ChevronDown, ChevronRight, ShieldCheck } from 'lucide-react';
 
+const whitepapers = [
+  {
+    title: 'Why Quantum Computing and Harvest Now, Decrypt Later Attacks Cannot Compromise Data Stored in AsterionDB',
+    description: 'An architectural analysis of Oracle Tablespaces, Oracle Securefiles, and the AsterionDB API-first data enclave. This paper explains how AsterionDB\'s No File System (NoFS) architecture structurally neutralizes the quantum computing / HNDL threat, independent of encryption algorithm selection.',
+    tags: ['Post-Quantum Cryptography', 'HNDL', 'Zero-Trust', 'Oracle Securefiles', 'Data Security'],
+    href: '/whitepapers/20260625_-_AsterionDB_PQC_HNDL_WhitePaper.docx.pdf',
+    date: 'June 2026',
+    gradient: 'from-gray-900 to-blue-900',
+  },
+  {
+    title: 'AsterionDB Oracle Customer ROI Brief',
+    description: 'A concise ROI analysis for Oracle customers evaluating AsterionDB. This brief quantifies the security, operational, and compliance value delivered by consolidating unstructured data into Oracle with the AsterionDB platform.',
+    tags: ['ROI', 'Oracle', 'Business Value', 'Cost Analysis'],
+    href: '/whitepapers/20260625_AsterionDB_Oracle_Customer_ROI_Brief_v1.pdf',
+    date: 'June 2026',
+    gradient: 'from-blue-900 to-teal-800',
+  },
+  {
+    title: 'Volt Typhoon and Critical Infrastructure: How AsterionDB Eliminates the File System Attack Surface',
+    description: 'An analysis of the Volt Typhoon campaign targeting U.S. critical infrastructure and how AsterionDB\'s No File System architecture eliminates the attack vectors exploited by nation-state actors to compromise energy, water, and transportation systems.',
+    tags: ['Volt Typhoon', 'Critical Infrastructure', 'Nation-State Threats', 'NERC CIP'],
+    href: '/whitepapers/20260620_-_asteriondb-volt-typhoon.pdf',
+    date: 'June 2026',
+    gradient: 'from-gray-900 to-red-900',
+  },
+  {
+    title: 'FortiBleed Vulnerability Response: AsterionDB Architectural Immunity',
+    description: 'AsterionDB\'s response to the FortiBleed vulnerability, demonstrating how the NoFS architecture and API-first data enclave provide structural immunity to file-system-based exploits that compromise network security appliances.',
+    tags: ['FortiBleed', 'Vulnerability Response', 'Network Security', 'Zero-Trust'],
+    href: '/whitepapers/20260618_-_FortiBleed_-_AsterionDB_Response_draft_v1.pdf',
+    date: 'June 2026',
+    gradient: 'from-gray-900 to-orange-900',
+  },
+  {
+    title: 'AsterionDB, Oracle OCI, and AI: Securing the Data Foundation for Enterprise AI',
+    description: 'How AsterionDB and Oracle Cloud Infrastructure (OCI) combine to deliver a secure, governed data foundation for enterprise AI initiatives including RAG pipelines, data labeling, and model training with full provenance and access control.',
+    tags: ['AI', 'Oracle OCI', 'RAG', 'Data Provenance', 'Machine Learning'],
+    href: '/whitepapers/20260605_-_AsterionDB_Oracle_OCI_AI_WhitePaper_v2.pdf',
+    date: 'June 2026',
+    gradient: 'from-blue-900 to-green-900',
+  },
+];
+
 const ResourcesPage: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -149,44 +192,47 @@ const ResourcesPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto">
-            <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-xl transition-shadow duration-300">
-              <div className="bg-gradient-to-r from-gray-900 to-blue-900 p-8 text-white">
-                <div className="flex items-center gap-3 mb-4">
-                  <ShieldCheck className="w-6 h-6 text-blue-300" />
-                  <span className="text-sm font-semibold uppercase tracking-wider text-blue-300">White Paper</span>
+          <div className="space-y-8 max-w-5xl mx-auto">
+            {whitepapers.map((wp, index) => (
+              <div key={index} className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                <div className={`bg-gradient-to-r ${wp.gradient} p-6 sm:p-8 text-white`}>
+                  <div className="flex items-center gap-3 mb-3">
+                    <ShieldCheck className="w-5 h-5 text-blue-300 flex-shrink-0" />
+                    <span className="text-sm font-semibold uppercase tracking-wider text-blue-300">White Paper</span>
+                    <span className="text-sm text-blue-200 ml-auto">{wp.date}</span>
+                  </div>
+                  <h3 className="text-xl lg:text-2xl font-bold leading-tight">
+                    {wp.title}
+                  </h3>
                 </div>
-                <h3 className="text-2xl lg:text-3xl font-bold leading-tight">
-                  Why Quantum Computing and Harvest Now, Decrypt Later Attacks Cannot Compromise Data Stored in AsterionDB
-                </h3>
-              </div>
-              <div className="p-8">
-                <p className="text-gray-600 mb-4 leading-relaxed">
-                  An architectural analysis of Oracle Tablespaces, Oracle Securefiles, and the AsterionDB API-first data enclave. This paper explains how AsterionDB's No File System (NoFS) architecture structurally neutralizes the quantum computing / HNDL threat at the architecture level, independent of encryption algorithm selection.
-                </p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {['Post-Quantum Cryptography', 'HNDL', 'Zero-Trust', 'Oracle Securefiles', 'Data Security'].map(tag => (
-                    <span key={tag} className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
-                      {tag}
+                <div className="p-6 sm:p-8">
+                  <p className="text-gray-600 mb-4 leading-relaxed">
+                    {wp.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {wp.tags.map(tag => (
+                      <span key={tag} className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex items-center justify-between flex-wrap gap-4">
+                    <span className="text-sm text-gray-500">
+                      Prepared by: Asterion Database Technology Group, LLC
                     </span>
-                  ))}
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-500">
-                    Prepared by: Asterion Database Technology Group, LLC
-                  </span>
-                  <a
-                    href="/whitepapers/20260625_-_AsterionDB_PQC_HNDL_WhitePaper.docx.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200"
-                  >
-                    <Download className="w-4 h-4 mr-2" />
-                    Download PDF
-                  </a>
+                    <a
+                      href={wp.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-200"
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      Download PDF
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
