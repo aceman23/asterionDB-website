@@ -1,4 +1,42 @@
 User-agent: *
 Allow: /
 
+# LLM-specific crawlers
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Allow: /
+
+# Block admin areas from indexing
+User-agent: *
+Disallow: /admin
+Disallow: /login
+
+# Sitemaps
 Sitemap: https://www.asteriondb.com/sitemap.xml
+
+# LLMs structured context
+# See /llms.txt for machine-readable site information
