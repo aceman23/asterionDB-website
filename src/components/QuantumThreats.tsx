@@ -78,7 +78,7 @@ const conditions = [
 
 const QuantumThreats: React.FC = () => {
   return (
-    <div>
+    <div id="post-quantum">
       {/* 1a. Section Header */}
       <section className="bg-gradient-to-r from-gray-900 via-slate-800 to-gray-900 text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

@@ -663,7 +663,7 @@ const HomePage: React.FC = () => {
                 the attacker to exactly the problem they started with.
               </p>
               <Link
-                to="/security"
+                to="/security#post-quantum"
                 className="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-all duration-300 hover-lift hover-glow"
               >
                 Read the Full Analysis
