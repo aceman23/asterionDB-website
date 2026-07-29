@@ -642,6 +642,99 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* Post-Quantum Security Teaser */}
+      <section className="py-20 bg-gradient-to-br from-slate-900 via-gray-900 to-slate-800 text-white relative overflow-hidden scroll-animate">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-10 left-10 w-32 h-32 bg-blue-400 rounded-full animate-float"></div>
+          <div className="absolute bottom-10 right-20 w-24 h-24 bg-blue-300 rounded-full animate-float" style={{animationDelay: '3s'}}></div>
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="scroll-animate">
+              <p className="text-sm font-semibold tracking-widest uppercase text-blue-400 mb-4">
+                Post-Quantum Security
+              </p>
+              <h2 className="text-4xl font-bold mb-6">
+                Quantum-Resilient by Architecture, Not by Algorithm
+              </h2>
+              <p className="text-lg text-gray-300 mb-6 leading-relaxed">
+                Adversaries are harvesting encrypted data today to decrypt it once quantum computers arrive.
+                AsterionDB's architecture renders this strategy futile — decrypting our tablespace files returns
+                the attacker to exactly the problem they started with.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link
+                  to="/security"
+                  className="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-all duration-300 hover-lift hover-glow"
+                >
+                  Read the Full Analysis
+                  <ChevronRight className="w-5 h-5 ml-2" />
+                </Link>
+              </div>
+            </div>
+            <div className="scroll-animate" style={{animationDelay: '0.2s'}}>
+              <div className="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-8">
+                <h3 className="text-xl font-bold mb-6 text-blue-300">The HNDL Attack Fails Because:</h3>
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
+                    <p className="text-gray-300 text-sm">Tablespace files are OS-locked and impossible to exfiltrate covertly</p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
+                    <p className="text-gray-300 text-sm">Decryption yields only raw Oracle page format — no usable files</p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0">3</div>
+                    <p className="text-gray-300 text-sm">Running the database reinstates the full AsterionDB security enclave</p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0">4</div>
+                    <p className="text-gray-300 text-sm">The attacker still needs DBA credentials — a problem unrelated to quantum</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Founder Quote */}
+      <section className="py-16 bg-gray-50 scroll-animate">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="scroll-animate bg-white border border-gray-200 rounded-2xl p-8 md:p-12 shadow-sm relative">
+            <span
+              className="absolute top-6 left-8 text-7xl md:text-8xl font-serif text-blue-200 leading-none select-none pointer-events-none"
+              aria-hidden="true"
+            >
+              &ldquo;
+            </span>
+            <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-6 relative z-10">
+              On Post-Quantum &amp; Harvest Now, Decrypt Later
+            </p>
+            <blockquote className="relative z-10 mb-8">
+              <p className="text-xl md:text-2xl text-gray-800 leading-relaxed font-light">
+                A threat actor trying to steal top-secret images doesn't know where they live inside sixteen
+                125-gigabyte tablespace files. The database knows — and to get the data out, you have to run
+                the database, which puts you right back inside our security enclave. You'd be better off
+                cracking the DBA password than using a quantum computer to decrypt the files.
+              </p>
+            </blockquote>
+            <div className="relative z-10 flex items-center gap-4 pt-6 border-t border-gray-200">
+              <img
+                src="/image.png"
+                alt="Steve Guilford"
+                className="w-14 h-14 rounded-full object-cover border-2 border-gray-200"
+              />
+              <div>
+                <p className="font-bold text-gray-900">Steve Guilford</p>
+                <p className="text-sm text-gray-500 italic">President & Founder, AsterionDB</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Blog Section */}
       <section className="py-20 bg-white scroll-animate">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
