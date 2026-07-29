@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, Lock, Eye, AlertTriangle, Database, Network, FileX, Users } from 'lucide-react';
+import { Shield, Lock, Eye, AlertTriangle, Database, Network, FileX, Users, ArrowRight } from 'lucide-react';
 import QuantumThreats from '../components/QuantumThreats';
 import FounderStatements from '../components/FounderStatements';
 
@@ -7,15 +7,42 @@ const SecurityPage: React.FC = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-red-900 via-red-800 to-red-700 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-5xl font-bold mb-6">Beyond Zero-Trust: A New Paradigm in Data Security</h1>
-            <p className="text-xl text-red-100 max-w-4xl mx-auto">
-              AsterionDB doesn't just implement Zero-Trust—we eliminate the attack vectors that traditional 
+      <section className="bg-gradient-to-br from-red-900 via-red-800 to-slate-700 text-white relative overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute top-20 left-10 w-32 h-32 bg-red-600 rounded-full opacity-10 animate-float"></div>
+          <div className="absolute top-40 right-20 w-24 h-24 bg-red-500 rounded-full opacity-20 animate-float" style={{animationDelay: '2s'}}></div>
+          <div className="absolute bottom-20 left-1/4 w-16 h-16 bg-red-400 rounded-full opacity-15 animate-float" style={{animationDelay: '4s'}}></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+          <div className="max-w-4xl scroll-animate">
+            <div className="inline-flex items-center bg-red-900/30 border border-red-500/30 rounded-full px-4 py-2 mb-6">
+              <span className="text-red-300 font-medium">Enterprise Security</span>
+            </div>
+            <h1 className="text-5xl lg:text-6xl font-bold leading-tight mb-6">
+              Beyond Zero-Trust.
+              <span className="block text-red-300 mt-2">A New Paradigm in Data Security.</span>
+            </h1>
+            <p className="text-xl text-slate-200 mb-10 leading-relaxed max-w-3xl">
+              AsterionDB doesn't just implement Zero-Trust — we eliminate the attack vectors that traditional 
               approaches try to protect. By moving all user data files out of the file system and into the 
               database, we remove what hackers are looking for.
             </p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <a
+                href="mailto:sales@asteriondb.com?subject=AsterionDB Security Assessment&body=I am interested in learning about AsterionDB's security architecture.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: "
+                className="bg-red-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-red-500 transition-all duration-300 shadow-lg hover-lift hover-glow inline-flex items-center justify-center"
+              >
+                Request Security Assessment
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </a>
+              <a
+                href="https://calendly.com/s-guilford/have-a-chat-w-steve" target="_blank"
+                className="border-2 border-slate-300 text-white px-8 py-4 rounded-lg font-semibold hover:bg-slate-800 transition-all duration-300 hover-lift text-center"
+              >
+                Schedule a Demo
+              </a>
+            </div>
           </div>
         </div>
       </section>

@@ -143,16 +143,28 @@ const PricingPage: React.FC = () => {
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-900 to-purple-900 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-5xl font-bold mb-6">Flexible Pricing for Your Enterprise Needs</h1>
-            <p className="text-xl text-blue-100 max-w-3xl mx-auto mb-8">
+      <section className="bg-gradient-to-br from-blue-900 via-slate-800 to-slate-700 text-white relative overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute top-20 left-10 w-32 h-32 bg-blue-600 rounded-full opacity-10 animate-float"></div>
+          <div className="absolute top-40 right-20 w-24 h-24 bg-blue-500 rounded-full opacity-20 animate-float" style={{animationDelay: '2s'}}></div>
+          <div className="absolute bottom-20 left-1/4 w-16 h-16 bg-blue-400 rounded-full opacity-15 animate-float" style={{animationDelay: '4s'}}></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+          <div className="max-w-4xl scroll-animate">
+            <div className="inline-flex items-center bg-blue-900/30 border border-blue-500/30 rounded-full px-4 py-2 mb-6">
+              <span className="text-blue-300 font-medium">Enterprise Pricing</span>
+            </div>
+            <h1 className="text-5xl lg:text-6xl font-bold leading-tight mb-6">
+              Flexible Pricing.
+              <span className="block text-blue-300 mt-2">For Your Enterprise Needs.</span>
+            </h1>
+            <p className="text-xl text-slate-200 mb-10 leading-relaxed max-w-3xl">
               AsterionDB is mission-critical, enterprise-grade software priced accordingly. 
               Our "land and expand" solution delivers increasing value as your implementation grows.
             </p>
-            <div className="bg-blue-800 bg-opacity-50 rounded-lg p-6 max-w-2xl mx-auto">
-              <p className="text-blue-100 font-medium">
+            <div className="bg-blue-900/30 border border-blue-500/20 rounded-lg p-6 max-w-2xl">
+              <p className="text-slate-200 font-medium">
                 All pricing is the same for cloud and on-premise installations. 
                 Enterprise tiers include comprehensive on-boarding with 40 hours of training and support.
               </p>
