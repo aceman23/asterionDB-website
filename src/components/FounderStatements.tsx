@@ -80,13 +80,13 @@ const SingleQuoteCard: React.FC<{ quote: FounderQuote }> = ({ quote }) => {
         {/* Attribution */}
         <div className="relative z-10 flex items-center gap-4 pt-6 border-t border-gray-200">
           <img
-            src="/Steve_Guilford.png"
+            src="/image.png"
             alt="Steve Guilford"
             className="w-14 h-14 rounded-full object-cover border-2 border-gray-200"
           />
           <div>
             <p className="font-bold text-gray-900">Steve Guilford</p>
-            <p className="text-sm text-gray-500 italic">Founder, AsterionDB</p>
+            <p className="text-sm text-gray-500 italic">President & Founder, AsterionDB</p>
           </div>
         </div>
       </div>
@@ -123,13 +123,13 @@ const QuoteCard: React.FC<{ quote: FounderQuote }> = ({ quote }) => {
         {/* Attribution */}
         <div className="relative z-10 flex items-center gap-3 pt-5 border-t border-gray-200">
           <img
-            src="/Steve_Guilford.png"
+            src="/image.png"
             alt="Steve Guilford"
             className="w-11 h-11 rounded-full object-cover border-2 border-gray-200"
           />
           <div>
             <p className="font-bold text-gray-900 text-sm">Steve Guilford</p>
-            <p className="text-xs text-gray-500 italic">Founder, AsterionDB</p>
+            <p className="text-xs text-gray-500 italic">President & Founder, AsterionDB</p>
           </div>
         </div>
       </div>
