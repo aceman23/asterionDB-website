@@ -1,5 +1,7 @@
 import React from 'react';
 import { Shield, Lock, Eye, AlertTriangle, Database, Network, FileX, Users } from 'lucide-react';
+import QuantumThreats from '../components/QuantumThreats';
+import FounderStatements from '../components/FounderStatements';
 
 const SecurityPage: React.FC = () => {
   return (
@@ -275,6 +277,12 @@ const SecurityPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Quantum Threats Section */}
+      <QuantumThreats />
+
+      {/* Founder Statements Section */}
+      <FounderStatements />
 
       {/* CTA Section */}
       <section className="py-20 bg-gray-900 text-white">
