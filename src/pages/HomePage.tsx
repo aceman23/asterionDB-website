@@ -13,7 +13,7 @@ const HomePage: React.FC = () => {
   const latestBlogs = getPublishedPosts().slice(0, 3);
 
   const [activeSlide, setActiveSlide] = useState(0);
-  const totalSlides = 2;
+  const totalSlides = 3;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -102,10 +102,82 @@ const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Slide 2 - AI Data Trace by AsterionDB */}
+          {/* Slide 2 - Post-Quantum Security */}
           <div
             className={`transition-all duration-1000 ${
               activeSlide === 1 ? 'opacity-100' : 'opacity-0 absolute inset-0 pointer-events-none'
+            }`}
+          >
+            <div className="bg-gradient-to-br from-slate-900 via-red-900 to-slate-800 text-white relative overflow-hidden">
+              {/* Animated Background Elements */}
+              <div className="absolute inset-0">
+                <div className="absolute top-20 left-10 w-32 h-32 bg-red-600 rounded-full opacity-10 animate-float"></div>
+                <div className="absolute top-40 right-20 w-24 h-24 bg-red-500 rounded-full opacity-20 animate-float" style={{animationDelay: '2s'}}></div>
+                <div className="absolute bottom-20 left-1/4 w-16 h-16 bg-red-400 rounded-full opacity-15 animate-float" style={{animationDelay: '4s'}}></div>
+                <div className="absolute bottom-40 right-1/3 w-20 h-20 bg-red-300 rounded-full opacity-10 animate-float" style={{animationDelay: '1s'}}></div>
+              </div>
+
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                  <div className="scroll-animate">
+                    <div className="inline-flex items-center bg-red-900/50 border border-red-600 rounded-full px-4 py-2 mb-4">
+                      <span className="text-red-200 font-semibold text-sm">POST-QUANTUM SECURITY</span>
+                    </div>
+                    <h1 className="text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                      Quantum-Resilient by Architecture,
+                      <span className="block text-red-200">Not by Algorithm.</span>
+                    </h1>
+                    <p className="text-xl text-red-100 mb-8 leading-relaxed">
+                      Why Quantum Computing and Harvest Now, Decrypt Later attacks cannot compromise data stored in AsterionDB.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                      <Link
+                        to="/security#post-quantum"
+                        className="bg-white text-red-900 px-8 py-4 rounded-lg font-semibold hover:bg-red-50 transition-all duration-300 shadow-lg hover-lift hover-glow inline-flex items-center justify-center"
+                      >
+                        Read the Full Analysis
+                        <ArrowRight className="w-5 h-5 ml-2" />
+                      </Link>
+                      <a
+                        href="https://calendly.com/s-guilford/have-a-chat-w-steve" target="_blank"
+                        className="border-2 border-red-200 text-white px-8 py-4 rounded-lg font-semibold hover:bg-red-800 transition-all duration-300 hover-lift text-center"
+                      >
+                        Discuss with an Expert
+                      </a>
+                    </div>
+                    <div className="flex items-center space-x-8 text-sm text-red-200">
+                      <span className="font-semibold">Protected against:</span>
+                      <span className="bg-red-800 px-3 py-1 rounded hover-glow transition-all duration-300">HNDL Attacks</span>
+                      <span className="bg-red-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.2s'}}>Quantum Decryption</span>
+                      <span className="bg-red-800 px-3 py-1 rounded hover-glow transition-all duration-300" style={{animationDelay: '0.4s'}}>Data Exfiltration</span>
+                    </div>
+                  </div>
+                  <div className="hidden lg:flex items-center justify-center scroll-animate" style={{animationDelay: '0.3s'}}>
+                    <div className="relative">
+                      {/* Animated Background Circles */}
+                      <div className="w-96 h-96 bg-gradient-to-br from-red-600 to-red-500 rounded-full opacity-20 absolute -top-12 -left-12 animate-pulse-glow"></div>
+                      <div className="w-72 h-72 bg-gradient-to-br from-red-500 to-red-400 rounded-full opacity-30 absolute -top-6 -left-6 animate-rotate-slow"></div>
+
+                      {/* Main Icon Container */}
+                      <div className="w-80 h-80 bg-white rounded-lg shadow-2xl flex items-center justify-center relative animate-pulse-glow hover-lift">
+                        <Shield className="w-32 h-32 text-red-700" />
+
+                        {/* Floating Data Points */}
+                        <div className="absolute -top-4 -right-4 w-8 h-8 bg-red-500 rounded-full opacity-80"></div>
+                        <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-red-600 rounded-full opacity-80"></div>
+                        <div className="absolute top-1/4 -left-8 w-4 h-4 bg-red-400 rounded-full opacity-80"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Slide 3 - AI Data Trace by AsterionDB */}
+          <div
+            className={`transition-all duration-1000 ${
+              activeSlide === 2 ? 'opacity-100' : 'opacity-0 absolute inset-0 pointer-events-none'
             }`}
           >
             <div className="bg-gradient-to-br from-emerald-900 via-teal-900 to-emerald-800 text-white relative overflow-hidden">
