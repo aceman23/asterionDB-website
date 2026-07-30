@@ -100,6 +100,9 @@ const AboutPage: React.FC = () => {
                     src="/Steve_Guilford.png"
                     alt="Steve Guilford"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
+                    width={192}
+                    height={192}
+                    loading="lazy"
                   />
                 </div>
                 <div className="p-8">
@@ -142,6 +145,9 @@ const AboutPage: React.FC = () => {
                     src="/Tim_Robertson.jpg"
                     alt="Tim Robertson"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
+                    width={192}
+                    height={192}
+                    loading="lazy"
                   />
                 </div>
                 <div className="p-8">
@@ -179,6 +185,9 @@ const AboutPage: React.FC = () => {
                     src="/Paul_Lesniewski.png"
                     alt="Paul Lesniewski"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
+                    width={192}
+                    height={192}
+                    loading="lazy"
                   />
                 </div>
                 <div className="p-8">
@@ -206,6 +215,9 @@ const AboutPage: React.FC = () => {
                     src="/Rick_Kahn.png"
                     alt="Rick Kahn"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
+                    width={192}
+                    height={192}
+                    loading="lazy"
                   />
                 </div>
                 <div className="p-8">
@@ -242,6 +254,9 @@ const AboutPage: React.FC = () => {
                     src="/Kubie_LifeStyle-1114.jpg"
                     alt="Kent Kubie"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
+                    width={192}
+                    height={192}
+                    loading="lazy"
                   />
                 </div>
                 <div className="p-8">
@@ -265,6 +280,9 @@ const AboutPage: React.FC = () => {
                     src="/Colonel_Mike_Morgan.jpg"
                     alt="Colonel Mike Morgan"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
+                    width={192}
+                    height={192}
+                    loading="lazy"
                   />
                 </div>
                 <div className="p-8">
@@ -289,6 +307,9 @@ const AboutPage: React.FC = () => {
                     src="/Photo_Graydon_Harrah_2020.JPG"
                     alt="Graydon Harrah"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
+                    width={192}
+                    height={192}
+                    loading="lazy"
                   />
                 </div>
                 <div className="p-8">
@@ -318,6 +339,9 @@ const AboutPage: React.FC = () => {
                     src="/Anton_Color_HighRes.jpg"
                     alt="Anton Ansalmar"
                     className="h-48 w-48 object-cover rounded-full border-4 border-white shadow-lg"
+                    width={192}
+                    height={192}
+                    loading="lazy"
                   />
                 </div>
                 <div className="p-8">

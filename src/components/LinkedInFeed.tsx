@@ -139,6 +139,9 @@ export const LinkedInFeed: React.FC<LinkedInFeedProps> = ({
                       src={url}
                       alt={`Post media ${index + 1}`}
                       className="w-full h-40 object-cover"
+                      width={640}
+                      height={160}
+                      loading="lazy"
                     />
                   );
                 })[0]
@@ -147,6 +150,9 @@ export const LinkedInFeed: React.FC<LinkedInFeedProps> = ({
                   src={post.media_urls[0]}
                   alt="Post media"
                   className="w-full h-40 object-cover"
+                  width={640}
+                  height={160}
+                  loading="lazy"
                 />
               )}
             </div>
@@ -159,6 +165,9 @@ export const LinkedInFeed: React.FC<LinkedInFeedProps> = ({
                     src={post.author_profile_image}
                     alt={post.author_name}
                     className="w-10 h-10 rounded-full"
+                    width={40}
+                    height={40}
+                    loading="lazy"
                   />
                 ) : (
                   <div className="w-10 h-10 rounded-full bg-blue-700 flex items-center justify-center">
@@ -189,6 +198,7 @@ export const LinkedInFeed: React.FC<LinkedInFeedProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-shrink-0 text-blue-700 hover:text-blue-800"
+                aria-label={`View post by ${post.author_name} on LinkedIn`}
               >
                 <ExternalLink className="w-4 h-4" />
               </a>

@@ -15,6 +15,9 @@ const Footer: React.FC = () => {
                 src="/horizontalLogoTransparentBack.png"
                 alt="AsterionDB Logo - Revolutionary Zero-Trust Database Platform"
                 className="h-8 w-auto brightness-0 invert opacity-80"
+                width={350}
+                height={75}
+                loading="lazy"
               />
             </div>
             <p className="text-gray-400 mb-4">
@@ -127,6 +130,9 @@ const Footer: React.FC = () => {
                 src="/PoweredbyOracle.png"
                 alt="Powered by Oracle Cloud - Official Oracle Partner"
                 className="h-36 w-auto"
+                width={300}
+                height={144}
+                loading="lazy"
               />
             </div>
           </div>

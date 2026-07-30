@@ -63,6 +63,8 @@ const Header: React.FC = () => {
                 src="/AsterionDBLogo350x75.png"
                 alt="AsterionDB Logo - Revolutionary Zero-Trust Database Platform"
                 className="h-10 w-auto"
+                width={350}
+                height={75}
               />
             </Link>
           </div>

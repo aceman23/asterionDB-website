@@ -148,6 +148,7 @@ export const TwitterFeed: React.FC<TwitterFeedProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-shrink-0 text-blue-700 hover:text-blue-800"
+                aria-label={`View post by ${tweet.author_name} on X`}
               >
                 <ExternalLink className="w-4 h-4" />
               </a>
