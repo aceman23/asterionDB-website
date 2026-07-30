@@ -23,7 +23,7 @@ interface TwitterFeedProps {
 }
 
 export const TwitterFeed: React.FC<TwitterFeedProps> = ({
-  username = 'dbAsterion',
+  username = 'AsterionDB',
   limit = 3
 }) => {
   const [tweets, setTweets] = useState<Tweet[]>([]);
