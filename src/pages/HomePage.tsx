@@ -1043,7 +1043,7 @@ const HomePage: React.FC = () => {
                 <h3 className="text-2xl font-bold text-gray-900">Latest on LinkedIn</h3>
               </div>
               <div className="bg-gray-50 rounded-lg shadow-lg p-4">
-                <LinkedInFeed companyName="AsterionDB" limit={4} />
+                <LinkedInFeed companyName="AsterionDB Inc." limit={4} />
               </div>
               <div className="text-center mt-4">
                 <a

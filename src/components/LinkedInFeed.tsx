@@ -26,7 +26,7 @@ interface LinkedInFeedProps {
 }
 
 export const LinkedInFeed: React.FC<LinkedInFeedProps> = ({
-  companyName = 'AsterionDB',
+  companyName = 'AsterionDB Inc.',
   limit = 5
 }) => {
   const [posts, setPosts] = useState<LinkedInPost[]>([]);
