@@ -18,15 +18,24 @@ export const useScrollAnimation = () => {
       });
     }, observerOptions);
 
-    // Small delay to ensure DOM is ready after route change
-    const timeoutId = setTimeout(() => {
-      const scrollElements = document.querySelectorAll('.scroll-animate');
+    const observeElements = () => {
+      const scrollElements = document.querySelectorAll('.scroll-animate:not(.animate)');
       scrollElements.forEach((el) => observer.observe(el));
-    }, 0);
+    };
+
+    // Initial observation with a slight delay to allow lazy components to render
+    const timeoutId = setTimeout(observeElements, 100);
+
+    // Use MutationObserver to catch dynamically rendered content (e.g. Suspense)
+    const mutationObserver = new MutationObserver(() => {
+      observeElements();
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
 
     return () => {
       clearTimeout(timeoutId);
       observer.disconnect();
+      mutationObserver.disconnect();
     };
   }, [location.pathname]);
 };
