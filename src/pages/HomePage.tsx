@@ -1022,7 +1022,7 @@ const HomePage: React.FC = () => {
                 <h3 className="text-2xl font-bold text-gray-900">Latest on X</h3>
               </div>
               <div className="bg-gray-50 rounded-lg shadow-lg p-4">
-                <TwitterFeed username="AsterionDB" limit={3} />
+                <TwitterFeed username="dbAsterion" limit={3} />
               </div>
               <div className="text-center mt-4">
                 <a
