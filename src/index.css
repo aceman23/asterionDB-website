@@ -103,6 +103,10 @@
   animation: slide-in-right 0.8s ease-out forwards;
 }
 
+.animate-submenu-in {
+  animation: slide-in-right 0.18s ease-out forwards;
+}
+
 .animate-fade-in {
   animation: fade-in 1s ease-out forwards;
 }

@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, ChevronRight } from 'lucide-react';
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isResourcesOpen, setIsResourcesOpen] = useState(false);
+  const [isSupportOpen, setIsSupportOpen] = useState(false);
+  const [isMobileSupportOpen, setIsMobileSupportOpen] = useState(false);
   const [closeTimeout, setCloseTimeout] = useState<NodeJS.Timeout | null>(null);
+  const [supportCloseTimeout, setSupportCloseTimeout] = useState<NodeJS.Timeout | null>(null);
   const location = useLocation();
 
   const navigation = [
@@ -40,9 +43,15 @@ const Header: React.FC = () => {
   const handleLinkClick = () => {
     setIsMenuOpen(false);
     setIsResourcesOpen(false);
+    setIsSupportOpen(false);
+    setIsMobileSupportOpen(false);
     if (closeTimeout) {
       clearTimeout(closeTimeout);
       setCloseTimeout(null);
+    }
+    if (supportCloseTimeout) {
+      clearTimeout(supportCloseTimeout);
+      setSupportCloseTimeout(null);
     }
   };
 
@@ -57,16 +66,37 @@ const Header: React.FC = () => {
   const handleResourcesLeave = () => {
     const timeout = setTimeout(() => {
       setIsResourcesOpen(false);
-    }, 150); // Small delay to allow mouse movement to dropdown
+      setIsSupportOpen(false);
+    }, 150);
     setCloseTimeout(timeout);
   };
+
+  const handleSupportEnter = () => {
+    if (supportCloseTimeout) {
+      clearTimeout(supportCloseTimeout);
+      setSupportCloseTimeout(null);
+    }
+    if (closeTimeout) {
+      clearTimeout(closeTimeout);
+      setCloseTimeout(null);
+    }
+    setIsSupportOpen(true);
+  };
+
+  const handleSupportLeave = () => {
+    const timeout = setTimeout(() => {
+      setIsSupportOpen(false);
+    }, 150);
+    setSupportCloseTimeout(timeout);
+  };
+
   return (
     <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50 animate-slide-up">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
-            <Link 
-              to="/" 
+            <Link
+              to="/"
               className="flex items-center space-x-2 hover-glow transition-all duration-300"
               onClick={handleLinkClick}
             >
@@ -95,7 +125,7 @@ const Header: React.FC = () => {
                 {item.name}
               </Link>
             ))}
-            
+
             <div className="relative">
               <button
                 onClick={() => setIsResourcesOpen(!isResourcesOpen)}
@@ -112,7 +142,7 @@ const Header: React.FC = () => {
                 Resources
                 <ChevronDown className="w-4 h-4 ml-1" />
               </button>
-              
+
               {isResourcesOpen && (
                 <div
                   onMouseEnter={handleResourcesEnter}
@@ -129,24 +159,52 @@ const Header: React.FC = () => {
                       {item.name}
                     </Link>
                   ))}
+
                   <div className="my-2 border-t border-gray-100" />
-                  <span className="block px-4 py-1 text-xs font-semibold uppercase tracking-wide text-gray-400">
-                    Support
-                  </span>
-                  {supportItems.map((item) => (
-                    <Link
-                      key={item.name}
-                      to={item.href}
-                      onClick={handleLinkClick}
-                      className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors duration-200"
+
+                  <div
+                    className="relative"
+                    onMouseEnter={handleSupportEnter}
+                    onMouseLeave={handleSupportLeave}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setIsSupportOpen(!isSupportOpen)}
+                      aria-haspopup="true"
+                      aria-expanded={isSupportOpen}
+                      className={`w-full flex items-center justify-between px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors duration-200 ${
+                        isSupportOpen ? 'bg-blue-50 text-blue-700' : ''
+                      }`}
                     >
-                      {item.name}
-                    </Link>
-                  ))}
+                      <span>Support</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+
+                    {isSupportOpen && (
+                      <div
+                        onMouseEnter={handleSupportEnter}
+                        onMouseLeave={handleSupportLeave}
+                        className="absolute top-0 left-full ml-1 w-64 bg-white rounded-md shadow-xl border border-gray-200 py-2 z-50 origin-left animate-submenu-in"
+                      >
+                        {supportItems.map((item) => (
+                          <Link
+                            key={item.name}
+                            to={item.href}
+                            onClick={handleLinkClick}
+                            className={`block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors duration-200 ${
+                              isActive(item.href) ? 'bg-blue-50 text-blue-700 font-medium' : ''
+                            }`}
+                          >
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
-            
+
             <a
               href="mailto:sales@asteriondb.com?subject=Sales Inquiry - AsterionDB&body=I am interested in learning more about AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: %0D%0A%0D%0AArea of Interest:%0D%0A%0D%0APlease provide details about your requirements:"
               className="bg-blue-700 text-white px-4 py-2 rounded-md hover:bg-blue-800 transition-all duration-300 font-medium hover-lift hover-glow"
@@ -163,11 +221,7 @@ const Header: React.FC = () => {
               aria-label="Toggle navigation menu"
               aria-expanded={isMenuOpen}
             >
-              {isMenuOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
         </div>
@@ -195,19 +249,33 @@ const Header: React.FC = () => {
                   {item.name}
                 </Link>
               ))}
-              <span className="block px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">
-                Support
-              </span>
-              {supportItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-700 hover:bg-gray-50"
-                  onClick={handleLinkClick}
-                >
-                  {item.name}
-                </Link>
-              ))}
+
+              <button
+                type="button"
+                onClick={() => setIsMobileSupportOpen(!isMobileSupportOpen)}
+                aria-expanded={isMobileSupportOpen}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-700 hover:bg-gray-50"
+              >
+                <span>Support</span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${isMobileSupportOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+              {isMobileSupportOpen && (
+                <div className="pl-4 border-l-2 border-blue-100 ml-3 mb-2 animate-fade-in">
+                  {supportItems.map((item) => (
+                    <Link
+                      key={item.name}
+                      to={item.href}
+                      className="block px-3 py-2 rounded-md text-sm text-gray-700 hover:text-blue-700 hover:bg-gray-50"
+                      onClick={handleLinkClick}
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </div>
+              )}
+
               <a
                 href="mailto:sales@asteriondb.com?subject=Sales Inquiry - AsterionDB&body=I am interested in learning more about AsterionDB.%0D%0A%0D%0AName: %0D%0AOrganization: %0D%0AEmail: %0D%0ATel Number: %0D%0A%0D%0AArea of Interest:%0D%0A%0D%0APlease provide details about your requirements:"
                 className="block w-full text-left bg-blue-700 text-white px-3 py-2 rounded-md hover:bg-blue-800 transition-colors duration-200 font-medium mt-2"
