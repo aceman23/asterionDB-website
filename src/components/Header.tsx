@@ -24,6 +24,10 @@ const Header: React.FC = () => {
     { name: 'News', href: '/news' },
     { name: 'Contact', href: '/contact' },
   ];
+
+  const supportItems = [
+    { name: 'Getting Started', href: '/support/getting-started' },
+  ];
   const isActive = (path: string) => location.pathname === path;
 
   const handleLinkClick = () => {
@@ -118,6 +122,20 @@ const Header: React.FC = () => {
                       {item.name}
                     </Link>
                   ))}
+                  <div className="my-2 border-t border-gray-100" />
+                  <span className="block px-4 py-1 text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    Support
+                  </span>
+                  {supportItems.map((item) => (
+                    <Link
+                      key={item.name}
+                      to={item.href}
+                      onClick={handleLinkClick}
+                      className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors duration-200"
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
                 </div>
               )}
             </div>
@@ -161,6 +179,19 @@ const Header: React.FC = () => {
                 </Link>
               ))}
               {resourcesItems.map((item) => (
+                <Link
+                  key={item.name}
+                  to={item.href}
+                  className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-700 hover:bg-gray-50"
+                  onClick={handleLinkClick}
+                >
+                  {item.name}
+                </Link>
+              ))}
+              <span className="block px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wide text-gray-400">
+                Support
+              </span>
+              {supportItems.map((item) => (
                 <Link
                   key={item.name}
                   to={item.href}

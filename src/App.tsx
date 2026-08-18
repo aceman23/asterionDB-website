@@ -26,6 +26,7 @@ const BlogEditor = lazy(() => import('./pages/BlogEditor'));
 const NewsEditor = lazy(() => import('./pages/NewsEditor'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const GettingStartedPage = lazy(() => import('./pages/support/GettingStartedPage'));
 
 function AppContent() {
   useScrollAnimation();
@@ -50,6 +51,7 @@ function AppContent() {
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/news" element={<NewsPage />} />
+            <Route path="/support/getting-started" element={<GettingStartedPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
             <Route path="/admin/blog/new" element={<ProtectedRoute><BlogEditor /></ProtectedRoute>} />
