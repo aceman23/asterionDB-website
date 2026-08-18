@@ -22,7 +22,7 @@ const chapters: Chapter[] = [
     title: 'Chapter 1 - Getting Started',
     thumb: `${IMG}/chapter1.png`,
     desc: 'An introduction to the AsterionDB Digital Bunker and how to start writing applications with the AsterionDB patterns.',
-    video: ''https://cloud-eval.asteriondb.com/streaming/stream_object?2AY7S0LVXJFQEF0SR14ZPKOVWK86GUSM,
+    video: 'https://cloud-eval.asteriondb.com/streaming/stream_object?2AY7S0LVXJFQEF0SR14ZPKOVWK86GUSM',
   },
   {
     id: 'chapter-2',
