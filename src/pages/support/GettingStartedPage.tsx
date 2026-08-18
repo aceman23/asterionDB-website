@@ -4,6 +4,12 @@ import { BookOpen, ExternalLink, Info, Lightbulb, AlertTriangle, ChevronRight, P
 
 const IMG = '/images/support/getting-started';
 
+// To enable the companion walkthrough video, drop the file into the /public
+// folder (e.g. /public/videos/getting-started.mp4) and set COMPANION_VIDEO
+// to its path from the site root (e.g. "/videos/getting-started.mp4").
+const COMPANION_VIDEO = '';
+const COMPANION_VIDEO_POSTER = `${IMG}/marketplaceListing-1024x740.png`;
+
 interface Section {
   id: string;
   title: string;
@@ -142,12 +148,30 @@ const GettingStartedPage: React.FC = () => {
           flexible bandwidth capabilities. Be sure to specify 10Mbps for minimum and maximum bandwidth values to select the
           FreeTier load balancer.
         </Callout>
-        {/* Companion video placeholder — replace the src below once the video file is uploaded to /public/videos */}
-        <div className="my-8 aspect-video w-full rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 flex flex-col items-center justify-center text-center p-8">
-          <PlayCircle className="w-14 h-14 text-blue-600 mb-4" />
-          <p className="text-gray-700 font-semibold">Companion video coming soon</p>
-          <p className="text-gray-500 text-sm mt-1">The walkthrough video will appear here once it is available.</p>
-        </div>
+        {/* Companion video — set COMPANION_VIDEO at the top of this file to a
+            path in /public (e.g. "/videos/getting-started.mp4") to enable playback */}
+        {COMPANION_VIDEO ? (
+          <div className="my-8 rounded-lg overflow-hidden shadow-md ring-1 ring-gray-200 bg-black">
+            <div className="aspect-video w-full">
+              <video
+                src={COMPANION_VIDEO}
+                poster={COMPANION_VIDEO_POSTER}
+                controls
+                playsInline
+                preload="metadata"
+                className="w-full h-full"
+              >
+                Your browser does not support playing this video.
+              </video>
+            </div>
+          </div>
+        ) : (
+          <div className="my-8 aspect-video w-full rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 flex flex-col items-center justify-center text-center p-8">
+            <PlayCircle className="w-14 h-14 text-blue-600 mb-4" />
+            <p className="text-gray-700 font-semibold">Companion video coming soon</p>
+            <p className="text-gray-500 text-sm mt-1">The walkthrough video will appear here once it is available.</p>
+          </div>
+        )}
 
         {/* Table of Contents */}
         <div className="my-12 rounded-xl border border-gray-200 bg-gray-50 p-6">
