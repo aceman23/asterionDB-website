@@ -35,7 +35,7 @@ const Header: React.FC = () => {
     { name: 'DbTwig Middle-Tier Adapter', href: '/support/dbtwig-readme' },
     { name: 'Migration / Integration Demo', href: '/support/react-integration-demo' },
     { name: 'RESTAPI Reference', href: '/support/restapi' },
-    { name: 'Tutorials', href: '/support/tutorials' },
+    { name: 'Video Tutorials', href: '/support/tutorials' },
     { name: 'FAQs', href: '/support/faqs' },
   ];
   const isActive = (path: string) => location.pathname === path;
