@@ -27,6 +27,13 @@ const NewsEditor = lazy(() => import('./pages/NewsEditor'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const GettingStartedPage = lazy(() => import('./pages/support/GettingStartedPage'));
+const VmDatabaseInstallPage = lazy(() => import('./pages/support/VmDatabaseInstallPage'));
+const StandAloneInstallPage = lazy(() => import('./pages/support/StandAloneInstallPage'));
+const DbTwigReadmePage = lazy(() => import('./pages/support/DbTwigReadmePage'));
+const ReactIntegrationDemoPage = lazy(() => import('./pages/support/ReactIntegrationDemoPage'));
+const RestApiPage = lazy(() => import('./pages/support/RestApiPage'));
+const FaqsPage = lazy(() => import('./pages/support/FaqsPage'));
+const TutorialsPage = lazy(() => import('./pages/support/TutorialsPage'));
 
 function AppContent() {
   useScrollAnimation();
@@ -52,6 +59,13 @@ function AppContent() {
             <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/news" element={<NewsPage />} />
             <Route path="/support/getting-started" element={<GettingStartedPage />} />
+            <Route path="/support/vm-database-install" element={<VmDatabaseInstallPage />} />
+            <Route path="/support/stand-alone-install" element={<StandAloneInstallPage />} />
+            <Route path="/support/dbtwig-readme" element={<DbTwigReadmePage />} />
+            <Route path="/support/react-integration-demo" element={<ReactIntegrationDemoPage />} />
+            <Route path="/support/restapi" element={<RestApiPage />} />
+            <Route path="/support/faqs" element={<FaqsPage />} />
+            <Route path="/support/tutorials" element={<TutorialsPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
             <Route path="/admin/blog/new" element={<ProtectedRoute><BlogEditor /></ProtectedRoute>} />
