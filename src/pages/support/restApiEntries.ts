@@ -1,8 +1,15 @@
+export interface RestApiParam {
+  name: string;
+  desc: string;
+}
+
 export interface RestApiEntry {
   ep: string;
   kind: string;
   pl: string;
   desc: string;
+  params?: RestApiParam[];
+  returns?: RestApiParam[];
 }
 
 export const restApiEntries: RestApiEntry[] = [
@@ -11,6 +18,16 @@ export const restApiEntries: RestApiEntry[] = [
     kind: "function",
     pl: "assign_keyword",
     desc: `The assign_keyword procedure will assign a keyword/value pair to a set of objects. The keyword is specified by providing either a keywordId value or a keyword and keyword group pair. Specifying the keyword/keyword-group pair is useful when one does not want to fetch the actual keywordId value. Note: an assignment can be rejected due to object-type restrictions (i.e. a keyword-group that is restricted to certain object-types).`,
+    params: [
+      { name: "keywordId", desc: "The keyword_id value for the keyword to be associated with the object(s)." },
+      { name: "keyword", desc: "The keyword." },
+      { name: "keywordGroup", desc: "The keyword group." },
+      { name: "keywordValue", desc: "The corresponding keyword value." },
+      { name: "objectIds", desc: "An array of object_id values indicating the objects to be associated with the keyword/value pair." },
+    ],
+    returns: [
+      { name: "rejectedAssignment", desc: "A boolean value indicating whether one or more keyword assignment was rejected due to object-type restrictions." },
+    ],
   },
   {
     ep: "checkSharedUserEquivalence",

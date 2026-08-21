@@ -72,6 +72,32 @@ const RestApiPage: React.FC = () => {
                 <code className="text-xs text-gray-500 font-mono">{e.pl}</code>
               </div>
               <p className="text-gray-700 text-sm leading-relaxed">{e.desc}</p>
+              {e.params && e.params.length > 0 && (
+                <div className="mt-4">
+                  <h4 className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Parameters</h4>
+                  <dl className="rounded-md border border-gray-200 divide-y divide-gray-200 overflow-hidden">
+                    {e.params.map((p) => (
+                      <div key={p.name} className="grid grid-cols-1 sm:grid-cols-[minmax(0,10rem)_1fr] gap-1 sm:gap-4 px-3 py-2 bg-gray-50">
+                        <dt className="font-mono text-xs text-blue-700">{p.name}</dt>
+                        <dd className="text-sm text-gray-700">{p.desc}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
+              {e.returns && e.returns.length > 0 && (
+                <div className="mt-4">
+                  <h4 className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Returns</h4>
+                  <dl className="rounded-md border border-gray-200 divide-y divide-gray-200 overflow-hidden">
+                    {e.returns.map((r) => (
+                      <div key={r.name} className="grid grid-cols-1 sm:grid-cols-[minmax(0,10rem)_1fr] gap-1 sm:gap-4 px-3 py-2 bg-emerald-50/40">
+                        <dt className="font-mono text-xs text-emerald-700">{r.name}</dt>
+                        <dd className="text-sm text-gray-700">{r.desc}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
             </div>
           ))}
         </div>
