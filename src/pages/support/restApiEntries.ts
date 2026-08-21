@@ -68,7 +68,7 @@ export const restApiEntries: RestApiEntry[] = [
   },
   {
     ep: "createUserAccount",
-    kind: "function",
+    kind: "procedure",
     pl: "create_user_account",
     desc: `The createUserAccount procedure allows a system administrator to create a user into AsterionDB. This procedure can only be called by a user session that has been created by a system administrator and only after a user has been created in icam using icam.create_user_account.`,
   },
