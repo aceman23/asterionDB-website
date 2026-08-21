@@ -22,6 +22,7 @@ const Header: React.FC = () => {
 
   const resourcesItems = [
     { name: 'Resources', href: '/resources' },
+    { name: 'FAQ', href: '/resources' },
     { name: 'Blog', href: '/blog' },
     { name: 'News', href: '/news' },
     { name: 'Contact', href: '/contact' },
