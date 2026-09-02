@@ -7,7 +7,7 @@ const IMG = '/images/support/getting-started';
 // To enable the companion walkthrough video, drop the file into the /public
 // folder (e.g. /public/videos/getting-started.mp4) and set COMPANION_VIDEO
 // to its path from the site root (e.g. "/videos/getting-started.mp4").
-const COMPANION_VIDEO = 'https://cloud-eval.asteriondb.com/streaming/stream_object?AK2XPYORX65U62T4S26N4J4T3PA9KW1R';
+const COMPANION_VIDEO = '';
 const COMPANION_VIDEO_POSTER = `${IMG}/marketplaceListing-1024x740.png`;
 
 interface Section {

@@ -62,7 +62,7 @@ const ResourcesPage: React.FC = () => {
       type: 'Video Presentation',
       icon: Play,
       action: 'Watch Video',
-      link: 'https://cloud-eval.asteriondb.com/streaming/streamObject?GC2OOGYODTHVYDXHTR1VM8ZOFGGP6ND1'
+      link: 'https://support.asteriondb.com/don-presentation/'
     },
     {
       title: 'DISA Technical Briefing',
@@ -70,7 +70,14 @@ const ResourcesPage: React.FC = () => {
       type: 'Video Presentation',
       icon: Play,
       action: 'Watch Video',
-      link: 'https://cloud-eval.asteriondb.com/streaming/stream_object?BMIDRU5LOLYXTUXZIP5KCX5SHZHCIFKJ#t=10'
+      link: 'https://support.asteriondb.com/asteriondb-presentation-to-disa/'
+    },
+    {
+      title: 'Installation Guide',
+      description: 'Complete step-by-step guide for installing and configuring AsterionDB',
+      type: 'Technical Documentation',
+      icon: FileText,
+      action: 'View Guide'
     }
   ];
 

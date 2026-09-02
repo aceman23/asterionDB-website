@@ -5,6 +5,7 @@ import { AuthProvider } from './contexts/AuthContext';
 import { BlogProvider } from './contexts/BlogContext';
 import { NewsProvider } from './contexts/NewsContext';
 import ScrollToTop from './components/ScrollToTop';
+import RouteSeo from './components/RouteSeo';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -41,6 +42,7 @@ function AppContent() {
   return (
     <>
       <ScrollToTop />
+      <RouteSeo />
       <div className="min-h-screen bg-white">
         <Header />
         <Suspense fallback={<div className="min-h-screen" />}>
