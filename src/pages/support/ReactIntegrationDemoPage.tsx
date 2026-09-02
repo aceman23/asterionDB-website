@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { SupportPage, SectionHeading, Prose, CodeBlock, Callout, Figure, IMG_BASE, TocItem } from './supportUi';
 
 
-const COMPANION_VIDEO = 'https://cloud-eval.asteriondb.com/streaming/stream_object?AK2XPYORX65U62T4S26N4J4T3PA9KW1R';
+const COMPANION_VIDEO = 'https://cloud-eval.asteriondb.com/streaming/stream_object?FOR8XWGCP7RHTRQ0VPBT3RZQK1IKG4IB';
 
 const IMG = `${IMG_BASE}/react-integration-demo`;
 
@@ -58,11 +58,6 @@ const ReactIntegrationDemoPage: React.FC = () => (
             <p className="text-gray-500 text-sm mt-1">The walkthrough video will appear here once it is available.</p>
           </div>
         )}        
-        <div className="my-8 aspect-video w-full rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 flex flex-col items-center justify-center text-center p-8">
-          <PlayCircle className="w-14 h-14 text-blue-600 mb-4" />
-          <p className="text-gray-700 font-semibold">Companion video coming soon</p>
-          <p className="text-gray-500 text-sm mt-1">The walkthrough video will appear here once it is available.</p>
-        </div>
       </>
     }
   >
