@@ -3,6 +3,9 @@ import { Code2, PlayCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SupportPage, SectionHeading, Prose, CodeBlock, Callout, Figure, IMG_BASE, TocItem } from './supportUi';
 
+
+const COMPANION_VIDEO = 'https://cloud-eval.asteriondb.com/streaming/stream_object?AK2XPYORX65U62T4S26N4J4T3PA9KW1R';
+
 const IMG = `${IMG_BASE}/react-integration-demo`;
 
 const sections: TocItem[] = [
@@ -34,6 +37,27 @@ const ReactIntegrationDemoPage: React.FC = () => (
     preToc={
       <>
         <SectionHeading id="companion-video">Watch the Companion Video</SectionHeading>
+        {COMPANION_VIDEO ? (
+          <div className="my-8 rounded-lg overflow-hidden shadow-md ring-1 ring-gray-200 bg-black">
+            <div className="aspect-video w-full">
+              <video
+                src={COMPANION_VIDEO}
+                controls
+                playsInline
+                preload="metadata"
+                className="w-full h-full"
+              >
+                Your browser does not support playing this video.
+              </video>
+            </div>
+          </div>
+        ) : (
+          <div className="my-8 aspect-video w-full rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 flex flex-col items-center justify-center text-center p-8">
+            <PlayCircle className="w-14 h-14 text-blue-600 mb-4" />
+            <p className="text-gray-700 font-semibold">Companion video coming soon</p>
+            <p className="text-gray-500 text-sm mt-1">The walkthrough video will appear here once it is available.</p>
+          </div>
+        )}        
         <div className="my-8 aspect-video w-full rounded-lg border-2 border-dashed border-gray-300 bg-gray-50 flex flex-col items-center justify-center text-center p-8">
           <PlayCircle className="w-14 h-14 text-blue-600 mb-4" />
           <p className="text-gray-700 font-semibold">Companion video coming soon</p>
