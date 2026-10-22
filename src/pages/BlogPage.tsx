@@ -10,7 +10,7 @@ const BlogPage: React.FC = () => {
   const regularPosts = publishedPosts.filter(post => !post.featured);
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(`${dateString}T00:00:00`).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
       day: 'numeric'
@@ -50,7 +50,7 @@ const BlogPage: React.FC = () => {
                     <img
                       src={post.imageUrl || `/images/blog/AsterionDB_background${(index % 3) + 1}.png`}
                       alt={post.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
                     />
                   </div>
                   <div className="p-8">
@@ -109,7 +109,7 @@ const BlogPage: React.FC = () => {
                     <img
                       src={post.imageUrl || `/images/blog/AsterionDB_background${(index % 3) + 1}.png`}
                       alt={post.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
                     />
                   </div>
                   <div className="p-6">

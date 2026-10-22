@@ -26,7 +26,7 @@ const BlogPostPage: React.FC = () => {
   const shareUrl = canonicalForPath(`/blog/${post.slug}`);
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    return new Date(`${dateString}T00:00:00`).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
       day: 'numeric'
@@ -244,7 +244,7 @@ const BlogPostPage: React.FC = () => {
                     <img
                       src={relatedPost.imageUrl || `/images/blog/AsterionDB_background${(index % 3) + 1}.png`}
                       alt={relatedPost.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-top"
                     />
                   </div>
                   <div className="p-6">
