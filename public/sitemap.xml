@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.asteriondb.com/</loc>
-    <lastmod>2026-08-21</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -38,7 +39,7 @@
   </url>
   <url>
     <loc>https://www.asteriondb.com/about</loc>
-    <lastmod>2026-08-21</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -50,9 +51,37 @@
   </url>
   <url>
     <loc>https://www.asteriondb.com/blog</loc>
-    <lastmod>2026-08-21</lastmod>
+    <lastmod>2026-10-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.asteriondb.com/blog/asteriondb-briefs-oracle-government-sales-team-post-quantum</loc>
+    <lastmod>2026-10-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://www.asteriondb.com/images/blog/AsterionDB_GovAgenciesPost.png</image:loc>
+      <image:title>AsterionDB briefing on securing government mission files inside Oracle Database</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.asteriondb.com/blog/quantum-computing-hndl-attacks-asteriondb</loc>
+    <lastmod>2026-06-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.asteriondb.com/blog/asteriondb-oracle-oci-ai-zero-trust-data-vault</loc>
+    <lastmod>2026-07-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.asteriondb.com/blog/volt-typhoon-critical-infrastructure-asteriondb</loc>
+    <lastmod>2026-07-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.asteriondb.com/news</loc>
@@ -118,6 +147,42 @@
     <loc>https://www.asteriondb.com/support/tutorials</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.asteriondb.com/whitepapers/20260625_-_AsterionDB_PQC_HNDL_WhitePaper.docx.pdf</loc>
+    <lastmod>2026-06-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.asteriondb.com/whitepapers/20260625_AsterionDB_Oracle_Customer_ROI_Brief_v1.pdf</loc>
+    <lastmod>2026-06-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.asteriondb.com/whitepapers/20260620_-_asteriondb-volt-typhoon.pdf</loc>
+    <lastmod>2026-06-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.asteriondb.com/whitepapers/20260618_-_FortiBleed_-_AsterionDB_Response_draft_v1.pdf</loc>
+    <lastmod>2026-06-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.asteriondb.com/whitepapers/20260605_-_AsterionDB_Oracle_OCI_AI_WhitePaper_v2.pdf</loc>
+    <lastmod>2026-06-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.asteriondb.com/BC_Automation_and_AsterionDB_Announce_Strategic_Partnership_for_Secure_Industry_Data_Orchestrati.pdf</loc>
+    <lastmod>2026-08-21</lastmod>
+    <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 </urlset>
