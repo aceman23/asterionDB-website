@@ -92,7 +92,7 @@ Rich tagging and indexing, legal document management, e-discovery support, case 
 ## Leadership
 
 - Steve Guilford — CEO & Founder
-- Colonel Mike Morgan — Strategic Advisor (U.S. DoN)
+- Colonel Mike Morgan (Ret.) — Vice President for Government & Defense
 - Rick Kahn — VP of Strategic Development
 - Paul Lesniewski — Oracle Technology Advisor
 - Tim Robertson — Oracle Technology Advisor
