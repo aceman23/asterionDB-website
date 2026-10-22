@@ -2,6 +2,8 @@ import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { Calendar, User, Tag, Clock, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useBlog } from '../contexts/BlogContext';
+import ShareButtons from '../components/ShareButtons';
+import { canonicalForPath } from '../lib/seo';
 
 const BlogPostPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -20,6 +22,8 @@ const BlogPostPage: React.FC = () => {
   if (!post) {
     return <Navigate to="/blog" replace />;
   }
+
+  const shareUrl = canonicalForPath(`/blog/${post.slug}`);
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -170,8 +174,21 @@ const BlogPostPage: React.FC = () => {
       {/* Article Content */}
       <article className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          {post.imageUrl && (
+            <img
+              src={post.imageUrl}
+              alt={post.title}
+              className="w-full max-h-[600px] object-contain rounded-lg shadow-lg mb-10 bg-gray-50"
+            />
+          )}
+          <div className="pb-8 mb-8 border-b border-gray-200">
+            <ShareButtons url={shareUrl} title={post.title} label="Share" />
+          </div>
           <div className="prose prose-lg max-w-none">
             {renderContent(post.content)}
+          </div>
+          <div className="mt-12 pt-8 border-t border-gray-200">
+            <ShareButtons url={shareUrl} title={post.title} />
           </div>
         </div>
       </article>
